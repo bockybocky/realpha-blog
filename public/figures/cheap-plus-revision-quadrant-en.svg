@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Four quadrants: a low P/E with upward revisions is opportunity, a low P/E with downward revisions is a trap, and an arrow moves from trap to opportunity.">
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); }
+    .g { font-size:20px; }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); }
+</style>
+<rect x="0" y="0" width="960" height="600" fill="var(--page)"/>
+<text class="t" x="60" y="66">Cheap needs a direction to be opportunity</text>
+<rect x="160" y="110" width="640" height="380" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<line x1="480" y1="110" x2="480" y2="490" stroke="var(--line)" stroke-width="2"/>
+<line x1="160" y1="300" x2="800" y2="300" stroke="var(--line)" stroke-width="2"/>
+<text class="b" x="180" y="100">Revisions up</text>
+<text class="b" x="180" y="514">Revisions down</text>
+<text class="b" x="196" y="544">Low P/E</text>
+<text class="b" x="690" y="544">High P/E</text>
+<text class="g" x="200" y="186" fill="var(--accent)">Opportunity</text>
+<text class="b" x="200" y="216">Europe &amp; Japan, 2025 on</text>
+<text class="g" x="200" y="370" fill="var(--warn)">Trap</text>
+<text class="b" x="200" y="400">Europe &amp; Japan, prior fifteen years</text>
+<text class="g" x="520" y="186" fill="var(--dim)">Pricey but being raised</text>
+<text class="g" x="520" y="370" fill="var(--dim)">Pricey and being cut</text>
+<circle cx="340" cy="420" r="9" fill="var(--warn)"/>
+<circle cx="340" cy="240" r="9" fill="var(--accent)"/>
+<line x1="340" y1="402" x2="340" y2="264" stroke="var(--accent)" stroke-width="4"/>
+<polygon points="340,250 332,268 348,268" fill="var(--accent)"/>
+<text class="c" x="60" y="580">The same cheap means something else in the other direction</text>
+</svg>
