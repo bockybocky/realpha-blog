@@ -1,0 +1,107 @@
+---
+title: "Caibaogou: Should Data Centres in Space Be Tariffed? The Hard Part Is Getting the Compute Back Down"
+description: "Notes on episode 582 of the Taiwanese podcast Caibaogou, recorded 26 November 2026, where host Weiyu and Caibaogou's investment director discuss that morning's news: the US Federal Communications Commission has cleared SpaceX to launch one million satellites for an AI data centre in orbit. They work the arithmetic on air — roughly 250kW per satellite, about one rack on the ground, so a million of them is about 240GW, which the investment director says equals five or six years of ground-side build, while adding that he is unsure of his baseline figure. The clearance comes with a schedule: first satellite before 25 November 2033, ten percent by 2035. The same episode covers 77 of nearly 300 research notes cutting price targets by lowering the multiple rather than earnings, and the fact that stage two of a Section 232 tariff carries no rate ceiling, with the detailed text still unpublished. Educational listening notes only — no investment advice, no price targets, and the judgements here may be wrong."
+slug: "caibaogou-2026-11-26-582-data-center"
+lang: "en"
+pubDate: 2026-11-27
+category: "investing"
+kind: "podcast-notes"
+tags: ["space data centres", "podcast-notes", "tariffs", "AI compute", "LEO satellites"]
+ogImage: "/covers/caibaogou-2026-11-26-582-data-center-cover.png"
+cover: "/covers/caibaogou-2026-11-26-582-data-center-cover.png"
+---
+
+![A satellite ground station late at night: in the near foreground a duty engineer stands behind one dish antenna, his torch lighting only the few struts and the dew-beaded metal in front of him, while identical dishes run away into deep perspective, each one dimmer than the last until they sink into black](/covers/caibaogou-2026-11-26-582-data-center-cover.png)
+
+> The round sky in its nine layers — who surveyed and measured it? Whose labour was this, and who first set it in motion?
+>
+> —— Qu Yuan, "Heavenly Questions" (Warring States period; translation mine)
+
+Episode 582 of Caibaogou, recorded 26 November 2026, has host Weiyu and Caibaogou's investment director talking through news that broke that morning: the US Federal Communications Commission cleared SpaceX to launch one million satellites for an AI data centre in orbit. They did the arithmetic live — about 250kW per satellite, roughly one rack on the ground, so a million of them lands near 240GW, which the investment director called five or six years of ground-side build while saying out loud that he was unsure of the baseline figure. The clearance carries a schedule: first satellite before 25 November 2033, ten percent by 2035, which puts this story on a decade-plus horizon. The same episode covers 77 of nearly 300 research notes cutting price targets by moving the multiple rather than earnings, and stage two of a Section 232 tariff having no rate ceiling, with the detailed text still unpublished.
+
+## A million satellites approved — are orbital data centres about to happen?
+
+What got approved is a right; the timetable is a separate matter. The conditions are explicit: first satellite out before 25 November 2033, ten percent of the constellation by 2035. The investment director walked the maths through — ten percent is still eight years away, and the full fleet lands somewhere around 2040.
+
+![A timeline from 2026 to 2042 has a tiny approval marker at the far left, followed by a long blank stretch until an almost invisible thin bar appears in 2033 the first one, a short bar in 2035 one-tenth, and only around 2040 does it grow into a very tall bar representing the full batch.](/figures/approval-is-a-right-not-a-schedule-en.svg)
+
+What he cared about is the other thing: this licence cleared. Amazon and other satellite operators filed for the same kind of thing and were turned down; so far only SpaceX holds one. The episode noted that Musk had been talking up space as the best place to put a data centre ever since the Texas election result came in, and then it actually got signed off — the speed surprised both of them.
+
+His read is that the barrier sits at getting the hardware up there. Other firms have the idea; what they lack is the launch cadence and the cost structure. In low Earth orbit, SpaceX is the voice that counts. So he treats this licence as a bottleneck getting cleared.
+
+## A million satellites — how big is that on the ground?
+
+The method on air was crude and useful. SpaceX's current generation of satellite runs around 250kW, close to the power of one rack on the ground. One satellite, one rack; a million satellites, a million racks, which works out near 240GW.
+
+![The upper bar represents 1 million satellites in the sky, about 240GW; the lower bar has the same length divided into six segments, with the first five solid and the sixth dashed, representing roughly five to six years of ground construction, with the dashed segment showing that the source says it is unsure of the baseline figure.](/figures/one-million-racks-to-ground-years-en.svg)
+
+The investment director called that five or six years of ground-side build, and added that he was unsure of his baseline figure, so I'm copying it down rather than substituting a number of my own. This is where I slowed down, because his next question was whether the pie is fixed: if more goes up, does less get built down here? He gave no answer and the episode stopped there. I don't want to fill it in for him. That's an assumption, some way short of a conclusion.
+
+## Once the compute is up there, how do you use it, and how does it survive?
+
+This was the part I got the most out of, because it turns excitement into engineering.
+
+Satellites link to each other by laser — one unit talking to three or four others — so a large cluster can be assembled in orbit. The problem is the gap between orbit and the ground. For up and down links, microwave is the only route that works today, and it is far slower than the laser mesh. That stalls training: data has to be shot up, computed, then sent back, and the round trip looks bad. Inference holds up better, since you put the model up there and only need the finished output. So the volume this pulls through sits on the microwave ground station and phased-array antenna side.
+
+![The top half shows four satellites interconnected by very thick lines, representing the large inter-satellite laser bandwidth, while the bottom half has only one very thin line running down to a ground station; on the left, training is drawn so that data must go up and then come back down, with both legs of the round trip squeezed through the thin line, marked as bottlenecked, and on the right, inference is drawn so that only the result comes down in a single trip, marked as reasonable.](/figures/fat-laser-thin-downlink-en.svg)
+
+The failure modes are more concrete. Radiation accumulates inside electronic components, and once a dose builds up the part dies on its own; memory is the most fragile, so you need rad-hard design and shielding. The detail that made me laugh: space-grade radiation testing happens at hospital radiotherapy departments, borrowing their sources. The host guessed nuclear plants first and got it wrong, and X-ray energies are too low to count. Cooling changes too; water may be off the table up there, so you work with radiative schemes. Solar panels degrade. Satellite density in low and medium orbit is already high enough that people write papers computing collision risk, and this plan adds a million more.
+
+As for who earns from it, the investment director said no new group has appeared. It is the same rack makers and the same low-orbit satellite component suppliers, with the spec pushed up — tougher than aerospace, he said, because aerospace only flies inside the atmosphere while this sits out there with no atmosphere protecting it. The volumes won't be large.
+
+One more thing I wrote down: financiers are reluctant to lend against this, because collateral in orbit can't be repossessed. Insurance is hard to price too. Both hosts laughed that the opening is in space piracy — go up, take it, and nobody knows.
+
+## Will tariffs reach into orbit?
+
+The episode doesn't answer that. It answers how the tariff's arm got longer.
+
+After the courts voided the global reciprocal tariff authorised under IEEPA, the route shifted to Section 301 and Section 232. A 232 action runs through investigation, hearings and publication before it takes effect, and the leverage sits in stage two: the administration can adjust the covered items and the rate according to the impact found. The investment director said he went and checked — there is no ceiling on the rate, which is why 200% on chips in two years holds up as a mechanism.
+
+Semiconductor 232 already covers chips used in advanced servers, with exemptions in place today. The open question lands on mature nodes, and his example was a good one: a server hall needs motors, pumps, air conditioning, and generators next door, and those contain chips too — do they count as "used in advanced servers"? Of the two trends they have liked, optics and power, the power side is mostly on relatively mature nodes. Whether it gets pulled in changes the impact on suppliers by a lot.
+
+![A dashed box represents the current scope of Section 232, containing advanced server chips marked as exempt; four circles for motors, pumps, air conditioners, and generators sit exactly on the dashed boundary, half inside and half outside, with mature nodes marked as undetermined on the right.](/figures/section-232-boundary-mature-node-en.svg)
+
+The other thread is a Section 301 tariff covering 16 economies including Taiwan. Information and communications products make up eight-tenths of Taiwan's exports to the US and are growing seventy percent year over year, so any genuine attempt at "reciprocity" has to touch that category — though it may just be a bargaining chip. The same week brought a report that TSMC's Texas expansion depends on the tax incentives it can secure. Putting the three together, his inference is that Trump wants data centres and their supply chain inside the US, with the labour side patched by 301 as well. His observation method is blunt: look at who has how many people, how many visas and how many tools in the US.
+
+## This month's downgrades — broken fundamentals, or broken mood?
+
+Both, and the episode separated them for me.
+
+Take the mood half first. Of nearly 300 research notes this week, 77 cut price targets, and the cut came from the multiple, with few touching EPS. The investment director explained the move: the sell side has no confidence about earnings beyond 2027, so it reflects its view through the multiple instead. The layer underneath matters more — once the leader gets compressed to 20 times, a non-leader holding 30 times has to produce a reason, and failing that it can only mark the target down. So target price moves read the market's emotional temperature. He said they don't pay much attention to target prices; the mechanical version is to watch the multiple against its own historical standard deviation.
+
+![The left bar representing the leader's multiple is pushed downward; on the right, a taller dashed bar for a non-leader is pulled down by a downward arrow to below the left bar, showing that compression transmits the height difference downward from the leader.](/figures/multiple-compression-cascades-down-en.svg)
+
+The other half is prices. Short-term GPU rental rates are falling; Bloomberg reported on 25 November that the B300 rental index was down, and a research house's note said Blackwell short rents were sliding. The investment director has the index himself, confirmed the direction, and added the two most valuable sentences in the segment: this decline started before the new export controls were published, and there was another pullback back in April and May. So reading the whole thing as "China stopped renting" reads too much into it. He also flagged that quote compilers disagree with each other because their samples differ. Separately, five-year credit default swap quotes on one GPU rental cloud operator have reached over a thousand — he said himself he wasn't sure whether the unit was basis points — while the ten-year has come back a little, and that divergence is itself a clue.
+
+Industry noise works the same way. On 20 November an analyst said Google had moved part of its TPU design from Broadcom to MediaTek; a different research house had said the week before that no such thing happened, and the two may have been talking about different generations, depending on how you define it. His view is that when earnings estimates for the whole industry get marked down together, whether a given company is NVIDIA stops mattering much — standing out requires news strong enough to run against the wind.
+
+![A rent index curve trends down to the right, with a dip and recovery in April and May, followed by a sustained decline; the vertical line marking the export-control announcement appears after the later decline has already begun.](/figures/rent-index-dipped-before-the-news-en.svg)
+
+## So what can I actually do with this episode?
+
+My own month probably looks like a lot of people's: positions down a stretch, fresh bad news every day, no idea which line to believe.
+
+The first split this episode gave me is between who is talking and who is paying. Target prices are talk, so 77 downgrades tell me about temperature. Rents and credit default swaps are payment, so when they move someone has swapped risk with money. Watch both, don't blend them into one weighted score. What I used to do was treat a pile of downgrade notes as evidence about fundamentals, when it was one group of people making one move inside one mood.
+
+The second layer is odds. The episode says 2028 earnings estimates have already been marked down, some pushed out to 2029. With consensus already there, betting on 2028 getting worse pays nothing; the moves that produce large gains or losses come from outcomes nobody had in the set — 2027 turning down, or 2028 not turning down. One line from the episode I copied out: big moves don't come from better than expected or worse than expected, they come from outside what was expected. So the question I ask myself changed from "will it get worse" to "which year has everyone already booked the damage in".
+
+![A year axis from 2027 to 2029 has 2028 and 2029 covered by a gray block, showing that consensus has already priced in the bad news and no odds remain; odds survive only in two gaps outside the gray area: 2027 going down, and 2028 not going down.](/figures/where-the-odds-still-live-en.svg)
+
+The third layer is leaving a hook you can check against. This episode hands over two: China has cut orders, and whether and how those orders come back; and when the detailed 232 text and exemption list land, and whether mature nodes get pulled in. Writing the conclusion as "I'm waiting on these two things, and here's the judgement each one changes" beats writing "I'm bearish", because when it goes wrong you can see which step was wrong.
+
+## Further reading
+
+- Caibaogou episode 582 (recorded 26 November 2026), the source for this piece
+- The FCC's clearance document for the SpaceX constellation, with its schedule conditions
+- US Department of Commerce Section 232 semiconductor notices, exemption list, and stage-two provisions
+- Bloomberg's 25 November report on short-term GPU rental indices
+- An academic paper on collision risk in low Earth orbit — the episode suggests looking one up
+- Taiwan's export statistics to the US (ICT product share and year-over-year growth)
+
+## One thing to take away
+
+**What something is worth depends on how much of it gets out, not on how fast it computes inside.**
+
+The orbital data centre plays this out cleanly. A million racks up there is enormous compute, the laser mesh links them fine, and the value of the whole system is pinned at the microwave downlink — compute that can't come down doesn't exist for anyone on the ground. That segment is where the two hosts spent the most time, while the headline said one million satellites.
+
+Here's something I've tried that works outside investing too. Pick one thing you finished recently that nobody much uses — a report, a folder you organised, a process you wrote up. Leave the contents alone and work on the exit instead: write three lines, one for who uses it, one for where they get it from, one for what their first action is after they get it. If any line won't write, the bottleneck is at the exit. The first time I did this, I found that something I'd spent two weeks on had "I'll mention it in a meeting sometime" on line two, which is no exit at all. All I did afterwards was drop it into the folder the other person opens every day, without changing a word of it.
