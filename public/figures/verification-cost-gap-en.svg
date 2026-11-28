@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="One short and one tall bar on a log scale, several orders of magnitude apart.">
+<rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); }
+    .g { font-size:20px; fill:var(--ink); }
+    .s { font-size:15px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); }
+</style>
+<text class="t" x="80" y="58">Compute per verification</text>
+<line x1="200" y1="470" x2="880" y2="470" stroke="var(--line)" stroke-width="3"/>
+<line x1="200" y1="150" x2="200" y2="470" stroke="var(--line)" stroke-width="3"/>
+<line x1="200" y1="380" x2="880" y2="380" stroke="var(--line)" stroke-width="1"/>
+<line x1="200" y1="290" x2="880" y2="290" stroke="var(--line)" stroke-width="1"/>
+<line x1="200" y1="200" x2="880" y2="200" stroke="var(--line)" stroke-width="1"/>
+<text class="s" x="128" y="476">1x</text>
+<text class="s" x="112" y="386">1,000x</text>
+<text class="s" x="104" y="296">1,000,000x</text>
+<text class="s" x="112" y="206">1,000,000,000x</text>
+<rect x="300" y="438" width="140" height="32" fill="var(--accent)" opacity="0.35"/>
+<text class="s" x="300" y="430">Runs on a laptop</text>
+<text class="g" x="300" y="508">Lean proof check</text>
+<rect x="640" y="230" width="140" height="240" fill="var(--warn)" opacity="0.8"/>
+<text class="g" x="640" y="508">One ablation run</text>
+<line x1="820" y1="230" x2="820" y2="438" stroke="var(--grey)" stroke-width="2"/>
+<polygon points="820,224 814,238 826,238" fill="var(--grey)"/>
+<polygon points="820,444 814,430 826,430" fill="var(--grey)"/>
+<text class="s" x="836" y="330">Many</text>
+<text class="s" x="836" y="352">orders</text>
+<text class="c" x="200" y="546">What you can verify is what runs a decade in weeks</text>
+</svg>
