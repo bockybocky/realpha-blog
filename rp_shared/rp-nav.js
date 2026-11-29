@@ -51,6 +51,8 @@
       { id: 'ndx',      host: 'ndx',             name: '納指情境圖',   desc: '' },
       { id: 'spx',      host: 'spx',             name: '標普情境圖',   desc: '' },
       { id: 'sox',      host: 'sox',             name: '費半情境圖',   desc: '' },
+      { id: 'dji',      host: 'dji',             name: '道瓊情境圖',   desc: '' },
+      { id: 'rut',      host: 'rut',             name: '羅素情境圖',   desc: '' },
       { id: 'asset',  host: 'asset',         name: '資產彙總', desc: '' },
       { id: 'kline',  host: 'kline',         name: 'K 線台', desc: '' },
       { id: 'cycle',  host: 'cycle',         name: '營運週期', desc: '' },
