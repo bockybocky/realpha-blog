@@ -41,7 +41,7 @@
   var HUB_URL = 'https://' + DOMAIN + '/hub/';
   var COOKIE = 'rp_theme';
 
-  // ---------- 14 站清單（順序＝選單順序） ----------
+  // ---------- 站點清單（順序＝選單順序；站數由程式自己數） ----------
   var GROUPS = [
     { id: 'invest', label: '投資', sites: [
       { id: 'stock',  host: 'stock',         name: '持股決策', desc: '' },
@@ -251,7 +251,7 @@
         '<div class="sheet">' +
           '<div class="top"><a class="brand" href="' + HUB_URL + '">' + LOGO + '<b>Realpha</b></a>' +
             '<span style="display:flex;gap:4px">' + toggleHtml.replace('class="ib tg"', 'class="ib tg"') + '<button type="button" class="ib close" aria-label="關閉">' + X + '</button></span></div>' +
-          '<a class="hubrow" href="' + HUB_URL + '">' + GRID.replace('<svg', '<svg style="width:18px;height:18px"') + '<b>總入口</b><span style="color:var(--muted);font-size:12px;margin-left:auto">14 站</span></a>' +
+          '<a class="hubrow" href="' + HUB_URL + '">' + GRID.replace('<svg', '<svg style="width:18px;height:18px"') + '<b>總入口</b><span style="color:var(--muted);font-size:12px;margin-left:auto">' + GROUPS.reduce(function (n, g) { return n + g.sites.length; }, 0) + ' 站</span></a>' +
           sheetHtml +
         '</div>' +
       '</div>';
