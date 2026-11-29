@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Two arrows pointing opposite ways: the common path puts structure first, while his path starts from feeling and derives the structure.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+  </style>
+  <rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--grey)"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <text class="t" x="80" y="78" font-size="27" font-weight="700" fill="var(--ink)">The arrow points the other way</text>
+
+  <text class="t" x="80" y="160" font-size="19" font-weight="700" fill="var(--dim)">Common</text>
+  <rect x="200" y="132" width="200" height="64" fill="var(--card)" stroke="var(--line)"/>
+  <text class="t" x="300" y="172" font-size="16" fill="var(--dim)" text-anchor="middle">Structure</text>
+  <line x1="410" y1="164" x2="600" y2="164" stroke="var(--grey)" stroke-width="3" marker-end="url(#ag)"/>
+  <rect x="612" y="132" width="200" height="64" fill="var(--card)" stroke="var(--line)"/>
+  <text class="t" x="712" y="172" font-size="16" fill="var(--dim)" text-anchor="middle">Feeling</text>
+
+  <text class="t" x="80" y="300" font-size="19" font-weight="700" fill="var(--ink)">Him</text>
+  <rect x="200" y="272" width="200" height="64" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+  <text class="t" x="300" y="312" font-size="16" font-weight="700" fill="var(--accent)" text-anchor="middle">Feel of staying</text>
+  <line x1="410" y1="304" x2="600" y2="304" stroke="var(--accent)" stroke-width="3" marker-end="url(#aa)"/>
+  <rect x="612" y="272" width="200" height="64" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+  <text class="t" x="712" y="312" font-size="16" font-weight="700" fill="var(--accent)" text-anchor="middle">Structure</text>
+
+  <line x1="680" y1="340" x2="640" y2="394" stroke="var(--accent)" stroke-width="2" marker-end="url(#aa)"/>
+  <line x1="748" y1="340" x2="790" y2="394" stroke="var(--accent)" stroke-width="2" marker-end="url(#aa)"/>
+  <text class="t" x="612" y="424" font-size="15" fill="var(--ink)" text-anchor="middle">Build it in-house</text>
+  <text class="t" x="820" y="424" font-size="15" fill="var(--ink)" text-anchor="middle">Fee or co-own</text>
+
+  <text class="t" x="80" y="492" font-size="22" font-weight="700" fill="var(--ink)">Eighteen months stuck, because the arrow was backwards</text>
+</svg>
