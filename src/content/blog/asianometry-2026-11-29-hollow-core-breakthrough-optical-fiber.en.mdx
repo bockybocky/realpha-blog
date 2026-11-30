@@ -1,0 +1,120 @@
+---
+title: "Taking the Glass Out of Glass Fiber: Why Hollow Core Got Dug Up in the AI Era"
+description: "Notes on Asianometry's 29 Nov 2026 episode 'Hollow Core: Breakthrough Optical Fiber' — from the 1966 solid silica core and the four-decade floor set by Rayleigh scattering, to Microsoft's 0.091 dB/km and AWS's half-millisecond radius. Educational technology and industry-structure notes, not investment advice; no tickers, no price targets."
+slug: "asianometry-2026-11-29-hollow-core-breakthrough-optical-fiber"
+lang: "en"
+pubDate: 2026-11-30
+category: investing
+kind: "podcast-notes"
+tags: ["hollow core fiber", "optical communications", "AI data centers", "latency", "Asianometry"]
+ogImage: "/covers/asianometry-2026-11-29-hollow-core-breakthrough-optical-fiber-cover.png"
+cover: "/covers/asianometry-2026-11-29-hollow-core-breakthrough-optical-fiber-cover.png"
+---
+
+![Looking down the shaft of a fiber draw tower: the preform glows orange at the furnace mouth as a hair-thin fiber falls away into darkness](/covers/asianometry-2026-11-29-hollow-core-breakthrough-optical-fiber-cover.png)
+
+> To view past and present in a moment, to touch the four seas in the blink of an eye.
+>
+> —— Lu Ji, *Wen Fu* (Western Jin, c. 3rd century; my own translation)
+
+Asianometry's episode "Hollow Core: Breakthrough Optical Fiber," published 29 November 2026, is about pulling the glass core out of an optical fiber and letting the light travel through air. The host cites Microsoft's numbers: when the company bought Lumenisity in December 2022 the fiber's attenuation was about 2.5 dB per kilometer, and a few years of work later it holds under 0.2 dB per kilometer across 66 terahertz, hitting 0.091 dB at 1,550 nanometers — against the 0.139 dB floor that solid silica fiber took forty years to reach. AWS network engineering VP Matt Rehder said in a February 2026 interview that availability zones need latency under roughly half a millisecond, and hollow core widens that radius. The conditions are in the same episode: a 2024 Chinese telecom bid priced hollow core at about $13.45 per kilometer against $2.70 for conventional fiber, and splicing, water vapor and wavelength-dependent leakage are all unsolved.
+
+## 1966: Glass sets a floor
+
+After Charles Kao's 1966 paper, the core of an optical fiber was fused silica. Glass. Glass is great, and solid glass cores rebuilt communications from the ground up. But glass brings two things in with it.
+
+The first is speed. Light moves through fused silica at about 200,000 kilometers per second, and through a vacuum at about 300,000 — 50% faster, which is a third less propagation delay. The second is attenuation. Light loses power as it travels, and worse attenuation means worse signal-to-noise. Today's solid core fibers sit at roughly 0.14–0.15 dB per kilometer, which sounds tiny until you translate it: 3% of the power gone per kilometer, and half the signal gone nine to twelve miles in. On cables that span oceans, shaving the loss even slightly means fewer amplifiers and a stronger received signal.
+
+The thing in the way has a name: Rayleigh scattering. As fused silica cools it keeps small, random density fluctuations, and light hitting them gets scattered and lost. It is the largest remaining loss source in telecom fiber, and the record shows how immovable it is — attenuation was about 0.154 dB per kilometer in 1985, and the best today is around 0.139. Dopants can reduce the fluctuations, but you have to compensate on refractive index. To remove Rayleigh scattering there is one route left: take the glass core out.
+
+## Late 1800s to the 1970s: why empty tubes didn't work
+
+Piping electromagnetic waves down hollow tubes is an old idea. Lord Rayleigh and J.J. Thomson, the electron man, both discussed it in the late nineteenth century, and by the 1940s such metal tubes — waveguides — routinely carried magnetron microwave energy to an antenna.
+
+Try the same with optical light and it leaks badly. Solid silica fiber relies on total internal reflection, which requires the core's refractive index to exceed the cladding's. Air is 1 and glass is 1.5, so a hollow core sits lower than its cladding, you get only partial reflection at the interface, and power drains away. People knew this. Before Kao's paper, researchers moved laser light through underground pipes using a series of focusing lenses: the beam spreads as it travels, a lens refocuses it, and you dodge the losses from bouncing off the tube walls. The arrangement is rod straight, though, and a disturbance as small as cars driving past can knock the light and the lenses out of alignment. Glass fibers simply worked better.
+
+## 1978 to 2002: two detours around total internal reflection
+
+In the early 1980s people took a second look. In 1981 two Japanese scientists at the Electrotechnical Laboratory published a hollow-core fiber with a cladding made of a special lead-oxide glass, built to carry CO2 laser light. The authors admitted the attenuation was worse than some specialty fibers with solid KRS-5 cores, and then laid out the upside: besides the known speed benefit, a hollow core cannot expand or melt down from heat, go opaque from thermal aging, or break under mechanical and thermal shock.
+
+The other detour came earlier. In 1978 Pochi Yeh and Amnon Yariv of Caltech, with Emanuel Marom of Hughes Research Laboratories, proposed hollow-core fibers based on Bragg reflection. You know Bragg reflectors from EUV machines: put two layers with sharply different refractive indices at the right spacing, hit them at the right angle, and they reinforce each other into an intense reflection. Bragg fibers apply that to fiber. Lovely idea, brutal to build — you have to merge wildly incompatible materials to very tight tolerances. The tension there is what I find interesting: the bigger the index difference, the better the reflection, and the harder the two materials are to bond.
+
+Not until 2002 did an MIT team led by Temelkuran stack alternating polymer and chalcogenide glass and draw it into a true Bragg fiber. It worked, and Bragg fibers now guide CO2 laser light for laser surgery. That is a niche, and the reliance on specialty materials rather than fused silica keeps it one.
+
+## 1987: a leaking laser becomes the photonic crystal
+
+In 1987 Eli Yablonovitch, a researcher at Bell Communications Research, had a problem: his semiconductor lasers were leaking energy through spontaneous emission at unwanted frequencies, which was inefficient and had to be suppressed.
+
+His fix came from solid state physics, which has a well-known notion of a bandgap — a forbidden energy zone inside a solid where no electrons can be, so electrons jump it, absorbing or releasing energy as they go. He published a paper proposing that carving voids into a transparent material in a periodic pattern yields something like a crystal lattice, and that such a structure can interfere with electromagnetic waves like light and stop them propagating. Done right you get a photonic bandgap: light of a certain wavelength cannot pass through it from any direction, so it has to bounce.
+
+By coincidence Sajeev John at Princeton had arrived somewhere similar. The two met, compared notes, coined the phrase "photonic crystal," and set about making one. Over the following years they and the wider community kept redesigning lattices, because some designs turned out to pass light if it entered from a particular direction. Four years in, they nailed it with a cubic structure showing a full 3D photonic bandgap for microwaves — reflective from every direction.
+
+The concept reached a physicist at the University of Bath named Philip Russell, who saw that photonic bandgaps might be useful for optical fiber.
+
+## 1991 to 1999: the "holey fiber" nobody believed in
+
+In 1991 Russell proposed a hollow-core fiber based on photonic crystals: build a bandgap cladding structure out of glass and wrap it around an air channel. Since light cannot propagate through the cladding's bandgap, it has no option but to reflect back into the core and travel the fiber's length without total internal reflection. He called it "holey fiber," with an "e." Almost nobody believed it could be made.
+
+In 1995 his team introduced a manufacturing method called stack and draw: assemble rods and capillaries into a burrito-like preform several times larger than the target, then draw it repeatedly down to size. Those 1995 fibers had solid cores, so they don't count. Four years later, in 1999, Russell's team published the first fibers with actual hollow cores in *Science*. *Science* ran photographs, and the host's verdict — positively trypophobia-inducing — got a laugh out of me.
+
+Performance was rough: the structure confined only particular wavelength bands, variations in it trapped light in one section while leaking it in another, and coupling light in cost a lot. It still mattered enormously, because this class of hollow-core fiber — and the next — is made of nothing but fused silica and air. What traps the light is the structure, not the material.
+
+## The 2000s: anti-resonant designs won the market, the theory is still arguing
+
+Photonic crystal fibers pulled more researchers in, and the second major category of hollow core came out of it. A Bath team led by Benabid built a hollow core wrapped in a thin glass web of alternating triangles and hexagons — the Kagome lattice, named after a Japanese basket-weaving pattern. To their surprise it transmitted a broader wavelength range than the original photonic bandgap fiber, including visible and near-infrared. It guides white light. Minimum reported loss came in under 3 dB per meter between 350 and 1,700 nanometers, with one big spike at 1,390.
+
+Later work simplified the hard-to-manufacture Kagome design down to a cluster of thin glass capillary tubes around a hollow core: the Hollow Core Anti-Resonant Fiber, or HC-ARF. If photonic bandgap fibers look like a buzzing honeycomb around a void, anti-resonant fibers look far plainer, and perhaps for that reason they dominate the market today — though the more advanced cladding designs now nest capillaries inside each other like Russian dolls, so the complexity is back.
+
+Then my favorite part: how these work is still contested. Simulate light hitting the silica cladding surfaces and no photonic bandgap shows up, yet certain modes propagate anyway. Two analytical frameworks compete. ARROW — Anti Resonant Reflecting Optical Waveguide — holds that the glass walls and capillaries act like Fabry-Perot microresonators, essentially mirrors: light enters the capillaries and bounces around, exits the walls and leaks out at resonant wavelengths, and gets thrown back into the core at anti-resonant ones. ARROW has been modified into variants like SPARROW. But one result it cannot explain: early designs used multiple rings of cladding, and when researchers cut it to a single ring of air holes the leakage barely got worse. Hence a newer model, Inhibited Coupling, which says the glass walls do carry modes that can take energy away from the core, yet the wall modes and the core modes match up so poorly that most of the light stays put. The host's analogy is two lanes: the hollow core is a fast lane for passenger cars, the glass cladding a dedicated bus lane beside it, and a mode in one cannot cross into the other. Azimuthal confinement and curved boundaries may be in play too. The debate continues.
+
+## Late 2010s: the fight was inside the draw tower
+
+For decades the obstacle was manufacturing and cost. Everything depends on the design being precise, and precision is hard to hold at scale and over distance. You heat a preform in a furnace and draw it slowly down to size, and the hard part is preserving the arrangement and relative dimensions of those cladding capillaries while you heat and stretch them. Surface tension and differential pressure warp the structure and create loss, and because these are sub-micron effects, deviations of a few nanometers have consequences.
+
+In the late 2010s and early 2020s people began to get past this, partly by applying different gas pressures inside the various hollow regions of the preform during the draw, countering the glass's surface tension. Furukawa's OFS, later merged into a company called Lightera, and Lumenisity, a commercial spinout from the University of Southampton's Optoelectronics Research Centre, started selling the stuff.
+
+## Now: high-frequency traders bought first, AI data centers took over
+
+The first big buyers were high-frequency trading firms, who live or die on getting orders to the exchange ahead of the next guy and had direct use for the speed. It helped that their runs are short — a few miles to tens of miles — which sidesteps the long-distance problems. That early demand pulled in other buyers, AI data centers among them.
+
+Data center builders are adopting hollow core for the same reason as the Flash Boys: they want the 30% speed gain, which feeds straight into compute latency for cloud workloads and LLM training. AWS's Matt Rehder said availability zones are made of multiple data centers that customers treat as one logical facility, that making this work needs latency under roughly half a millisecond, and that the constraint limits how far apart facilities can sit. Hollow core widens the radius and gives flexibility when land or power isn't available close enough together. He also said plainly that it costs significantly more than traditional fiber today, and that if it enables expansion you otherwise couldn't build, the trade-off still works. Estimates suggest that in a latency-limited network, swapping solid for hollow core improves reach by some 45%, which doubles the networked area.
+
+It matters most for LLM training, where tens of thousands of GPUs work together and the interconnect has to keep them fed. Hollow core can link clusters dozens of kilometers apart while staying inside the latency budget, and the faster transport eases traffic congestion. Huawei has done a lot of research here, which the host notes makes sense given the disadvantages they work around.
+
+Microsoft has been building a whole supply chain: it acquired Lumenisity in December 2022 and built a factory for it, Satya Nadella announced in November 2024 that it would deploy over 15,000 kilometers within two years, and a year later the company shared results from a 1,200-kilometer pilot carrying live traffic. The loss curve tells the story: 2.5 dB per kilometer at acquisition, far worse than solid core, then under 0.2 dB per kilometer across 66 terahertz a few years later, and 0.091 dB at 1,550 nanometers.
+
+## What to watch next
+
+Cost first. A 2024 installation bid for a mainland Chinese telecom project quoted about $13.45 per kilometer for a 20-kilometer reel of hollow core, against $2.70 for traditional solid fiber. Second, most data centers run multimode optical modules and fibers, and hollow core leaks badly at certain wavelengths, which needs work. Third, splicing and fusing hollow core is tricky; bad splices cause loss and instability, and can open the hollow core to outside air and water vapor. Finally there are open questions about long-term resiliency and maintenance, since water vapor diffusing into the core affects performance and may even drive chemical reactions.
+
+The host expects those barriers to fall in time, and takes pleasure in how the AI boom revived moribund corners like power semiconductors and photonics. Without ChatGPT, he reckons hollow core might still be carrying trades 600 yards to and from the stock exchange.
+
+## When a headline says "breakthrough," which column I look at
+
+My first reaction to the word "breakthrough" is suspicion, because it costs nothing to write. This episode handed me a usable filter: look at the number that got broken, and ask who set its floor.
+
+Solid fiber went from 0.154 to 0.139 in forty years because the floor was set by the material itself — the density fluctuations silica keeps as it cools, which is exactly what Rayleigh scattering feeds on. Process, design and doping can shuffle things above that floor and no further. Hollow core went from 2.5 to 0.091 in a few years because it removed the thing that set the floor. So the question I ask first is whether a given advance replaced the source of the limit. The ones that didn't look like acceleration for a while and then settle back onto the same line.
+
+The same filter shows where hollow core is stuck now. Its bottleneck has moved: the concept is settled, the theory is still being argued over while the product ships, and what binds is holding sub-micron geometry through the draw, splice yield, and whether moisture gets in. Those are engineering and production-line problems, and they improve year over year as long as someone is paying. Whenever I read a "the technology is finally ready" story, I try to locate which layer the bottleneck sits in now, because once it moves to the factory floor the protagonist of the story has changed.
+
+## Five times the price, and people still buy it
+
+The most portable thing in this episode is the arithmetic behind Rehder's answer. $13.45 against $2.70 per kilometer is five times the price, and on unit cost there is nothing to discuss. But he was doing different arithmetic: the expansion you couldn't build for lack of nearby land and power now gets built.
+
+I have fallen into this hole myself, because unit price is easy to look up, easy to tabulate, easy to put in two columns. Unit price only answers "of two things that both work, which is cheaper." When one option turns an impossible thing possible, the basis has to become the total cost of the alternative — how long to find another site, what another power feed costs, or whether you simply don't build. That's why I slow down when someone concludes "too expensive to go mainstream": the sentence assumes both sides are doing the same job.
+
+There's a flip side I watch too. If the latency constraint isn't tight, that 45% of extra reach buys nothing, and five times the price is just five times the price. So whether this is worth it lives in the buyer's constraint, not the fiber's spec sheet. When I see someone generalize from it to a whole industry, I go looking for whether that constraint still holds.
+
+## Further reading
+
+- Asianometry, "Hollow Core: Breakthrough Optical Fiber," 29 November 2026
+- Charles Kao's 1966 paper on dielectric waveguides for optical communication, the origin of everything above
+- Russell et al., first hollow-core photonic bandgap fibers, *Science*, 1999
+- Microsoft's public disclosures on its hollow-core pilot and loss results, from November 2024
+- Matt Rehder (AWS, VP Network Engineering), interview, February 2026
+
+## The one thing to take with you
+
+One idea: when a number barely moves for years, the limit usually lives in some part of the system you haven't considered touching, and getting the number to jump a tier means naming that part first and then asking what happens if it's gone. Forty years from 0.154 to 0.139 wasn't a shortage of effort — and this is the part I want to drive home — that was silica itself talking, and every improvement made inside the glass could only work around it.
+
+Here's something I've tried that you can do today. Pick one thing you've been adjusting for two or three years, where each change helps a little and nothing ever jumps a tier. Mine was sleep; a commute works, so does how you get along with a particular person, or a time in some sport. On paper, write one sentence: what sets the floor on this. You're not allowed to write "I lack discipline" — it has to be something concrete: a time of day, a room, a person you're committed to seeing, a rule you operate under. Then write a second sentence: what this would look like if that thing vanished from it. The first time I did this, the second sentence showed me I'd spent years optimizing around a premise that had stopped existing.
