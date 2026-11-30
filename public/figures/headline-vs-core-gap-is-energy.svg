@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="整體通膨的柱子比核心通膨高出一截，高出來的部分標示為能源，核心柱子停在虛線高度。">
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+  .t{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+</style>
+<rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+<text class="t" x="60" y="62" font-size="27" font-weight="700" fill="var(--ink)">多出來的那一截，不在核心裡</text>
+<text class="t" x="60" y="96" font-size="16" fill="var(--dim)">美國 2026 年 9 月消費者物價，年增率</text>
+
+<line x1="120" y1="480" x2="900" y2="480" stroke="var(--line)" stroke-width="2"/>
+<line x1="120" y1="272" x2="900" y2="272" stroke="var(--grey)" stroke-width="2" stroke-dasharray="8 6"/>
+
+<rect x="230" y="272" width="150" height="208" fill="var(--accent)" opacity="0.85"/>
+<rect x="230" y="184" width="150" height="88" fill="var(--warn)"/>
+<rect x="620" y="272" width="150" height="208" fill="var(--accent)" opacity="0.85"/>
+
+<text class="t" x="305" y="166" font-size="22" font-weight="700" fill="var(--ink)" text-anchor="middle">3.7%</text>
+<text class="t" x="695" y="254" font-size="22" font-weight="700" fill="var(--ink)" text-anchor="middle">2.6%</text>
+<text class="t" x="305" y="512" font-size="20" font-weight="700" fill="var(--ink)" text-anchor="middle">整體</text>
+<text class="t" x="695" y="512" font-size="20" font-weight="700" fill="var(--ink)" text-anchor="middle">核心（扣食物與能源）</text>
+
+<path d="M420 184 L560 184" stroke="var(--warn)" stroke-width="3"/>
+<path d="M420 272 L560 272" stroke="var(--warn)" stroke-width="3"/>
+<path d="M490 184 L490 272" stroke="var(--warn)" stroke-width="3"/>
+<text class="t" x="500" y="222" font-size="19" font-weight="700" fill="var(--warn)">1.1 個百分點</text>
+<text class="t" x="500" y="248" font-size="16" fill="var(--dim)">大頭是能源</text>
+</svg>
