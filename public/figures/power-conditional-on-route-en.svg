@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="A fork diagram: routing through New York gives the threat weight, routing around it makes the threat fall flat, and the condition line thins with use">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .ttl { font-size:27px; fill:var(--ink); font-weight:700; }
+    .grp { font-size:20px; fill:var(--ink); font-weight:700; }
+    .lbl { font-size:16px; fill:var(--ink); }
+    .sub { font-size:15px; fill:var(--dim); }
+    .end { font-size:22px; fill:var(--ink); font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+  <text class="ttl" x="60" y="62">Route = power</text>
+
+  <circle cx="150" cy="240" r="16" fill="var(--ink)"/>
+  <text class="lbl" x="150" y="286" text-anchor="middle">A payment</text>
+
+  <path d="M166 240 L430 150" stroke="var(--accent)" stroke-width="4" fill="none"/>
+  <rect x="440" y="110" width="220" height="80" rx="12" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+  <text class="grp" x="464" y="158">Via NY</text>
+  <path d="M660 150 L750 150" stroke="var(--accent)" stroke-width="4"/>
+  <text class="lbl" x="766" y="144">Cut off</text>
+  <text class="sub" x="766" y="170">Has teeth</text>
+
+  <path d="M166 240 L430 340" stroke="var(--grey)" stroke-width="4" fill="none"/>
+  <rect x="440" y="300" width="220" height="80" rx="12" fill="var(--card)" stroke="var(--grey)" stroke-width="2"/>
+  <text class="grp" x="464" y="348">No NY</text>
+  <path d="M660 340 L750 340" stroke="var(--grey)" stroke-width="4"/>
+  <text class="lbl" x="766" y="334">Go ahead</text>
+  <text class="sub" x="766" y="360">No bite</text>
+
+  <text class="sub" x="60" y="452">Condition: no substitute</text>
+  <path d="M60 470 L900 482" stroke="var(--warn)" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M60 470 L900 482" stroke="var(--page)" stroke-width="4" fill="none" opacity="0"/>
+  <text class="end" x="60" y="524">Each use thins it</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Top row settles with a plus and a minus inside one box, while the bottom row sends the same money three hops along four nodes">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .ttl { font-size:27px; fill:var(--ink); font-weight:700; }
+    .grp { font-size:20px; fill:var(--dim); font-weight:700; }
+    .lbl { font-size:16px; fill:var(--ink); }
+    .sub { font-size:15px; fill:var(--dim); }
+    .end { font-size:22px; fill:var(--ink); font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text class="ttl" x="60" y="62">1 ledger, 3 hops</text>
+
+  <text class="grp" x="60" y="128">Cleanest</text>
+  <rect x="60" y="150" width="400" height="120" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <text class="lbl" x="84" y="186">At Citi</text>
+  <text class="end" x="84" y="232" fill="var(--accent)">−1</text>
+  <text class="end" x="150" y="232" fill="var(--accent)">+1</text>
+  <text class="sub" x="210" y="232">Netted</text>
+  <text class="sub" x="500" y="218">0 hops</text>
+
+  <text class="grp" x="60" y="340">Common case</text>
+  <circle cx="110" cy="412" r="26" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="370" cy="412" r="26" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="620" cy="412" r="26" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="870" cy="412" r="26" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="136" y1="412" x2="344" y2="412" stroke="var(--accent)" stroke-width="3"/>
+  <line x1="396" y1="412" x2="594" y2="412" stroke="var(--accent)" stroke-width="3"/>
+  <line x1="646" y1="412" x2="844" y2="412" stroke="var(--accent)" stroke-width="3"/>
+  <text class="lbl" x="110" y="470" text-anchor="middle">Turkey</text>
+  <text class="lbl" x="370" y="470" text-anchor="middle">Citi</text>
+  <text class="lbl" x="620" y="470" text-anchor="middle">Fed</text>
+  <text class="lbl" x="870" y="470" text-anchor="middle">Argentina</text>
+  <text class="sub" x="240" y="396" text-anchor="middle">Hop 1</text>
+  <text class="sub" x="495" y="396" text-anchor="middle">Hop 2</text>
+  <text class="sub" x="745" y="396" text-anchor="middle">Hop 3</text>
+  <text class="end" x="60" y="528">No cash moves—books do</text>
+</svg>

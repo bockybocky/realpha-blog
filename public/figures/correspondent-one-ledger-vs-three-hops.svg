@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="上排一個方框內一加一減就結清，下排同一筆錢要沿四個節點跳三段">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .ttl { font-size:27px; fill:var(--ink); font-weight:700; }
+    .grp { font-size:20px; fill:var(--dim); font-weight:700; }
+    .lbl { font-size:16px; fill:var(--ink); }
+    .sub { font-size:15px; fill:var(--dim); }
+    .end { font-size:22px; fill:var(--ink); font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text class="ttl" x="60" y="62">同一本簿子，還是跳三關</text>
+
+  <text class="grp" x="60" y="128">最乾淨的版本</text>
+  <rect x="60" y="150" width="400" height="120" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <text class="lbl" x="84" y="186">花旗的簿子</text>
+  <text class="end" x="84" y="232" fill="var(--accent)">−1</text>
+  <text class="end" x="150" y="232" fill="var(--accent)">+1</text>
+  <text class="sub" x="210" y="232">帳內結清</text>
+  <text class="sub" x="500" y="218">零關卡</text>
+
+  <text class="grp" x="60" y="340">現實裡常見的版本</text>
+  <circle cx="110" cy="412" r="26" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="370" cy="412" r="26" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="620" cy="412" r="26" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="870" cy="412" r="26" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="136" y1="412" x2="344" y2="412" stroke="var(--accent)" stroke-width="3"/>
+  <line x1="396" y1="412" x2="594" y2="412" stroke="var(--accent)" stroke-width="3"/>
+  <line x1="646" y1="412" x2="844" y2="412" stroke="var(--accent)" stroke-width="3"/>
+  <text class="lbl" x="110" y="470" text-anchor="middle">土耳其</text>
+  <text class="lbl" x="370" y="470" text-anchor="middle">花旗</text>
+  <text class="lbl" x="620" y="470" text-anchor="middle">聯準會</text>
+  <text class="lbl" x="870" y="470" text-anchor="middle">阿根廷</text>
+  <text class="sub" x="240" y="396" text-anchor="middle">關一</text>
+  <text class="sub" x="495" y="396" text-anchor="middle">關二</text>
+  <text class="sub" x="745" y="396" text-anchor="middle">關三</text>
+  <text class="end" x="60" y="528">錢不會寄出去，只有簿子在加減</text>
+</svg>
