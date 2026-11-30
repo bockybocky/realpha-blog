@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="兩張散點圖對照：跌幅與營收規模無關，與持股名單重疊度呈正相關的斜線">
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:20px; font-weight:700; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+</style>
+<rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+<text class="t" x="70" y="62">同一批股票，兩種解釋的對帳</text>
+<rect x="60" y="92" width="400" height="368" rx="10" fill="var(--card)"/>
+<rect x="500" y="92" width="400" height="368" rx="10" fill="var(--card)"/>
+<text class="g" x="80" y="128">終端需求壞了</text>
+<text class="g" x="520" y="128">擁擠部位平倉</text>
+<line x1="100" y1="160" x2="100" y2="420" stroke="var(--line)" stroke-width="2"/>
+<line x1="100" y1="420" x2="440" y2="420" stroke="var(--line)" stroke-width="2"/>
+<line x1="540" y1="160" x2="540" y2="420" stroke="var(--line)" stroke-width="2"/>
+<line x1="540" y1="420" x2="880" y2="420" stroke="var(--line)" stroke-width="2"/>
+<circle cx="140" cy="210" r="9" fill="var(--grey)"/>
+<circle cx="190" cy="380" r="9" fill="var(--grey)"/>
+<circle cx="240" cy="190" r="9" fill="var(--grey)"/>
+<circle cx="290" cy="340" r="9" fill="var(--grey)"/>
+<circle cx="350" cy="250" r="9" fill="var(--grey)"/>
+<circle cx="410" cy="200" r="9" fill="var(--grey)"/>
+<line x1="560" y1="408" x2="870" y2="178" stroke="var(--accent)" stroke-width="3" stroke-dasharray="8 7" opacity="0.7"/>
+<circle cx="575" cy="398" r="9" fill="var(--accent)"/>
+<circle cx="630" cy="372" r="9" fill="var(--accent)"/>
+<circle cx="685" cy="300" r="9" fill="var(--accent)"/>
+<circle cx="735" cy="262" r="9" fill="var(--accent)"/>
+<circle cx="800" cy="205" r="9" fill="var(--accent)"/>
+<circle cx="855" cy="182" r="9" fill="var(--accent)"/>
+<text class="b" x="112" y="176">跌幅大</text>
+<text class="b" x="552" y="176">跌幅大</text>
+<text class="b" x="140" y="446">營收規模</text>
+<text class="b" x="580" y="446">持股名單重疊度</text>
+<polygon points="440,420 428,414 428,426" fill="var(--line)"/>
+<polygon points="880,420 868,414 868,426" fill="var(--line)"/>
+<text class="c" x="70" y="510">跌幅跟著重疊度走，不跟著營收走。</text>
+</svg>
