@@ -71,7 +71,8 @@
     ]},
     { id: 'life', label: '生活', sites: [
       { id: 'health', host: 'health',        name: '健康站', desc: '' },
-      { id: 'fitable', host: 'fitable',      name: '健身車', desc: '' }
+      { id: 'fitable', host: 'fitable',      name: '健身車', desc: '' },
+      { id: 'hoa',    host: 'hoa',           name: '管委會日誌', desc: '' }
     ]},
     { id: 'make', label: '創作', sites: [
       { id: 'blog',   host: 'blog',          name: '部落格', desc: '聽我陪你做研究（公開）' },
