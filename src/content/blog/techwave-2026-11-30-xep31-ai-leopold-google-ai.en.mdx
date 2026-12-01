@@ -1,0 +1,81 @@
+---
+title: "Same 2027, Opposite Bets — Notes on Tech Wave XEP31"
+description: "Educational listening notes on the 30 November 2026 preview episode of the Mandarin podcast Tech Wave: host Harry works through the 167-page investor letter sent on 24 November by the AI-focused hedge fund Situational Awareness LP, run by former OpenAI researcher Leopold Aschenbrenner, who lost 67% in a single month this July while the fund's cumulative net return stays above 400%; the letter's core observation is that finance people and San Francisco tech people both expect a 2027 inflection in opposite directions. Also includes a week of hands-on notes on Gemini 4 Neon and Antigravity. Educational notes, not investment advice, no stock recommendations, my reading may be wrong."
+slug: "techwave-2026-11-30-xep31-ai-leopold-google-ai"
+lang: "en"
+pubDate: 2026-12-01
+category: "investing"
+kind: "podcast-notes"
+tags: ["Tech Wave", "podcast notes", "AI investing", "Gemini", "risk management"]
+ogImage: "/covers/techwave-2026-11-30-xep31-ai-leopold-google-ai-cover.png"
+cover: "/covers/techwave-2026-11-30-xep31-ai-leopold-google-ai-cover.png"
+---
+
+![A single-track railway before dawn, a set of points in the foreground splitting the rails into two roads, one running into the warm light of sunrise, the other disappearing into cold blue fog](/covers/techwave-2026-11-30-xep31-ai-leopold-google-ai-cover.png)
+
+> Hope, comforter in danger, harms no one who has something to spare to lean on it. But those who stake everything learn what hope is by nature — a spendthrift — and they learn it only when it has ruined them.
+>
+> —— Thucydides, *History of the Peloponnesian War*, Book V, the Melian Dialogue (c. 400 BC; my translation)
+
+On the 30 November 2026 episode of the Mandarin podcast *Tech Wave*, host Harry works through the 167-page investor letter the AI-focused hedge fund Situational Awareness LP sent out on 24 November. The fund was founded by former OpenAI researcher Leopold Aschenbrenner — the man behind this July's blow-up, down 67% in a single month — and Harry notes that measured from inception the same fund's cumulative net return is still above 400%. The passage being passed around most is Leopold's: he spends half of each day with people in finance and the other half with people in San Francisco tech, both camps expect an inflection in 2027, and the directions are opposite — "a year from now, either we get our faces ripped off, or the market does." This episode is the free preview; it stops at the opening of the letter's first section, so the reasoning behind the show title's "why be short Nvidia and TSMC" is not in this audio.
+
+## Can you still listen to someone who lost 67% in a month?
+
+Harry says yes, and his reason is specific: the blow-up was a risk-control failure, four times leverage, and a somewhat larger market correction was enough to break it. By his account Leopold has had few misses on direction over the past few years — long memory, energy and the semiconductor supply chain before they ran, short software before it broke — and that is the best record among hedge funds in public markets.
+
+I keep those two numbers in separate places: −67% in one month, and over +400% cumulative. They measure different things. One measures whether the direction was right, the other measures how big the position was. Harry's attribution is that the second one broke and the first one held. What bothers me here is that this attribution cannot be checked today — it takes the next turn in the market to show whether risk control got fixed, or whether the direction loosened along with it.
+
+Going back a step, the source of this whole view is the mid-2024 report called *Situational Awareness*. Back then AI models could not even use tools, and the report argued that scaling — stacking more model and more compute — would keep working and that data centre buildout would run far larger than people expected. Most of Wall Street scoffed at it. Two years on, the move in the semiconductor supply chain speaks for itself.
+
+## So where does the show title's "bullish AI, short Nvidia and TSMC" actually get unpacked?
+
+The map is here; the road is not finished. Harry splits the letter into four pieces — where AI capability goes next, how the market reads AI today, who wins and who loses from here, and the risks. The short case sits in the third piece, and the preview stops at the start of the first.
+
+What stands out is how differently he treats the four. Through the first two he says he nodded along the whole way, nodded like a pestle, and thought their grip on the key trends was right. By the third his description is that his head tilted further and further and the question marks piled up: some of the ideas push him to think harder, and many of the conclusions get a large question mark. His verdict on the document lands on the reasoning rather than the conclusions — you need not agree with where they end up; watching how they walk from technology to investment opportunity still leaves you with something new.
+
+What I wrote down is the split itself. The first half of a report gets full agreement from someone who knows the subject, the second half gets full doubt from that same person. That pattern shows up when one set of premises is pushed too far: between where the technology goes and who books the money sit pricing power, competition, substitution and where capital spending flows, and those layers do not follow the capability curve. What position the letter takes, I will wait for the full episode; I am not filling it in here.
+
+## Wall Street and Silicon Valley are this far apart — which side should I stand on?
+
+Harry says you have to pick, and he stands firmly with tech. The texture he adds matches my own experience. Talk to tech people and the topics are RSI (recursive self-improvement, this generation of AI helping build the next), AI attacking the Riemann hypothesis, scientific progress being accelerated. Talk to finance people and the topics are the bubble, the value of coding already being cashed in, Anthropic's revenue growth starting to flatten, next year looking poor. Same 2027, one camp turning up, the other turning down.
+
+Here I want to unpack one layer for anyone standing in the middle. "You have to pick a side" is about the call on direction; position size does not have to follow the same binary. You can stand with tech and still let "what do I lose if finance is right" decide how much you put behind it. The most expensive lesson in this episode sits right there — Harry rates Leopold's read on direction the sharpest in public markets, and that person still lost two thirds in a month, with the difference coming from the four-times leverage. Picking a side decides what you watch; position size decides whether you survive.
+
+## Is Google genuinely back this time?
+
+Harry's verdict is that the model is back and the tool is not. Gemini 4 Neon, released on 19 November, holds its own against frontier models like Astra, Fable and Opus 5.5 on the coding work engineers care about most — and it is a mid-sized model, with the larger flagship Carbon above it. He points out that Sundar Pichai's launch post used the standard mid-tier framing: a good balance of frontier intelligence, speed and cost, which reads as less bright than the flagship but cheaper and faster. Instead Neon turned out more useful than Carbon, everyone now subscribing to Gemini is doing it for Neon, and Google's own messaging mislabelled the model's position.
+
+His week of comparison runs like this: on knowledge work Neon matches Astra 6.2 in quality and most tasks are too close to call; on speed Neon runs slightly slower; on API price it comes in about 60% below Astra. On interface taste and user experience he rates Neon weak — ugly colour choices, interfaces that get needlessly complicated — and says nobody has passed Fable here in the past year. On coding he runs his old test: have the AI build *Clash Royale* with every game mechanic correct. Neon's version got the mechanics right; Astra 6.2's turned the cards into a grid you had to place them into, and his reaction was "where did the grid even come from?"
+
+On the tool side, Antigravity — Google's desktop agent product, which handles general knowledge work as well — comes out badly. The default permission mode is called auto, letting the agent decide when to ask, and a simple 15-minute task asked him over thirty times: may I search your Gmail for this keyword, may I read this email, then the next email, each one needing a click before anything moves. Add that it rarely shows its thinking — he dictates his instructions by voice and sends them unedited, so he needs a glance at the agent's reasoning to confirm it has not drifted — and that you cannot drag a file into the window. The model is a bargain; the friction is all in the tool.
+
+## If the models are this good, why is my personal AI assistant still missing?
+
+Harry's answer is that it is stuck on product and compute. He uses Anthropic as the example: the model capability is there (Grok Bot got strong once it ran on Claude), yet their own personal agent, Claude Duet, is still in small-scale beta while Muse has been out for three months. He gives two reasons and flags the second as a guess.
+
+The first is that the product details have to be trained into the model. When to message you unprompted and when to stay quiet, which of a hundred ways to deliver the same piece of information — those come from post-training giving the model the tendency; a few toggles in the interface will not carry it. The second is that CPUs are short: training is no longer only pre-training, and the RL stage of post-training needs agents running huge numbers of rollouts in simulated environments, which eats CPU. Existing services eat it too, new agent services want another pile, and he says Anthropic engineers and PMs on recent shows all mention how hard internal resources are being fought over.
+
+For Google he judges the model capability already in place, with product and compute left to go; the earlier attempt called Gemini Spark he has never seen anyone use, and his guess is early next year for a new personal agent. As for why Neon is suddenly this strong, the account he has heard is that Google tried routing the engineering team's usage feedback straight back to the research team and training it into this model, found the result startling, and shipped early. That one is hearsay, and he labels it as something he heard.
+
+## So what can I do with this episode myself?
+
+If you have been through this — the direction was right and the money did not show up, or the gains got eaten by one drawdown — the material in this episode points straight at that gap. Harry rates Leopold's read on direction the sharpest in public markets, and that person lost two thirds in a month this July. The direction ledger and the size ledger are two separate books, and most of us only keep the first one, then review by asking only "was I right?"
+
+The first thing I started doing is writing the two books separately. Two lines per decision: what I am basing the direction on, and what I lose if the opposite turns out true. Keeping them apart has a side effect — the more confident the first line reads, the more I inflate the second one, and that moment of inflation is the brake that stops a four-times-leverage situation before it starts.
+
+The second is sorting what I hear into kinds. Three kinds are mixed together in this episode: checkable facts (released 19 November, a 167-page letter, roughly 60% cheaper on API), the host's judgements (the blow-up was risk control, he stands with tech), and hearsay (the RSI flywheel, engineering feedback trained into Neon, Anthropic stuck on CPU, which he marks as a guess). I now split any set of show notes into those three before deciding what to act on — and a speaker willing to label his own guesses turns out to be the more usable source.
+
+The third comes from the gap between Neon and Antigravity: capability arriving and product arriving are two events. That carries over to reading companies — between a company demonstrating something and collecting money for it reliably sit compute, interface and permission defaults, and how long that friction takes to clear is hard to read off a technology headline.
+
+## Sources worth your time
+
+- *Tech Wave*, 30 November 2026, XEP31 preview, hosted by Harry; the full episode is Pro members' content, and the show notes link the letter itself at the bottom.
+- Situational Awareness LP's investor letter of 24 November 2026, 167 pages, with the last few dozen pages covering the fund itself.
+- Leopold Aschenbrenner's mid-2024 report *Situational Awareness* — its claims about scaling and data centre scale can now be marked against what happened.
+- Gemini 4 Neon, released 19 November 2026. To run Harry's comparison yourself, give it a real task that takes over 20 minutes and touches several tools along the way.
+
+## The one thing to take away
+
+Being right on direction and being right on size are two separate ledgers. −67% in a month and +400% cumulative hold at the same time because they are booked in different places — and most people keep only the first book, so they misread a sizing error as a judgement error and fix the wrong thing next time.
+
+Here is something I have tried, and it has nothing to do with investing. Take one thing you recently got right or got wrong — a job change, finally saying the hard thing to someone, signing up for a course, moving a child to another school — and write two lines on paper. First line, the direction: what you were basing that call on at the time. Second line, the size: how much time, money and emotion you put in, and what you would have left if the direction were wrong. When you finish you will see which line you were more honest on.
