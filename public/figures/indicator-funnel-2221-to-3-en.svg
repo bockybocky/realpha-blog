@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="A long bar for 2,221 tested indicators splits into three shorter bars, and the bar for those that passed is barely a dot">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:19px; fill:var(--ink); }
+    .n { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text class="t" x="48" y="62">Indicators tested</text>
+
+  <rect x="48" y="96" width="864" height="52" rx="6" fill="var(--card)" stroke="var(--line)"/>
+  <text class="g" x="66" y="129">Tested  2,221</text>
+
+  <rect x="48" y="196" width="414" height="44" rx="5" fill="var(--grey)"/>
+  <text class="g" x="478" y="225">Frozen 1,063</text>
+
+  <rect x="48" y="258" width="253" height="44" rx="5" fill="var(--grey)"/>
+  <text class="g" x="317" y="287">Dropped 650</text>
+
+  <rect x="48" y="320" width="196" height="44" rx="5" fill="var(--grey)"/>
+  <text class="g" x="260" y="349">Testing 503</text>
+
+  <rect x="48" y="382" width="8" height="44" rx="2" fill="var(--accent)"/>
+  <text class="g" x="72" y="411">Passed  3</text>
+
+  <line x1="48" y1="462" x2="912" y2="462" stroke="var(--line)" stroke-width="2"/>
+  <text class="c" x="48" y="506">The passing bar is almost invisible</text>
+  <text class="n" x="48" y="536">Bar length proportional to count; Sep to Dec 1, 2026</text>
+</svg>

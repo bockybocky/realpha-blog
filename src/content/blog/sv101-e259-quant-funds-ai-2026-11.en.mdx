@@ -1,0 +1,110 @@
+---
+title: "He Loses a Few Thousand a Year, So the Quant Firm Hired Him: Notes on Silicon Valley 101 E259, Plus What 2,221 Indicators Taught Me"
+description: "On November 23, 2026, episode 259 of Silicon Valley 101 had XTX Markets research director Atlas Wang and quant veteran Wei Wu explain how quant giants are betting on AI: backtests measured in years, and no touching a losing model while losses stay inside the expected range. I compare that with my own indicator tests and turn it into a simple habit of writing your limits down before you need them. Investment education only, not stock advice."
+slug: "sv101-e259-quant-funds-ai-2026-11"
+lang: "en"
+pubDate: 2026-12-01
+category: "investing"
+kind: "podcast-notes"
+tags: ["podcast", "Silicon Valley 101", "quant trading", "backtesting", "AI", "risk management", "education"]
+tldr: "Quant firms turn distrust of their own judgment into a system: backtests run for years, and losses inside a precomputed range get left alone. My own tests show how often a beautiful backtest falls apart on fresh data."
+ogImage: "/covers/sv101-e259-quant-funds-ai-2026-11.png"
+cover: "/covers/sv101-e259-quant-funds-ai-2026-11.png"
+---
+
+![Fauvist oil painting: a hall built from server racks, with a small figure standing above a flowing river of colored light](/covers/sv101-e259-quant-funds-ai-2026-11.png)
+
+> *The Master was free of four things: no guessing, no insisting, no clinging, no self.*<br/>
+> —— Confucius, *Analects* 9.4 (Spring and Autumn period; translation mine)
+
+Lately a set of unfamiliar names keeps showing up in AI news: Jane Street, XTX Markets, Hudson River Trading. They are some of the quietest trading firms on Wall Street, and also some of the most aggressive buyers of GPUs and AI talent in this cycle. Host Hongjun brought two insiders onto Silicon Valley 101, a Chinese-language tech podcast, to talk about it. The part that stayed with me was a job interview story.
+
+In episode 259 of Silicon Valley 101, released November 23, 2026, XTX Markets research director Atlas Wang recalled that his boss asked how his personal investing went. He said he reliably loses a few thousand a year, and the boss replied that this made him exactly the researcher they wanted, because he would never override the model with his own judgment. The whole episode keeps circling that idea: quant firms win with a system that stops people from changing their minds mid-trade. Backtests are measured in years, and a losing strategy is left alone as long as the loss stays inside a range worked out in advance. The catch is that the range has to exist before the losses start. A range you invent while losing protects nothing.
+
+## The interview where he admitted he was a bad investor
+
+Some context on XTX. It was founded in London in 2015, and Atlas said it has always had only a couple hundred employees, roughly ten times fewer than rivals of similar scale. Most of the money goes to compute. Its website lists a research cluster of more than 25,000 GPUs, and it is building its own data center in Finland. Atlas joked that they belong to a kind of "Cult of the Machine."
+
+That habit has spread this year. In April Jane Street signed a deal worth about $6 billion with cloud provider CoreWeave, and Bloomberg separately reported a roughly $13 billion compute arrangement with Crusoe, which neither company has confirmed. You will often see the two added together as "$19 billion." When I checked, only the $6 billion was announced by the companies themselves.
+
+Inside a firm like that, the interview makes sense. According to Atlas, the boss's conclusion was: you know your personal judgment counts for nothing. Someone on the show added that plenty of quant researchers are terrible personal investors, himself included, since he loses nearly every bet he makes. The calmest people in front of a model look pretty ordinary in front of their own brokerage account.
+
+I laughed at that, and the longer I thought about it the more it felt like the key to the episode. What these firms screen for is a person who knows they will be wrong and is willing to let rules written in advance make the call.
+
+## Then he explained why a pretty backtest is worth so little
+
+The host asked something a lot of people wonder about. If a strategy made money in a two-year backtest, why not run it for six months, collect the profit, and walk away?
+
+The answer came in two parts. First, the market decides whether you get fed. When the index climbs, most strategies make money, so a 30% month says little about the strategy itself, and serious firms judge a strategy on backtests that run for years. Second, and more uncomfortable: even with ten years of history, if you try enough variations you will find parameters that look great across the whole period. The only data you have never touched is the future, and the future takes too long to arrive.
+
+He contrasted this with large language models. During training, a model learns quickly whether it got something right. Market feedback arrives over years, buried in noise, with very little useful information in it. He called the problem "pathological," a search for a sliver of possibility inside the impossible. You need to have traded for a long time, or to have already done so, before you hold a trading record long and real enough to test against.
+
+I have lived a small version of this. Starting in early September, I took technical indicators that other people had shared publicly and tested them one by one against US stock history. As of December 1, I had looked at 2,221 of them: 1,063 frozen, 650 dropped, 503 still being tested, and only 3 that passed and made it into my regular toolkit, plus 2 that had just arrived and were not yet judged.
+
+![A long bar for the 2,221 indicators tested, split below into three shorter bars frozen, dropped, still testing, with the final "passed" bar shrunk to almost a dot](/figures/indicator-funnel-2221-to-3-en.svg)
+
+One result stuck with me. It was an indicator meant to flag when the market enters a quiet, range-bound, low-volatility state. On 1994 to 2018 data, it passed all four of my test windows (20, 60, 120 and 250 trading days). I had kept the data from January 2019 onward untouched, then ran it exactly once. It failed all four windows, and over one year it lagged the comparison group by 6.22%. The pass bar had been fixed before the run, and I did not go back to adjust it and try again. That would have spoiled the only clean exam I had.
+
+![On the left, four bars all rise above a threshold line; on the right, the same four all fall below it, the last one dropping the most](/figures/in-sample-four-pass-out-of-sample-four-fail-en.svg)
+
+What I worked out afterward was the idea of an effective sample. The post-2019 test looked like it had more than ninety thousand observations, but one-year returns overlap with each other, so there were only about seven truly independent years. That is my own arithmetic, and the show did not go there, but it explains why the guests insist on long backtests: plenty of data points, very few independent witnesses.
+
+![The top row shows many thin overlapping bars piled into a block; the bottom row shows just seven separate squares you can count at a glance](/figures/overlapping-returns-seven-independent-years-en.svg)
+
+The belief that a profitable backtest means a good strategy has a history. When computing was expensive and data scarce, researchers could only try a handful of combinations, and a backtest was close to an honest test. Back then the belief was right. Today anyone can try thousands of parameter sets in an afternoon, the same history gets interrogated over and over, and the backtest slowly learns to tell you what you want to hear.
+
+![As the number of trials grows, the backtest line keeps climbing while the line for unseen data stays flat](/figures/more-trials-prettier-backtest-en.svg)
+
+## On a losing day, they check the expected range first
+
+The host asked whether they feel the urge to step in when a model is losing.
+
+The answer was specific. Before a strategy goes live, the researchers already know how it loses under normal conditions: how often, how much, for how long. As long as real losses stay inside that range, they keep trusting the statistics. They may dig into the cause, but they don't rush to switch it off. They intervene in one situation: when performance drifts far from what testing predicted, which suggests the strategy may have stopped working.
+
+![A horizontal corridor marks the loss range set in advance; while the drawdown line moves inside it the label says hold, and only after it drops below the corridor does it say check](/figures/drawdown-corridor-inside-or-out-en.svg)
+
+Atlas, picking up on something the other guest, Wei Wu, said, put it this way: quant trading is the execution of a probabilistic edge. During a run of drawdowns, the human instinct is to step in, tweak parameters, and shut things down, and people often die in the last stretch of darkness before dawn because they broke the strategy's statistical distribution with their own hands. He called the ideal quant strategy an anti-human one.
+
+The other side of the risk matters too. The guests brought up the quant quake of August 2007, when everyone's signals were too similar: one firm started selling, other firms' models detected it and sold as well, and they all got hurt together. At the end of the episode Hongjun also mentioned Knight Capital, whose software error in 2012 lost more than $460 million in 45 minutes (the figure in the SEC's order). The deeper the automation, the more an error costs. "Leave it alone while it's losing" only works alongside "step in once it drifts outside the range." Drop either rule and something breaks.
+
+![On the left, five circles nearly overlap, showing signals that are too similar and selling that arrives all at once; on the right, five circles sit apart, showing uncorrelated signals stacked into a portfolio](/figures/similar-signals-stampede-vs-spread-en.svg)
+
+## With AI writing the code, he still reads every line
+
+On how AI is changing quant research, Atlas said something I related to. He suspects few people still read through the code Claude writes for them line by line. He still tries to, even when the AI writes for five minutes and he spends far longer reading. His reason: skip the review once, and the code piles up layer on layer until you can never catch up.
+
+He described a researcher's taste as two things: putting effort into deep changes, and knowing where something went wrong. In financial markets, he said, the small gains from patching an existing model mostly vanish once real trading noise is added. So they would rather keep trying new, uncorrelated signals and stack them into a portfolio.
+
+![A very thin bar of improvement lies inside a much wider gray band of noise and is completely covered by it](/figures/small-edge-swallowed-by-noise-en.svg)
+
+Near the end, Atlas floated an idea he himself called heretical. In quant trading, gathering information, producing signals and making decisions are all done by machines. In discretionary trading, AI handles the front end and people make the call. What about the reverse? Let people gather what has never been digitized, like hearing Stanford students say what's about to get hot, and let AI decide. His reasoning: once every digitized scrap of information has been used up, the remaining edge has to come from relationships between people, and relationships are hard to turn into data.
+
+Putting the two worlds from the episode side by side makes the contrast clearer:
+
+| | AI labs | Quant trading firms |
+|---|---|---|
+| What compute is for | Training the next, smarter model | Testing more unrelated ideas at once |
+| Shape of the bet | Concentrated on one main line | Many small signals stacked into a portfolio |
+| Speed of feedback | Visible during training | Measured in years, across several market regimes |
+| Biggest fear | Being overtaken | Everyone's signals converging into a stampede |
+| Role of people | Set direction, judge results | Write the limits, then stay out of the way |
+
+## Further thoughts: my system is losing money, should I switch it off?
+
+Friends ask me this a lot, and I ask myself even more. Following the logic of this episode, I break it into three layers.
+
+First, did you write down a limit before you started? If not, whatever you decide right now is your mood deciding, because "too much loss" is a standard you are inventing in the middle of losing.
+
+Second, if you did write one, compare where you are against it. Inside the limit, stick with the plan. Outside it, start checking whether the method has stopped working. Keeping those two steps apart makes things much quieter in your head. To set the limit, two questions are a good start: how deep and how long was the worst stretch this method has had before, and could your life handle something a bit worse than that? Take the more conservative answer and write it down. A number kept only in your head doesn't count, because your head will edit it while you're losing.
+
+Third, watch for big risks that sit outside the limit. There was a counterexample this year. According to a Fortune report in August, Jane Street lost about $15 billion in July, its first losing month in nearly a decade, and the report pointed to a few large bets on AI themes. The firm has not explained it publicly. Even the most disciplined institutions can take a hard fall on discretionary calls made outside the model, so the limit needs to cover the whole position, including the extra discretionary bet.
+
+One piece of arithmetic is worth keeping in mind. A 50% loss needs a 100% gain to get back to even, and falling from 100 to 20 needs a fivefold rise. That is why the guests say risk control matters more than making money.
+
+![One set of bars falls from 100 to 50 and must double to get back; another falls from 100 to 20 and must grow fivefold, so its climb back is much taller](/figures/loss-recovery-asymmetry-en.svg)
+
+## One thing to take with you
+
+What I took from this: the reasons to act should be written before the losses, so that during the losses you only have to compare.
+
+Here is what I have tried, if you'd like to as well. Next time you open a new position, before you hit the buy button, write two numbers on a sticky note: the most you'll accept losing in percent, and the most weeks you're willing to wait. Stick it on the edge of your screen. When the position starts losing, look at the note first. Inside the box, leave it alone; outside, re-examine. A month later, look at the note again and record whether you actually followed it. The same note works for a diet plan or the probation period at a new job.

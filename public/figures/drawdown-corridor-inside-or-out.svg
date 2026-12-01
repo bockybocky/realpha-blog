@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="一條水平走廊代表事前算好的虧損範圍，回撤線在走廊內起伏標示不動，掉出下緣後才標示檢查">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:20px; font-weight:700; fill:var(--ink); }
+    .n { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <text class="t" x="48" y="62">界線是事前畫的</text>
+
+  <rect x="48" y="150" width="864" height="130" fill="var(--card)"/>
+  <line x1="48" y1="150" x2="912" y2="150" stroke="var(--line)" stroke-width="3"/>
+  <line x1="48" y1="280" x2="912" y2="280" stroke="var(--line)" stroke-width="3"/>
+  <text class="n" x="48" y="140">界線上緣</text>
+  <text class="n" x="48" y="306">界線下緣</text>
+
+  <polyline points="60,200 160,240 250,180 340,255 430,210 520,262 610,230 690,272" fill="none" stroke="var(--accent)" stroke-width="5"/>
+  <polyline points="690,272 760,320 830,366 900,398" fill="none" stroke="var(--warn)" stroke-width="5"/>
+
+  <text class="g" x="300" y="128">界線內　→　不動</text>
+  <text class="g" x="724" y="430">出界　→　檢查</text>
+
+  <text class="c" x="48" y="486">界線先畫好，虧錢時只負責對照</text>
+</svg>
