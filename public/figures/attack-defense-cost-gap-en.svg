@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="On an illustrative multiple scale, the attacker sits at the far left and the defender at the far right, separated by the entire width of the axis.">
+<rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+<defs><style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .t { font-size:27px; font-weight:700; }
+    .g { font-size:20px; font-weight:600; }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:600; }
+</style></defs>
+<text class="t" x="60" y="68">Cost gap</text>
+<text class="b" x="60" y="100">Multiples, not dollars</text>
+
+<line x1="140" y1="320" x2="860" y2="320" stroke="var(--line)" stroke-width="3"/>
+<g stroke="var(--grey)" stroke-width="2">
+<line x1="140" y1="312" x2="140" y2="330"/>
+<line x1="380" y1="312" x2="380" y2="330"/>
+<line x1="620" y1="312" x2="620" y2="330"/>
+<line x1="860" y1="312" x2="860" y2="330"/>
+</g>
+<text class="b" x="140" y="356" text-anchor="middle">1</text>
+<text class="b" x="380" y="356" text-anchor="middle">10</text>
+<text class="b" x="620" y="356" text-anchor="middle">100</text>
+<text class="b" x="860" y="356" text-anchor="middle">1000</text>
+
+<circle cx="140" cy="320" r="15" fill="var(--warn)"/>
+<text class="g" x="140" y="276" text-anchor="middle" fill="var(--warn)">Attacker</text>
+<text class="b" x="140" y="248" text-anchor="middle">Off-the-shelf gear</text>
+
+<circle cx="860" cy="320" r="15" fill="var(--accent)"/>
+<text class="g" x="860" y="276" text-anchor="middle" fill="var(--accent)">Defender</text>
+<text class="b" x="860" y="248" text-anchor="middle">Rebuild whole system</text>
+
+<line x1="140" y1="196" x2="860" y2="196" stroke="var(--grey)" stroke-width="2" stroke-dasharray="7 7"/>
+<line x1="140" y1="188" x2="140" y2="204" stroke="var(--grey)" stroke-width="2"/>
+<line x1="860" y1="188" x2="860" y2="204" stroke="var(--grey)" stroke-width="2"/>
+<rect x="378" y="174" width="244" height="44" rx="10" fill="var(--card)" stroke="var(--line)"/>
+<text class="g" x="500" y="204" text-anchor="middle">Orders of magnitude apart</text>
+
+<text class="c" x="60" y="450">A gap this wide invites the attack</text>
+</svg>

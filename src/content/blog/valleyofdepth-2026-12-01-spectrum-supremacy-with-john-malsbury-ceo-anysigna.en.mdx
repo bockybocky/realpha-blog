@@ -1,0 +1,95 @@
+---
+title: "A Fixed Frequency Is a Published Coordinate — Notes on Valley of Depth with John Malsbury of AnySignal"
+description: "Educational listening notes on the 1 December 2026 episode of Valley of Depth with AnySignal co-founder and CEO John Malsbury: most satellite command-and-control radios launch locked to a single human-approved frequency, and a few thousand dollars of equipment can jam one once you know it. His case for designing dynamic systems, and where that case is weakest — the demand side. Not investment advice, no stock recommendations."
+slug: "valleyofdepth-2026-12-01-spectrum-supremacy-with-john-malsbury-ceo-anysigna"
+lang: "en"
+pubDate: 2026-12-01
+category: "investing"
+kind: "podcast-notes"
+tags: ["Valley of Depth", "podcast notes", "spectrum", "electronic warfare", "satellite comms"]
+ogImage: "/covers/valleyofdepth-2026-12-01-spectrum-supremacy-with-john-malsbury-ceo-anysigna-cover.png"
+cover: "/covers/valleyofdepth-2026-12-01-spectrum-supremacy-with-john-malsbury-ceo-anysigna-cover.png"
+---
+
+![An engineer crouched with a laptop at the base of a large dish antenna on a gravel pad at dusk, a line of smaller dishes shrinking away to the horizon behind](/covers/valleyofdepth-2026-12-01-spectrum-supremacy-with-john-malsbury-ceo-anysigna-cover.png)
+
+> One who is good at war does not wait to deploy his army; one who is good at removing trouble orders it before it is born; one who is good at defeating an enemy defeats him in the formless.
+>
+> —— *Six Secret Teachings*, "Dragon Strategy: The Momentum of Armies" (pre-Qin, attributed to Tai Gong, compiled in the Warring States period; my translation)
+
+On the 1 December 2026 episode of *Valley of Depth*, the host sat down with John Malsbury, co-founder and CEO of AnySignal. He has spent close to twenty years in RF — the engineering of putting data onto a radio signal and sending it through space — including eight years at SpaceX, and started the company in 2022. He says they have raised about $30 million, will cross $50 million of revenue next year and roughly $150 million the year after. The hardest stretch of the episode is his account of spectrum planning: the overwhelming majority of satellite command-and-control radios go up locked to one fixed frequency, assigned by one human writing an application and another human approving it, and once you know that frequency, a few thousand dollars of equipment off Alibaba will jam it. He says this is physics, which is why he can say it in public. His conclusion is that such systems have to be designed as dynamic ones — and for that to pay, somebody has to buy protection against a threat that has not happened yet. He admits that even the Space Force answered him with "we haven't heard that demand from our users."
+
+## What the episode is about
+
+Malsbury uses "RF" and "electromagnetic spectrum" interchangeably. In plain terms it means putting data onto a signal that travels through space: your phone, Bluetooth, Starlink, all of it. He describes what AnySignal is building as the operating system for the electromagnetic spectrum, with an asterisk — sometimes acoustics too, because water conducts, RF does not propagate underwater, and down there you switch to sound.
+
+His reason for picking the field is plain. Spacecraft, a soldier in the field, the radar systems that organize air traffic — they all run on RF, and when they stop working, things go badly for us and our allies. That struck him as a topic worth twenty years of mastery.
+
+The first half covers how the company entered through command and control. Midway through, the host throws a direct question: what is the risk people are not taking seriously enough? His answer is the centre of the episode.
+
+## Walking the argument one step at a time
+
+Look at how spectrum planning is done, he says, military systems included — and the documents are public, or what is public is the absence of them. Someone writes an application stating which frequency they will use and how much bandwidth. They email or file it to another human, who may run some analysis, may have a script to support the decision, and comes back with "yes, you can use that frequency." Then the thing goes to space with that one fixed frequency.
+
+Step one of the argument sits there: the decision is made by a human in the loop, so it is slow, and a slow process can only produce a static answer. Step two: even unpublished, the frequency is not hard to work out — satellites pass overhead, signals land, and anyone with time can find them. Step three is the cost column: once you know the frequency, the equipment needed to jam it can be assembled from a few thousand dollars of hardware off Alibaba. String those together and the attacker's cost sits orders of magnitude below the defender's.
+
+![An illustrative multiple scale runs left to right, with the attacker's dot at the smallest tick on the far left and the defender's dot at the largest tick on the far right, so the two dots sit a full axis-width apart.](/figures/attack-defense-cost-gap-en.svg)
+
+He then lays jamming out as a board. He calls it a six-dimensional beast: space, time — things keep changing with time — plus which frequency you operate on, plus which waveform you use. The waveform column is the one I wrote down, because it is a real trade. Some waveforms cram a lot of data into a narrow slice of spectrum, which is efficient and more vulnerable to jamming. Spread spectrum smears the signal out, your comms get slower, and it becomes much harder to suppress. To win the board you need to be able to move in all of those columns.
+
+![On the left a narrow, tall signal is completely buried by jamming energy, while on the right the same energy is spread into a wide, low band where the jammer wipes out only a small slice.](/figures/narrowband-vs-spread-en.svg)
+
+The hinge of his case lands on the adversary: the enemy is subject to the same physics. To jam you he also has finite power, a battery or a generator, and he has to decide where in space and where in frequency to spend it. So it becomes a game, and to win it you plan for a dynamic system. That is the real defect of static allocation — it reduces the opponent's decision to a single answer.
+
+## Why not encryption, more power, or more satellites
+
+I worked through this myself, because the three answers you hear more often in the market are these.
+
+Encryption does not touch the problem. Jamming is not an attempt to read your traffic, it is an attempt to stop you receiving it; locking the contents does nothing to someone who only wants your channel buried. More power just moves the same question up a level: you double your transmit power, your opponent doubles his, and he is on the ground, where electricity is easier to come by than it is in orbit. As for proliferation — the large-constellation approach of recent years buys spatial redundancy, so one buried satellite leaves another coming over the horizon. But if all of them are locked to predictable frequencies, the opponent is still working against one known coordinate, just more times. None of the three changes the original premise: the frequency is fixed and it is computable.
+
+![Two pairs of bars sit side by side, the right pair twice as tall overall as the left, yet the height gap between our side and the adversary is labelled as exactly the same ratio in both pairs.](/figures/power-doubling-same-ratio-en.svg)
+
+There is a more awkward alternative explanation, and Malsbury circles it himself: the static design is a regulatory artefact rather than an engineering choice. The human-in-the-loop licensing regime is what it is, so the systems can only be static. If that is the binding constraint, then technology that can hop frequency, waveform and network is not enough — someone also has to issue a licence that lets you hop. He is careful here. He says he is far from an expert in dynamic spectrum politics and marketplaces, and what strikes him is how siloed everything is: people barely know how to start asking each other the right questions, and getting commercial, government, NTIA and everyone else thinking the right way is work nobody in the world has the answers to. They are having conversations with NTIA, the FCC and the Space Force. The conversations are just starting.
+
+## Where the argument fails
+
+The largest failure condition is on the demand side, and he names it himself. He wishes more of his customers thought about this; sometimes he says things and they look at him like he is crazy. Even inside the Space Force, when he says "this could happen and you're going to want this," the answer is "we haven't heard that demand from our users."
+
+If you have been in that position — a risk you can derive and explain mechanically, with nobody buying — the gap is usually not an error in your reasoning, it is a mismatch of timelines. This episode handed me a usable order of operations. Before asking whether the risk will materialize, price both sides: a few thousand dollars to attack, a full system redesign to defend. A gap that wide pushes the event toward happening on its own. When the gap runs the other way, the risk can be real and still not be urgent. Then ask what your asset is good for during the years the risk stays away. Malsbury's answer is neat enough: the orchestration needed to dodge a jammer has the same shape as the orchestration needed to manage dynamic spectrum in a civil or commercial setting. Which is why he thinks that over the next decade people will start seeing spectrum the way they now see power — a finite resource that has to be used more intelligently. There is no getting more of it, he says, especially down in the lower frequencies where physics will not help you.
+
+![Two axes form four cells, the horizontal axis running from a small to a large attack-defence cost gap and the vertical axis asking whether the thing is useful when the risk never arrives, with the top-right cell marked as worth doing now.](/figures/risk-cost-gap-quadrant-en.svg)
+
+The second failure condition is in that trade column. Switching frequency and waveform buys survivability and is paid for in data rate and complexity. A customer who never faces a jammer pays a cost that shows up on the invoice and saves one that never does. The company survives by first selling into a problem somebody pays for today, rather than by convincing everybody the threat is coming.
+
+Third, and the one I am least sure about, is the "operating system" framing. He says the whole purpose is to turn every RF problem into a software problem, and in the early years that left investors and candidates puzzled — why not just do one thing? His answer was "it is one thing, but it's everything." What I thought listening to that: this story only turns concrete once hardware has flown, contracts exist, and network nodes talk to each other. Before that, it looks identical from outside to a company doing everything. In this episode the dividing line is nine or ten flown missions at a 100% success rate, plus the vast majority of landers and rovers heading to the moon carrying their radios. Without a line like that, I have no way to tell the two apart.
+
+## A few other things worth keeping
+
+His description of buying a satellite comms system is the best analogy I heard this week: imagine walking into a T-Mobile store, buying a phone, then having to carry that phone to a cell tower and plug it in to make sure it works, then write all the software to make it talk on the network, then hire a lawyer to get FCC permission to use it. Before AnySignal, that was the satellite command-and-control market.
+
+On why the incumbents never integrated, he gives one concrete picture: at a company like L3Harris, the ground-station department and the flight-radio department are heavily siloed, and in some cases need a contract to do work with each other internally. At his place, the guy doing ground stations sits next to the guy building the flight radio.
+
+![On the left two departments stand far apart with an internal contract wedged between them, while on the right two people sit shoulder to shoulder at the same table with nothing in between.](/figures/distance-between-two-sides-en.svg)
+
+He set out to build a software and signal-processing company and buy radios that already existed. The supply chain — long lead times, high prices — pushed him into hardware. That "every developer has one on their bench" inventory then became the hinge of the best story in the episode: a company had bet on a vendor of twenty-plus years' standing, the program ran two to three years without delivery, and they were left needing a flight radio in three to four weeks. The purchase order came in on a Wednesday; an engineer was at the Deep Space Network doing compatibility testing on Thursday. On another program the PO landed in July and they shipped in the first week of August, with some of the team on vacation and some of them cancelling it.
+
+Recruiting, he says, has got easy lately, and not because of pay. People arriving from Anduril's electronic warfare team tell him "I feel alive." He also lists what they kept from SpaceX: first-principles thinking — schedule by counting the hours a thing actually takes, not by how long it took last time — extreme ownership, overwhelming amounts of communication, and minimizing ego, where he quotes Elon's no-assholes rule.
+
+The most human part is his side job. While at SpaceX he moonlighted as a cargo pilot at night, which not many people knew. He flew a Metroliner, which he describes as the loser to the King Air — higher performance, and not the best safety record. Its nickname was the San Antonio weed whacker, because nose-wheel steering runs on hydraulics and if a switch is wrong it goes hard left, all the way, and you usually end up off the runway. That happened to him once. He and his wife still own a 1941 Stearman open-cockpit biplane. He also lived in Daytona Beach for six or seven years and never once went to the Daytona 500.
+
+The radar story is the culture in miniature: he pointed at a DSP engineer and asked him to dabble over a couple of weeks of nights and weekends and show that a prototype was possible. Then they put the radar out on their own sidewalk near Torrance Airport, aimed down the runway, and watched the aircraft go by.
+
+## Further reading
+
+- *Valley of Depth*, episode of 1 December 2026, with John Malsbury, co-founder and CEO of AnySignal.
+- For the concept of software-defined radio, start from the contrast with a car stereo: the stereo does one thing for its whole life, while a software-defined radio digitizes the spectrum up front so one piece of hardware can serve as comms, radar or electronic warfare.
+- The institutions named in the episode are all documented separately: how NTIA and the FCC divide spectrum allocation, Space Force requirements for command and control, and the compatibility test process for NASA systems such as the Deep Space Network and TDRSS.
+- To test the attacker-versus-defender cost rule yourself, take a system you know well, write down what it would cost to break it and what it would cost to make it unbreakable, and count the zeroes between them.
+
+## The one thing to take with you
+
+Predictability is itself the vulnerability: anything that sits at the same coordinate for long enough has already handed that coordinate over.
+
+Something I tried, applied to something other than frequency. I listed three things in my own life that have been locked to the same slot for years — the same commute, the same source for market information, the same one task that someone else always handles for me. Then I picked one and ran a substitution drill: take a different route this week, read a source that argues the other way, or do that task myself once. The point is to write down where the first switch snags — the extra time, the information you missed, or the discovery that you have no idea how the thing is actually done.
+
+You can run it on something else: all your money in one bank, a child's learning resting on one teacher, a manuscript that exists on one computer. Pick one and switch it once this month.
