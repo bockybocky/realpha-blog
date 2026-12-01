@@ -58,7 +58,7 @@
     { id: 'intel', label: '情報', sites: [
       { id: 'hot',    host: 'hot',           name: '熱點', desc: '' },
       { id: 'patent', host: 'patent',        name: '專利情報', desc: '' },
-      { id: 'fred',   host: 'fred',          name: 'IrisBot 收料看板', desc: '' }
+      { id: 'intake', host: 'intake',        name: 'IrisBot 收料看板', desc: '' }
     ]},
     { id: 'learn', label: '學習', sites: [
       { id: 'learn',  host: 'learn',         name: '學習站', desc: '' },
