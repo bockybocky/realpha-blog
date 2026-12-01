@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Two view curves on the same axes: one shoots to 91% in the first week and flattens right away; the other gets only 38% in week one but stretches out over many weeks; both end near zero">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .lbl { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); font-size:19px; font-weight:600; }
+    .sm { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--dim); font-size:15px; }
+    .end { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); font-size:22px; font-weight:600; }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <rect x="24" y="76" width="912" height="348" rx="14" fill="var(--card)"/>
+  <text class="t" x="24" y="46" style="font-size:27px;font-weight:700">One-week spike or long tail</text>
+  <path d="M110 128 L 110 390 L 880 390" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <text class="sm" x="104" y="166" text-anchor="end">/wk</text>
+  <text class="sm" x="104" y="186" text-anchor="end">%</text>
+  <path d="M110 162 L 880 162" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 6"/>
+  <text class="sm" x="886" y="166">90%</text>
+  <path d="M110 390 L 110 162 L 210 382 L 310 385 L 410 387 L 510 388 L 610 388 L 710 389 L 810 389 L 810 390 Z" fill="var(--accent)" opacity="0.14"/>
+  <path d="M110 162 L 210 382 L 310 385 L 410 387 L 510 388 L 610 388 L 710 389 L 810 389" fill="none" stroke="var(--accent)" stroke-width="4"/>
+  <circle cx="110" cy="162" r="6" fill="var(--accent)"/>
+  <text class="lbl" x="124" y="152">91% novelty</text>
+  <text class="sm" x="124" y="176">NotebookLM shelf, done in 7 days</text>
+  <path d="M110 390 L 110 295 L 210 355 L 310 365 L 410 370 L 510 372 L 610 375 L 710 377 L 810 380 L 810 390 Z" fill="var(--accent)" opacity="0.07"/>
+  <path d="M110 295 L 210 355 L 310 365 L 410 370 L 510 372 L 610 375 L 710 377 L 810 380" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="10 7"/>
+  <circle cx="110" cy="295" r="6" fill="var(--accent)"/>
+  <text class="lbl" x="124" y="288">38% helps choose</text>
+  <text class="sm" x="124" y="312">OpenCode comparison, still searched</text>
+  <text class="sm" x="110" y="414" text-anchor="middle">Wk 1</text>
+  <text class="sm" x="410" y="414" text-anchor="middle">Week 4</text>
+  <text class="sm" x="810" y="414" text-anchor="middle">Wk 8</text>
+  <text class="sm" x="846" y="368" text-anchor="end">Both &lt;10%</text>
+  <text class="end" x="24" y="470">Same end, different shape</text>
+</svg>

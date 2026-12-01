@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="A traffic line on a time axis rises to four peaks and falls back each time: it climbs with each new method and drops as more people copy it; the last peak is dashed, standing for the next method nobody has found yet">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .lbl { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); font-size:19px; font-weight:600; }
+    .sm { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--dim); font-size:15px; }
+    .end { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); font-size:22px; font-weight:600; }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <rect x="24" y="76" width="912" height="344" rx="14" fill="var(--card)"/>
+  <text class="t" x="24" y="46" style="font-size:27px;font-weight:700">Each new method, a new peak</text>
+  <path d="M86 128 L 86 388 L 906 388" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <text class="sm" x="86" y="120" text-anchor="middle">Views</text>
+  <text class="sm" x="906" y="412" text-anchor="end">Time</text>
+  <path d="M86 372 C 120 372 140 182 178 182 C 220 182 230 360 264 360" fill="none" stroke="var(--accent)" stroke-width="4"/>
+  <path d="M264 360 C 300 360 318 176 356 176 C 400 176 410 362 444 362" fill="none" stroke="var(--accent)" stroke-width="4"/>
+  <path d="M444 362 C 482 362 500 170 540 170 C 586 170 596 364 632 364" fill="none" stroke="var(--accent)" stroke-width="4"/>
+  <path d="M632 364 C 674 364 694 196 738 196 C 790 196 800 366 840 366" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="9 8" opacity="0.6"/>
+  <circle cx="178" cy="182" r="6" fill="var(--accent)"/>
+  <circle cx="356" cy="176" r="6" fill="var(--accent)"/>
+  <circle cx="540" cy="170" r="6" fill="var(--accent)"/>
+  <text class="lbl" x="178" y="162" text-anchor="middle">Web deck</text>
+  <text class="lbl" x="356" y="156" text-anchor="middle">Code video</text>
+  <text class="lbl" x="540" y="150" text-anchor="middle">AI runs After Effects</text>
+  <text class="sm" x="738" y="176" text-anchor="middle">Next (unknown)</text>
+  <text class="sm" x="232" y="336">Copycats</text>
+  <text class="sm" x="600" y="340">Split</text>
+  <text class="end" x="24" y="470">Learners close it</text>
+  <text class="sm" x="24" y="498">Once everyone knows it, find the next</text>
+</svg>
