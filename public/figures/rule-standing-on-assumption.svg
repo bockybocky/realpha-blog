@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="左邊一塊寫著規則的方塊穩穩站在一個底座上，右邊同一塊規則歪斜地懸在空中，底座的位置只剩虛線的空框">
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .ti { font-size:27px; fill:var(--ink); font-weight:700; }
+    .g { font-size:19px; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); }
+  </style>
+  <text class="ti" x="60" y="66">規則底下壓著一個沒寫出來的條件</text>
+  <line x1="480" y1="120" x2="480" y2="420" stroke="var(--line)" stroke-width="2"/>
+  <rect x="100" y="196" width="300" height="80" fill="var(--card)" stroke="var(--accent)" stroke-width="3"/>
+  <text class="g" x="250" y="244" text-anchor="middle">突破 84.5 就買</text>
+  <rect x="100" y="296" width="300" height="70" fill="var(--grey)" opacity="0.45"/>
+  <text class="g" x="250" y="338" text-anchor="middle">交易在四點停</text>
+  <line x1="100" y1="372" x2="400" y2="372" stroke="var(--line)" stroke-width="3"/>
+  <text class="b" x="250" y="402" text-anchor="middle">之前</text>
+  <g transform="rotate(-7 710 220)">
+    <rect x="560" y="166" width="300" height="80" fill="var(--card)" stroke="var(--warn)" stroke-width="3"/>
+    <text class="g" x="710" y="214" text-anchor="middle">突破 84.5 就買</text>
+  </g>
+  <rect x="560" y="296" width="300" height="70" fill="none" stroke="var(--grey)" stroke-width="3" stroke-dasharray="8 6"/>
+  <text class="b" x="710" y="338" text-anchor="middle">被改掉</text>
+  <line x1="560" y1="372" x2="860" y2="372" stroke="var(--line)" stroke-width="3"/>
+  <text class="b" x="710" y="402" text-anchor="middle">之後</text>
+  <text class="b" x="880" y="262" text-anchor="middle">懸空</text>
+  <text class="c" x="60" y="470">規則沒壞，壞的是它站著的那個東西</text>
+</svg>

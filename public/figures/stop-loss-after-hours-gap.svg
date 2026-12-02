@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="價格線在盤中都在停損線上方，進入盤後區段後一路跌到線下方，隔天開盤的點落在停損線底下，中間留著一段缺口">
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .ti { font-size:27px; fill:var(--ink); font-weight:700; }
+    .g { font-size:19px; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); }
+  </style>
+  <text class="ti" x="60" y="66">停損線底下跑了八個小時</text>
+  <rect x="140" y="120" width="300" height="340" fill="var(--card)"/>
+  <rect x="440" y="120" width="280" height="340" fill="var(--card)" stroke="var(--warn)" stroke-width="2" stroke-dasharray="8 6"/>
+  <text class="b" x="290" y="150" text-anchor="middle">盤中</text>
+  <text class="b" x="580" y="150" text-anchor="middle">盤後八小時</text>
+  <text class="b" x="800" y="150" text-anchor="middle">隔天</text>
+  <line x1="140" y1="228" x2="880" y2="228" stroke="var(--warn)" stroke-width="3" stroke-dasharray="9 6"/>
+  <text class="g" x="140" y="216">停損 124.5</text>
+  <path d="M160 196 L230 184 L300 206 L370 192 L440 214" fill="none" stroke="var(--accent)" stroke-width="4"/>
+  <path d="M440 214 L520 262 L580 300 L650 332 L720 368" fill="none" stroke="var(--accent)" stroke-width="4"/>
+  <path d="M720 368 L760 380" fill="none" stroke="var(--grey)" stroke-width="3" stroke-dasharray="6 5"/>
+  <circle cx="760" cy="380" r="8" fill="var(--warn)"/>
+  <text class="g" x="782" y="386">隔天開盤 115</text>
+  <line x1="880" y1="228" x2="880" y2="380" stroke="var(--grey)" stroke-width="2"/>
+  <text class="b" x="820" y="420">差 9.5 元</text>
+  <text class="c" x="60" y="528">線還掛著，它要保護的東西空了</text>
+</svg>
