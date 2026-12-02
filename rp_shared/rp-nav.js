@@ -17,7 +17,11 @@
      data-rp-lock    "1" 鎖定主題（忽略 cookie；同時隱藏切換鈕）
    v2 新增：data-rp-corner、iframe 守衛（data-rp-frame）、自報版本（version='2'、host[data-rp-version="2"]）。
          沒加新屬性的站行為與 v1 相同。
-   鐵律：classic script（不要改成 type=module）、不 fetch、不載字型 → 跨網域免 CORS。
+   鐵律：classic script（不要改成 type=module）、不載字型；唯一的 fetch 是「同網域」的
+         /cdn-cgi/access/get-identity（問門禁登入者是誰）→ 跨網域免 CORS。
+   2026-12-02 依身份過濾：選單只列這個人門禁放行的站（ACL 由 gen_nav_acl.py 從 Cloudflare
+         Access 產生，只存信箱雜湊）。先看全網域 cookie rp_who 同步畫，問到身份再更新。
+         優先序：剛問到的身份 > cookie > 身份不明（只剩公開站）。只是藏連結，真正擋人的是 Access。
          只動三樣東西：插入 <rp-nav>、設 html[data-rp-theme]、寫 --rp-nav-h。
          不碰各站任何元素的 position / top / margin。
    對外 API：window.RealphaNav = { setTheme(t), getTheme(), open(), close(), version }
@@ -49,7 +53,7 @@
       { id: 'phase',  host: 'phase',         name: '相位路徑圖', desc: '' },
       { id: 'farmonth', host: 'farmonth',        name: '遠月大單地圖', desc: '' },
       { id: 'outlook',  host: 'outlook',         name: '美股情境圖',   desc: '' },
-      { id: 'ec',       host: 'ec',              name: '法說會證據簿', desc: '' },
+      { id: 'ec',       host: 'ec',              name: '台股法說', desc: '' },
       { id: 'asset',  host: 'asset',         name: '資產彙總', desc: '' },
       { id: 'kline',  host: 'kline',         name: 'K 線台', desc: '' },
       { id: 'cycle',  host: 'cycle',         name: '營運週期', desc: '' },
@@ -79,6 +83,53 @@
       { id: 'easel',  host: 'easel',         name: 'Easel', desc: '' }
     ]}
   ];
+
+  // ---------- 誰看得到哪站（下一行由 gen_nav_acl.py 產生，不要手改） ----------
+  // 鍵＝站的 host（總入口＝hub）；值＝放行信箱的雜湊。不在表裡的站＝公開站，誰都看得到。
+  /*ACL-BEGIN*/var ACL = {"asset":["b0f9c8509258360a"],"cycle":["70fafe2518de1618","b0f9c8509258360a","ffa4c432fff17b03"],"easel":["b0f9c8509258360a"],"ec":["2127deb6bde644de","433a5525082bded0","5894f3f370e79b9c","70fafe2518de1618","b0f9c8509258360a","f2d5b62cdad21c5e","ffa4c432fff17b03"],"farmonth":["b0f9c8509258360a"],"fitable":["b0f9c8509258360a"],"health":["b0f9c8509258360a"],"hoa":["b0f9c8509258360a"],"hot":["b0f9c8509258360a","ffa4c432fff17b03"],"hub":["b0f9c8509258360a"],"intake":["70fafe2518de1618","b0f9c8509258360a","ffa4c432fff17b03"],"kline":["b0f9c8509258360a","ffa4c432fff17b03"],"learn":["70fafe2518de1618","b0f9c8509258360a"],"outlook":["b0f9c8509258360a"],"patent":["433a5525082bded0","70fafe2518de1618","b0f9c8509258360a"],"phase":["b0f9c8509258360a"],"piano":["b0f9c8509258360a"],"seller":["433a5525082bded0","70fafe2518de1618","b0f9c8509258360a"],"stock":["b0f9c8509258360a"],"zhangtianping":["b0f9c8509258360a"]};/*ACL-END*/
+  var WHO_SALT = 'rp-nav-acl-v1:';   // 必須與 gen_nav_acl.py 的 SALT 相同
+  var WHO_COOKIE = 'rp_who';
+  var who = readWho();               // 16 碼雜湊；null＝身份不明
+
+  function readWho() {
+    var m = document.cookie.match(/(?:^|;\s*)rp_who=([0-9a-f]{16})(?:;|$)/);
+    return m ? m[1] : null;
+  }
+  function writeWho(h) {
+    try {
+      var secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = WHO_COOKIE + '=' + h + '; Domain=.' + DOMAIN + '; Path=/; Max-Age=2592000; SameSite=Lax' + secure;
+    } catch (e) {}
+  }
+  function seesFor(h, key) {
+    var list = ACL[key];
+    return !list || (!!h && list.indexOf(h) >= 0);
+  }
+  function canSee(key) { return seesFor(who, key); }
+  function visibleGroupsFor(h, here) {
+    return GROUPS.map(function (g) {
+      return { id: g.id, label: g.label, sites: g.sites.filter(function (s) { return s.id === here || seesFor(h, s.host); }) };
+    }).filter(function (g) { return g.sites.length > 0; });
+  }
+  function whoHash(email) {
+    var data = new TextEncoder().encode(WHO_SALT + String(email).trim().toLowerCase());
+    return crypto.subtle.digest('SHA-256', data).then(function (buf) {
+      var b = new Uint8Array(buf), out = '';
+      for (var i = 0; i < 8; i++) out += (b[i] < 16 ? '0' : '') + b[i].toString(16);
+      return out;
+    });
+  }
+  // 問同網域門禁「現在登入的是誰」；公開站會回 400 → 沿用 cookie；任何失敗都沿用現狀
+  function resolveWho() {
+    var h = location.hostname;
+    if (!(h === DOMAIN || h.slice(-DOMAIN.length - 1) === '.' + DOMAIN)) return;
+    if (!window.fetch || !window.crypto || !crypto.subtle || !window.TextEncoder) return;
+    fetch('/cdn-cgi/access/get-identity', { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return j && j.email ? whoHash(j.email) : null; })
+      .then(function (nh) { if (nh && nh !== who) { who = nh; writeWho(nh); rerender(); } })
+      .catch(function () {});
+  }
 
   var SITE = ds.rpSite || guessSite();
   var MODE = ds.rpMode || 'bar';
@@ -224,22 +275,26 @@
   function render() {
     var cur = findSite(SITE);
     var hereName = cur ? cur.name : (SITE === 'hub' ? '總入口' : '');
-    var groupsHtml = GROUPS.map(function (g) {
+    var groups = visibleGroupsFor(who, SITE);
+    var hubOk = SITE === 'hub' || canSee('hub');
+    var brandUrl = hubOk ? HUB_URL : '/';
+    var nSites = groups.reduce(function (n, g) { return n + g.sites.length; }, 0);
+    var groupsHtml = groups.map(function (g) {
       var on = g.sites.some(function (s) { return s.id === SITE; });
       return '<div class="g' + (on ? ' on' : '') + '" data-g="' + g.id + '">' +
         '<button type="button" aria-haspopup="true" aria-expanded="false">' + esc(g.label) + CARET + '</button>' +
         '<div class="menu" role="menu">' + g.sites.map(itemHtml).join('') + '</div></div>';
     }).join('');
-    var sheetHtml = GROUPS.map(function (g) {
+    var sheetHtml = groups.map(function (g) {
       return '<h4>' + esc(g.label) + '</h4>' + g.sites.map(itemHtml).join('');
     }).join('');
     var toggleHtml = SHOW_TOGGLE ? '<button type="button" class="ib tg" aria-label="切換深淺色" title="切換深淺色">' + (theme === 'dark' ? SUN : MOON) + '</button>' : '';
     return '<style>' + CSS + '</style>' +
       '<nav class="bar" aria-label="Realpha 全站">' +
-        '<a class="brand" href="' + HUB_URL + '" title="Realpha 總入口">' + LOGO + '<b>Realpha</b>' + (hereName ? '<span class="here">' + esc(hereName) + '</span>' : '') + '</a>' +
+        '<a class="brand" href="' + brandUrl + '"' + (hubOk ? ' title="Realpha 總入口"' : '') + '>' + LOGO + '<b>Realpha</b>' + (hereName ? '<span class="here">' + esc(hereName) + '</span>' : '') + '</a>' +
         '<div class="groups">' + groupsHtml + '</div>' +
         '<div class="right">' +
-          '<a class="hub" href="' + HUB_URL + '">' + GRID.replace('<svg', '<svg style="width:16px;height:16px"') + '<span class="t">總入口</span></a>' +
+          (hubOk ? '<a class="hub" href="' + HUB_URL + '">' + GRID.replace('<svg', '<svg style="width:16px;height:16px"') + '<span class="t">總入口</span></a>' : '') +
           toggleHtml +
           '<button type="button" class="ib burger" aria-label="全站選單" aria-expanded="false">' + BURGER + '</button>' +
         '</div>' +
@@ -248,9 +303,9 @@
       '<div class="panel" role="dialog" aria-label="Realpha 全站選單">' +
         '<div class="scrim"></div>' +
         '<div class="sheet">' +
-          '<div class="top"><a class="brand" href="' + HUB_URL + '">' + LOGO + '<b>Realpha</b></a>' +
+          '<div class="top"><a class="brand" href="' + brandUrl + '">' + LOGO + '<b>Realpha</b></a>' +
             '<span style="display:flex;gap:4px">' + toggleHtml.replace('class="ib tg"', 'class="ib tg"') + '<button type="button" class="ib close" aria-label="關閉">' + X + '</button></span></div>' +
-          '<a class="hubrow" href="' + HUB_URL + '">' + GRID.replace('<svg', '<svg style="width:18px;height:18px"') + '<b>總入口</b><span style="color:var(--muted);font-size:12px;margin-left:auto">' + GROUPS.reduce(function (n, g) { return n + g.sites.length; }, 0) + ' 站</span></a>' +
+          (hubOk ? '<a class="hubrow" href="' + HUB_URL + '">' + GRID.replace('<svg', '<svg style="width:18px;height:18px"') + '<b>總入口</b><span style="color:var(--muted);font-size:12px;margin-left:auto">' + nSites + ' 站</span></a>' : '') +
           sheetHtml +
         '</div>' +
       '</div>';
@@ -283,6 +338,24 @@
     document.documentElement.style.setProperty('--rp-nav-h', h + 'px');
 
     wire();
+    document.addEventListener('click', function (e) { if (!e.composedPath().some(function (n) { return n === host; })) closeMenus(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenus(); closePanel(); } });
+    resolveWho();
+  }
+
+  // 問到身份後重畫（document 上的監聽只掛一次，root 內的元素每次重畫重新接線）
+  function rerender() {
+    if (!root) return;
+    var wasOpen = root.querySelector('.panel').hasAttribute('open');
+    root.innerHTML = render();
+    wire();
+    if (wasOpen) openPanel();
+  }
+
+  function openPanel() { root.querySelector('.panel').setAttribute('open', ''); root.querySelector('.fab').setAttribute('aria-expanded', 'true'); root.querySelector('.burger').setAttribute('aria-expanded', 'true'); }
+  function closePanel() { root.querySelector('.panel').removeAttribute('open'); root.querySelector('.fab').setAttribute('aria-expanded', 'false'); root.querySelector('.burger').setAttribute('aria-expanded', 'false'); }
+  function closeMenus() {
+    root.querySelectorAll('.g[open]').forEach(function (g) { g.removeAttribute('open'); g.querySelector('button').setAttribute('aria-expanded', 'false'); });
   }
 
   function wire() {
@@ -290,11 +363,6 @@
     var fab = root.querySelector('.fab');
     var burger = root.querySelector('.burger');
 
-    function openPanel() { panel.setAttribute('open', ''); fab.setAttribute('aria-expanded', 'true'); burger.setAttribute('aria-expanded', 'true'); }
-    function closePanel() { panel.removeAttribute('open'); fab.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-expanded', 'false'); }
-    function closeMenus() {
-      root.querySelectorAll('.g[open]').forEach(function (g) { g.removeAttribute('open'); g.querySelector('button').setAttribute('aria-expanded', 'false'); });
-    }
     fab.addEventListener('click', function () { panel.hasAttribute('open') ? closePanel() : openPanel(); });
     burger.addEventListener('click', openPanel);
     root.querySelector('.scrim').addEventListener('click', closePanel);
@@ -309,8 +377,6 @@
       g.addEventListener('mouseenter', function () { clearTimeout(timer); if (matchMedia('(hover:hover)').matches) open(); });
       g.addEventListener('mouseleave', function () { timer = setTimeout(close, 180); });
     });
-    document.addEventListener('click', function (e) { if (!e.composedPath().some(function (n) { return n === host; })) closeMenus(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenus(); closePanel(); } });
 
     root.querySelectorAll('.tg').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -326,6 +392,13 @@
     site: SITE,
     sites: GROUPS,
     hub: HUB_URL,
+    // 測試用：給一個身份雜湊，回傳選單會出現的站 host（總入口記成 'hub'）
+    visibleFor: function (h) {
+      var out = [];
+      visibleGroupsFor(h, '').forEach(function (g) { g.sites.forEach(function (s) { out.push(s.host); }); });
+      if (seesFor(h, 'hub')) out.push('hub');
+      return out;
+    },
     setTheme: function (t) { setTheme(t); if (root) root.querySelectorAll('.tg').forEach(function (x) { x.innerHTML = t === 'dark' ? SUN : MOON; }); },
     getTheme: function () { return theme; },
     open: function () { if (root) root.querySelector('.fab').click(); },
