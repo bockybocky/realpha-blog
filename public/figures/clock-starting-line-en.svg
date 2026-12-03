@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Two timelines: the upper one starts its clock at training completion, while the lower one pushes the start back to public release, with a private period of unlimited length in between.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); font-weight:700; }
+    .g { font-size:19px; fill:var(--ink); font-weight:700; }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <text class="t" x="60" y="62">When the clock starts</text>
+
+  <text class="g" x="60" y="150">Current pledge</text>
+  <circle cx="200" cy="200" r="8" fill="var(--dim)"/>
+  <text class="b" x="160" y="180">Training done</text>
+  <line x1="200" y1="200" x2="300" y2="200" stroke="var(--grey)" stroke-width="10" stroke-linecap="round"/>
+  <text class="b" x="214" y="238">14 days</text>
+  <line x1="310" y1="200" x2="376" y2="200" stroke="var(--dim)" stroke-width="2"/>
+  <polygon points="376,194 392,200 376,206" fill="var(--dim)"/>
+  <text class="b" x="402" y="206">Builds next</text>
+
+  <text class="g" x="60" y="310">Patel's ask</text>
+  <circle cx="200" cy="360" r="8" fill="var(--dim)"/>
+  <text class="b" x="160" y="340">Training done</text>
+  <line x1="200" y1="360" x2="520" y2="360" stroke="var(--grey)" stroke-width="4" stroke-dasharray="9 8"/>
+  <text class="b" x="258" y="398">Private period</text>
+  <circle cx="520" cy="360" r="10" fill="var(--accent)"/>
+  <text class="b" x="480" y="340">Release</text>
+  <line x1="520" y1="360" x2="760" y2="360" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"/>
+  <text class="b" x="604" y="398">90-day</text>
+  <line x1="770" y1="360" x2="826" y2="360" stroke="var(--dim)" stroke-width="2"/>
+  <polygon points="826,354 842,360 826,366" fill="var(--dim)"/>
+
+  <text class="c" x="60" y="470">Not just days: the start</text>
+</svg>
