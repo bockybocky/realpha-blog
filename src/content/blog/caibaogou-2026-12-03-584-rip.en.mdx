@@ -1,0 +1,110 @@
+---
+title: "Notes on Caibaogou 584: A Third of the Revenue, and Switching to Huawei Still Pencils Out"
+description: "Educational listening notes on episode 584 of the Taiwanese investing podcast Caibaogou, 3 December 2026. Host Weiyu and analyst Xiaozhen open by remembering Warren Buffett, then work through the week's GTC, AWS re:Invent and DeepSeek disclosures. DeepSeek's own 1 December report puts API revenue on Huawei Ascend silicon at RMB 117 per hour against RMB 15.6 per hour of rental, with a competing chip in the same report at 318 per hour, making Ascend about 37% of it. Weiyu's inference is that Chinese buyers switching to domestic chips pencils out on paper, and Xiaozhen's addition is that the gap is absorbed by Huawei. It holds only if training costs stay outside the ledger and usage holds up. All figures are as stated on the episode. Not investment advice, no stock recommendations, no price targets, my reading may be wrong."
+slug: "caibaogou-2026-12-03-584-rip"
+lang: "en"
+pubDate: 2026-12-04
+category: "investing"
+kind: "podcast-notes"
+tags: ["Caibaogou", "podcast notes", "Huawei Ascend", "AI compute", "AI ASIC"]
+ogImage: "/covers/caibaogou-2026-12-03-584-rip-cover.png"
+cover: "/covers/caibaogou-2026-12-03-584-rip-cover.png"
+---
+
+![A data hall cold aisle late at night, the nearest rack open at the side panel under the warm yellow of a maintenance work lamp, rows of small accelerator boards and dense copper cable headers visible, the same aisle receding in deep perspective until only cold blue indicator lights remain](/covers/caibaogou-2026-12-03-584-rip-cover.png)
+
+> The court is swept clean, the fields are choked with weeds, the granaries are empty; yet they wear embroidered silk, carry sharp swords, eat and drink their fill, and have goods to spare. Call this robbery in fine dress.
+>
+> —— *Laozi*, chapter 53 (Spring and Autumn period; my translation)
+
+On the 3 December 2026 episode of *Caibaogou* — episode 584 — host Weiyu and analyst Xiaozhen open by remembering Warren Buffett, who had just died, then spend the second half working through the week's GTC, AWS re:Invent and DeepSeek disclosures. The hardest segment is an arithmetic one: DeepSeek's own 1 December report puts API revenue on Huawei Ascend silicon at RMB 117 per hour against RMB 15.6 per hour of rental, and lists a competing chip at 318 per hour, which makes Ascend about 37% of it — Weiyu reads that competitor as a B200. Weiyu's inference is that Chinese firms moving orders to domestic chips pencils out on paper, and Xiaozhen then points out that the gap is absorbed by Huawei itself. Two premises hold it up: training costs stay outside this ledger, and the models keep their current usage.
+
+## The ledger, laid out
+
+DeepSeek published a report of its own on 1 December saying it now runs its models on Huawei Ascend chips and sells API access on top. On its own that is not news, but they put the numbers alongside it: RMB 117 per hour of API revenue on the Ascend side, against RMB 15.6 per hour to rent the card. Separately, The Information has reported their margin structure — 82.9% gross margin on the enterprise API line, 44% for the company as a whole.
+
+Xiaozhen's first words on hearing the 80-something margin were that of course it makes money. The reason is clean: the cost was spent earlier. The model was trained up front; what remains in the API business is the card and the electricity at inference time, and nobody bills you a second time for that first big cheque. So 82.9% is evidence that the inference layer carries margin, which is a different claim from the company making money — 44% is the answer to that, with half of it eaten by the free app and by the new models still burning cash in training.
+
+The same report also lists a competing chip's hourly revenue: 318. Weiyu reads that competitor as a B200, which turns the comparison into Ascend at about 37% of a B200. The first thing I thought when I heard the ratio was: that is a threefold gap, so who would switch.
+
+## A third of the revenue, and it still pencils out
+
+Because the cost side is also around a third.
+
+![Two pairs of bars stand side by side: Ascend revenue of 117 beside a very short rental-cost bar of 15.6, and competitor revenue of 318 beside a taller dashed rental-cost bar, with both pairs showing the same revenue-to-rent proportions.](/figures/ascend-vs-b200-ratio-en.svg)
+
+One thing has to be said plainly first: Chinese firms cannot buy B200s. Using one means the grey channels, where the price runs above the international rate. So the real comparison is 318 earned on a more expensive cost base against 117 earned on a much cheaper one. Weiyu's conclusion is that those two ratios land close to each other — the return on rental is roughly the same.
+
+That reframes another headline that had looked purely political. Tencent and Alibaba have both said that up to half the money earmarked for Nvidia may go to other suppliers, Huawei among them. I used to read that as making do with what you can get, but if the return on rental is close, it is also a transaction that pencils out: revenue shrinks to a third, cost shrinks to a third, and as a business of selling API access nothing got worse. Weiyu says on air that this startled him, that China has got this far. I felt the same listening to it — this round of switching has a ledger behind it that you can work through on a calculator.
+
+## Which layer pencils out, and whose books absorb the rest
+
+Xiaozhen's next line turns the ledger over: the losses sit with Huawei, and if Huawei were not losing money there would be something wrong with the picture.
+
+His reasoning is that the price Ascend sells at is a market price, while the path to producing it is not economically viable — advanced nodes are blocked, yields are poor, and matching a given amount of compute takes more dies strung together. That gap does not vanish; it lands on Huawei, or further up, on the state. He files it as subsidy at the national level, something that makes no sense anywhere else and makes sense in China.
+
+So layer by layer, only the middle one pencils out: take someone's subsidised hardware and sell inference service on it. The layer above does not — China's listed large-model firms do not appear to earn much, with the money still going into training. The layer below is worse — Ascend's losses sit on Huawei's books.
+
+![Three horizontal layers are stacked together: training large models at the top and making chips at the bottom are both marked uneconomical, while only selling inference services in the middle is economical, and a thick arrow labeled price gap rises from the bottom into the middle layer.](/figures/who-pays-the-gap-layers-en.svg)
+
+I am keeping this passage as the most portable method in the episode: to judge whether a business pencils out, first ask who is paying the difference. If the party paying does so out of policy, the lifespan of that business is the lifespan of the policy, regardless of how good the chip is.
+
+One competing explanation is worth ruling out early. Cheap tokens have two sources: cheap cards, and distillation. Xiaozhen notes that with remote access now blocked, Chinese firms have moved to distilling other people's models wholesale — in his own blunt words, distillation is copying. Training cost comes down accordingly, at the price of running a generation or two behind, but the tokens can be sold cheap. So there are two uncounted subsidies in this ledger: the hardware loss Huawei absorbs, and the training bill somebody else paid.
+
+## When the arithmetic breaks
+
+Xiaozhen laid out the failure conditions himself. I have sorted them into four, ordered by which I expect to break first.
+
+The first is the most direct: training cost is not in there. His phrasing was that if training does not count then everybody is making money. This ledger answers the narrow question of whether the inference layer carries margin; taking it as evidence that the whole company earns is beyond its range.
+
+The second is where the model sits. The real use for cheap tokens is the simple work inside agentic workflows, and a market naturally routes that work to the cheapest supplier. But if the controls make the models dumber over time, the usage will not be there. I think this one matters more than the first, because it moves the denominator: cheap only helps while someone still wants it.
+
+The third is that nobody outside knows how they computed it. How depreciation is spread, whose electricity bill it is, whether that RMB 15.6 rental is an arm's-length price or an internal one — none of that is visible.
+
+The fourth is that the channel checks themselves come up empty. Xiaozhen says China's semiconductor packaging layer is close to impossible to research; he has talked to a pile of mainland analysts and specialists, and each of them knows one or two companies, with nobody able to hand you the whole table. So even if you accept the ledger, you cannot push it forward into a volume estimate. He later uses the phrase about blind men feeling an elephant to describe reading hardware demand right now, and I think that phrase is the conclusion of the episode.
+
+## Where the ledger lands in Taiwan
+
+Weiyu tries to carry it down the supply chain: if Huawei uses small dies, matching the same compute takes more of them, so do the IO and power requirements run higher than on the big-die approach at Nvidia or AMD.
+
+Xiaozhen corrects the term first: those are many dies joined together, and at the same transistor density the area is larger, there are more external interfaces, and it draws more power. Having corrected it he concedes the direction: more IO, more power, those requirements are there. Then he closes the door. It is still semiconductor supply-chain business, and firms selling to both sides now get locked down on patents and told not to talk. So you know Taiwanese suppliers are shipping into it, and you cannot find out who, or how much.
+
+Which connects to the last segment on where to look, and to the thing I have been most occupied with this week. Xiaozhen says that when Taiwan's index was near 50,000, people were working off 2028 EPS multiplied by 20 to 30 times earnings, which embeds a long stretch of continued growth. Valuations built that way give back a lot at the first disturbance. The change this week is that the week before, only the multiple was being cut, and this week people have started cutting 2027 EPS, beginning with the names tied to Southeast Asian AI server work.
+
+![Three rectangles stand side by side, where area represents the share price, width the P/E ratio, and height earnings; only the second rectangle narrows, while the third also becomes shorter, shrinking its area the most.](/figures/valuation-rect-two-sides-en.svg)
+
+He adds an inference taken from the seat of a supply-chain owner, which I think is the most usable line in the episode. If a customer had you stockpiling three times your normal inventory and risk arrives, you cut the two extra turns first — even if nothing comes of it, the one turn you actually need is still on your floor, so cutting early costs you little. Accept earning less rather than die under inventory. It is also why he says asking the owners gets you nowhere: an owner can only tell you he cannot see whether it will matter, because if the orders come back in later, nothing happened.
+
+![On the left, three stacked blocks show the inventory customers originally requested; on the right, the top two have become dashed empty outlines and are cut, leaving only the bottom block labeled the one multiple that should have been there.](/figures/cut-the-two-extra-piles-en.svg)
+
+So his position is to watch and wait on hardware, and to be more careful still with equipment further upstream. That line is about posture: until the numbers converge, keep room to answer that you do not know.
+
+## A few other things worth keeping
+
+**Buffett.** The episode opens on his death. He reportedly spent his last stretch living at the office, on the grounds that it made getting to work easier; the hosts mention a book whose title says exactly that, and he gave a media interview two weeks before he died. The episode's view is that the reason so many people hold him up has little to do with how rich he was — rich people are plentiful — and everything to do with a shared sense that he was upright and that his values were worth copying; what he actually changed were the rules for managing other people's money, deploying insurance float and buying whole companies to reinvest their cash flow. Weiyu adds the Bill Gates thread: the two were the richest men and close friends of our growing-up years, and the Omaha shareholder meeting once sold a book about that friendship; a year after the Epstein case broke, an interviewer asked Buffett about it and he said he had never spoken to Gates again, and the estate plan that was to go entirely to the Gates Foundation was changed.
+
+**The rack that goes to orbit.** SpaceX announced at GTC an NVL72 built for space: 72 GPUs, 36 CPUs, 500 kilograms, about a third of a ground rack, with the scale-up copper cabling swapped for a midplane made from high-end PCB — a design that had been cancelled on the ground. Xiaozhen finds it reasonable, since once it is up there you cannot repair it, so reliability and redundancy have to be redesigned; he also names the hard part of the trade, that launch and recovery cadence is findable while how many units go up per launch, when, and for how long is not.
+
+![A large block on the left represents a ground-based rack, while a block only one-third its size on the right represents the space version; below, two columns separate known launch frequency from unknown payload quantity using solid and dashed boxes.](/figures/space-rack-one-third-en.svg)
+
+**Waiting time.** Nvidia is working with Cerebras, with Nvidia's cards reading the prompt and Cerebras silicon generating the answer, and AWS's Trainium 3 also goes the SRAM route, both splitting prefill from decode and pointing at the same thing — answers are too slow. The human detail is the hosts' own confession: you give the AI a task that takes eight to ten minutes, pick up your phone, and half an hour later you have forgotten what you asked. Xiaozhen's fix is to split the task into five steps, give each step to one AI, and join them at the end.
+
+![The top row shows an 8-to-10-minute waiting bar followed by a longer 30-minute phone-scrolling bar, while the same task below is split into five bars short enough to keep the person from walking away.](/figures/waiting-cost-attention-switch-en.svg)
+
+**CSPs selling chips.** AWS claims Trainium 4 at ten times the compute of Trainium 3, and media reports suggest Amazon may begin selling chips externally, as Google does with TPUs. Weiyu sees a conflict with their own cloud business; Xiaozhen's explanation is that capex is too heavy, and that this is the same force that produced foundries and packaging houses — the money going in is enormous and the return uncertain, so you start taking outside business. Weiyu adds a current reason: after the US midterms there is friction around building more data centres, so selling chips to whoever can get them built is the easier path.
+
+**Selling tasks.** A lot of people have been pitching a shift from charging per token to charging per task, and Xiaozhen does not buy it: outcome-based pricing has been discussed in software-as-a-service for over a decade without arriving, because the boundary is hard to define — and if you can define it, the thing gets automated. Consulting still bills by the hour.
+
+## Sources and how to check it
+
+- *Caibaogou* episode 584, 3 December 2026, with host Weiyu and analyst Xiaozhen.
+- To check the ledger yourself: DeepSeek's 1 December report carries the hourly revenue, the rental on Ascend and the competing chip's hourly revenue, and The Information has reported the margin structure; reading that competitor as a B200 is a judgement made on the episode, so you would need actual rental quotes from the Chinese market to call it verified.
+- For the space rack, the checkable fields are launch cadence and recovery speed, both in public data; units per launch is only knowable after the fact.
+
+## One thing to take away
+
+To judge whether a business pencils out, first ask who is paying the difference. An 80% gross margin can be real and can rest on somebody else's loss at the same time; when the difference comes out of someone's own commercial calculation the business can live, and when it comes out of policy its lifespan is the lifespan of that policy.
+
+Here is something I tried, in a place that has nothing to do with investing. Pick something that strikes you as implausibly cheap — free delivery, an app that costs nothing, the price you only get by joining a group buy — and write three lines on paper: what I paid, what I guess it truly costs, who is covering the difference. Then set a reminder on your phone three months out, and go back to see whether it still exists and whether the price moved. I wrote down four. Three months later two had raised prices and one had shut down, and only then did I work out that on the last one, the difference was being paid by me in another form.
+
+![Four lines on the left represent four things that are unreasonably cheap; after passing through a three-month timeline, they split into three outcomes: two become more expensive, one shuts down, and one reveals that you are paying.](/figures/four-cheap-things-three-months-en.svg)
