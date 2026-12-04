@@ -57,7 +57,8 @@
       { id: 'asset',  host: 'asset',         name: '資產彙總', desc: '' },
       { id: 'kline',  host: 'kline',         name: 'K 線台', desc: '' },
       { id: 'cycle',  host: 'cycle',         name: '營運週期', desc: '' },
-      { id: 'zhangtianping', host: 'zhangtianping', name: '掌天瓶', desc: '' }
+      { id: 'zhangtianping', host: 'zhangtianping', name: '掌天瓶', desc: '' },
+      { id: 'verdict',  host: 'verdict',         name: '礦線裁決站', desc: '' }
     ]},
     { id: 'intel', label: '情報', sites: [
       { id: 'hot',    host: 'hot',           name: '熱點', desc: '' },
@@ -86,7 +87,7 @@
 
   // ---------- 誰看得到哪站（下一行由 gen_nav_acl.py 產生，不要手改） ----------
   // 鍵＝站的 host（總入口＝hub）；值＝放行信箱的雜湊。不在表裡的站＝公開站，誰都看得到。
-  /*ACL-BEGIN*/var ACL = {"asset":["b0f9c8509258360a"],"cycle":["70fafe2518de1618","b0f9c8509258360a","ffa4c432fff17b03"],"easel":["b0f9c8509258360a"],"ec":["2127deb6bde644de","433a5525082bded0","5894f3f370e79b9c","70fafe2518de1618","b0f9c8509258360a","f2d5b62cdad21c5e","ffa4c432fff17b03"],"farmonth":["b0f9c8509258360a"],"fitable":["b0f9c8509258360a"],"health":["b0f9c8509258360a"],"hoa":["b0f9c8509258360a"],"hot":["b0f9c8509258360a","ffa4c432fff17b03"],"hub":["b0f9c8509258360a"],"intake":["70fafe2518de1618","b0f9c8509258360a","ffa4c432fff17b03"],"kline":["b0f9c8509258360a","ffa4c432fff17b03"],"learn":["70fafe2518de1618","b0f9c8509258360a"],"outlook":["b0f9c8509258360a"],"patent":["433a5525082bded0","70fafe2518de1618","b0f9c8509258360a"],"phase":["b0f9c8509258360a"],"piano":["b0f9c8509258360a"],"seller":["433a5525082bded0","70fafe2518de1618","b0f9c8509258360a"],"stock":["b0f9c8509258360a"],"zhangtianping":["b0f9c8509258360a"]};/*ACL-END*/
+  /*ACL-BEGIN*/var ACL = {"asset":["b0f9c8509258360a"],"cycle":["70fafe2518de1618","b0f9c8509258360a","ffa4c432fff17b03"],"easel":["b0f9c8509258360a"],"ec":["2127deb6bde644de","433a5525082bded0","5894f3f370e79b9c","70fafe2518de1618","b0f9c8509258360a","f2d5b62cdad21c5e","ffa4c432fff17b03"],"farmonth":["b0f9c8509258360a"],"fitable":["b0f9c8509258360a"],"health":["b0f9c8509258360a"],"hoa":["b0f9c8509258360a"],"hot":["b0f9c8509258360a","ffa4c432fff17b03"],"hub":["b0f9c8509258360a"],"intake":["70fafe2518de1618","b0f9c8509258360a","ffa4c432fff17b03"],"kline":["b0f9c8509258360a","ffa4c432fff17b03"],"learn":["70fafe2518de1618","b0f9c8509258360a"],"outlook":["b0f9c8509258360a"],"patent":["433a5525082bded0","70fafe2518de1618","b0f9c8509258360a"],"phase":["b0f9c8509258360a"],"piano":["b0f9c8509258360a"],"seller":["433a5525082bded0","70fafe2518de1618","b0f9c8509258360a"],"stock":["b0f9c8509258360a"],"verdict":["b0f9c8509258360a"],"zhangtianping":["b0f9c8509258360a"]};/*ACL-END*/
   var WHO_SALT = 'rp-nav-acl-v1:';   // 必須與 gen_nav_acl.py 的 SALT 相同
   var WHO_COOKIE = 'rp_who';
   var who = readWho();               // 16 碼雜湊；null＝身份不明
