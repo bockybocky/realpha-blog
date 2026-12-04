@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Two furnace cross-sections: the lance height differs by five centimeters; on the left a deep blow leaves phosphorus behind and needs a reblow, on the right a soft blow removes carbon and phosphorus in one pass.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); font-weight:700; }
+    .g { font-size:20px; fill:var(--ink); font-weight:700; }
+    .d { font-size:15px; fill:var(--dim); }
+    .n { font-size:16px; fill:var(--ink); }
+    .w { font-size:16px; fill:var(--warn); font-weight:700; }
+    .a { font-size:16px; fill:var(--accent); font-weight:700; }
+    .c { font-size:22px; fill:var(--ink); font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="600" fill="var(--page)"/>
+  <text class="t" x="60" y="60">Five cm</text>
+
+  <rect x="56" y="88" width="404" height="408" rx="10" fill="var(--card)"/>
+  <rect x="500" y="88" width="404" height="408" rx="10" fill="var(--card)"/>
+  <text class="g" x="80" y="126">Low</text>
+  <text class="d" x="146" y="126">10 cm above bath · hard</text>
+  <text class="g" x="524" y="126">Hi</text>
+  <text class="d" x="590" y="126">Up to 15 cm · soft</text>
+
+  <path d="M188,196 L164,286 C164,366 218,392 258,392 C298,392 352,366 352,286 L328,196"
+        fill="none" stroke="var(--grey)" stroke-width="3"/>
+  <path d="M172,330 C172,370 216,390 258,390 C300,390 344,370 344,330 Z" fill="var(--grey)" opacity="0.45"/>
+  <rect x="172" y="324" width="172" height="7" fill="var(--grey)"/>
+  <rect x="251" y="208" width="14" height="98" rx="3" fill="var(--ink)"/>
+  <polygon points="251,306 265,306 292,386 224,386" fill="var(--warn)" opacity="0.3"/>
+  <line x1="300" y1="306" x2="300" y2="326" stroke="var(--ink)" stroke-width="2"/>
+  <text class="n" x="310" y="322">10 cm</text>
+  <text class="a" x="140" y="246">C ↑</text>
+  <text class="w" x="236" y="362">P stays</text>
+  <text class="d" x="80" y="432">Too little FeO</text>
+  <text class="w" x="80" y="464">Needs reblow</text>
+
+  <path d="M632,196 L608,286 C608,366 662,392 702,392 C742,392 796,366 796,286 L772,196"
+        fill="none" stroke="var(--grey)" stroke-width="3"/>
+  <path d="M616,330 C616,370 660,390 702,390 C744,390 788,370 788,330 Z" fill="var(--grey)" opacity="0.45"/>
+  <rect x="616" y="320" width="172" height="11" fill="var(--accent)" opacity="0.55"/>
+  <rect x="695" y="208" width="14" height="86" rx="3" fill="var(--ink)"/>
+  <polygon points="695,294 709,294 728,340 676,340" fill="var(--accent)" opacity="0.3"/>
+  <line x1="744" y1="294" x2="744" y2="320" stroke="var(--ink)" stroke-width="2"/>
+  <text class="n" x="754" y="314">15 cm</text>
+  <text class="a" x="584" y="246">C ↑</text>
+  <text class="a" x="800" y="328">P → slag</text>
+  <text class="d" x="524" y="432">Thin hot FeO</text>
+  <text class="a" x="524" y="464">Done in 20 min</text>
+
+  <text class="c" x="60" y="552">Five cm up, no reblow</text>
+</svg>
