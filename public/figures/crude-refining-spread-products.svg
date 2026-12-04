@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="原油價格線往下，經過變窄的煉油瓶頸後，終端油品價格線仍然持平，中間利差箭頭往上">
+<rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+text{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;fill:var(--ink)}
+.ttl{font-size:27px;font-weight:700}
+.grp{font-size:20px;font-weight:700}
+.bd{font-size:16px;fill:var(--dim)}
+.cc{font-size:22px;font-weight:700}
+</style>
+<defs>
+<marker id="aDown" markerWidth="10" markerHeight="10" refX="5" refY="8" orient="auto"><path d="M0 0 L10 0 L5 10 Z" fill="var(--accent)"/></marker>
+<marker id="aUp" markerWidth="10" markerHeight="10" refX="5" refY="2" orient="auto"><path d="M0 10 L10 10 L5 0 Z" fill="var(--warn)"/></marker>
+<marker id="aFlat" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--dim)"/></marker>
+</defs>
+<text class="ttl" x="60" y="62">原油便宜了，柴油沒有</text>
+<text class="grp" x="60" y="130" fill="var(--accent)">原油</text>
+<polyline points="60,170 130,190 200,225 270,255" fill="none" stroke="var(--accent)" stroke-width="5" marker-end="url(#aDown)"/>
+<text class="bd" x="60" y="300">流量回來、價格往下</text>
+<path d="M330 150 L470 150 L410 290 L410 340 L470 470 L330 470 L390 340 L390 290 Z" fill="var(--card)" stroke="var(--grey)" stroke-width="3"/>
+<text class="grp" x="330" y="128">煉油廠</text>
+<text class="bd" x="318" y="500">產能少一塊，口更窄</text>
+<line x1="540" y1="430" x2="540" y2="190" stroke="var(--warn)" stroke-width="6" marker-end="url(#aUp)"/>
+<text class="grp" x="562" y="250" fill="var(--warn)">煉油利差</text>
+<text class="bd" x="562" y="282">必須往上</text>
+<text class="bd" x="562" y="310">才擠得出人</text>
+<text class="grp" x="730" y="128">柴油 · 汽油</text>
+<line x1="730" y1="200" x2="900" y2="200" stroke="var(--dim)" stroke-width="5" marker-end="url(#aFlat)"/>
+<text class="bd" x="730" y="240">終端價格原地</text>
+<rect x="730" y="280" width="170" height="150" rx="10" fill="var(--card)" stroke="var(--line)"/>
+<text class="bd" x="750" y="320">航空</text>
+<text class="bd" x="750" y="352">運輸</text>
+<text class="bd" x="750" y="384">工業</text>
+<text class="cc" x="730" y="500" fill="var(--accent)">你的持股在這端</text>
+</svg>

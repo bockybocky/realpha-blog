@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="數線上從八往左一小段到六，往右一長段到四十，兩邊長度完全不對稱">
+<rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+text{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;fill:var(--ink)}
+.ttl{font-size:27px;font-weight:700}
+.grp{font-size:20px;font-weight:700}
+.bd{font-size:16px;fill:var(--dim)}
+.cc{font-size:22px;font-weight:700}
+</style>
+<defs>
+<marker id="hL" markerWidth="10" markerHeight="10" refX="2" refY="5" orient="auto"><path d="M10 0 L0 5 L10 10 Z" fill="var(--accent)"/></marker>
+<marker id="hR" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--warn)"/></marker>
+</defs>
+<text class="ttl" x="60" y="62">兩邊的距離差很多</text>
+<line x1="60" y1="300" x2="900" y2="300" stroke="var(--line)" stroke-width="4"/>
+<line x1="200" y1="240" x2="200" y2="360" stroke="var(--ink)" stroke-width="5"/>
+<text class="grp" x="178" y="392">平常</text>
+<text class="cc" x="186" y="224">8</text>
+<line x1="196" y1="270" x2="130" y2="270" stroke="var(--accent)" stroke-width="8" marker-end="url(#hL)"/>
+<text class="cc" x="92" y="224" fill="var(--accent)">6</text>
+<text class="bd" x="66" y="392">往下的路</text>
+<text class="bd" x="66" y="418">這麼短</text>
+<line x1="204" y1="330" x2="880" y2="330" stroke="var(--warn)" stroke-width="12" marker-end="url(#hR)"/>
+<text class="cc" x="852" y="392" fill="var(--warn)">40</text>
+<text class="grp" x="600" y="302" fill="var(--warn)">往上的尾巴</text>
+<rect x="300" y="420" width="600" height="60" rx="10" fill="var(--card)" stroke="var(--line)"/>
+<text class="cc" x="324" y="460" fill="var(--warn)">要保的是這條尾巴，不是平常那幾塊</text>
+</svg>

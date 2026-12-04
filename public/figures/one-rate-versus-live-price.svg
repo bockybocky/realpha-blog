@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="美國長條幾乎全是單一費率，北歐長條過半看即時價格，右側柱子上方被削掉兩三成">
+<rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+text{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;fill:var(--ink)}
+.ttl{font-size:27px;font-weight:700}
+.grp{font-size:20px;font-weight:700}
+.bd{font-size:16px;fill:var(--dim)}
+.cc{font-size:22px;font-weight:700}
+</style>
+<text class="ttl" x="60" y="62">帳單上看不見時間</text>
+<text class="grp" x="60" y="136">美國</text>
+<rect x="60" y="156" width="560" height="60" rx="8" fill="var(--grey)" opacity="0.45"/>
+<rect x="614" y="156" width="6" height="60" rx="3" fill="var(--accent)"/>
+<text class="bd" x="60" y="244">單一費率 99%</text>
+<text class="grp" x="60" y="310">北歐</text>
+<rect x="60" y="330" width="336" height="60" rx="8" fill="var(--accent)" opacity="0.4"/>
+<rect x="396" y="330" width="224" height="60" rx="8" fill="var(--grey)" opacity="0.45"/>
+<text class="bd" x="60" y="418">即時價格 60%</text>
+<text class="bd" x="400" y="418">其餘</text>
+<line x1="680" y1="120" x2="680" y2="430" stroke="var(--line)" stroke-width="3"/>
+<rect x="760" y="180" width="110" height="210" rx="8" fill="var(--warn)" opacity="0.2" stroke="var(--warn)" stroke-dasharray="8 6"/>
+<rect x="760" y="244" width="110" height="146" rx="8" fill="var(--warn)" opacity="0.45"/>
+<line x1="740" y1="244" x2="890" y2="244" stroke="var(--warn)" stroke-width="4"/>
+<text class="grp" x="724" y="160" fill="var(--warn)">尖峰負載</text>
+<text class="cc" x="740" y="430" fill="var(--warn)">掉兩到三成</text>
+<text class="bd" x="700" y="470">換成分時電價之後</text>
+</svg>

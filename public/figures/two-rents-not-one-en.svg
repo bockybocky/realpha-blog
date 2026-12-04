@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="The left bar is $100, and on the right $80 stacked on $100 gives a total height greater than the left bar.">
+<rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+text{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;fill:var(--ink)}
+.ttl{font-size:27px;font-weight:700}
+.grp{font-size:20px;font-weight:700}
+.bd{font-size:16px;fill:var(--dim)}
+.cc{font-size:22px;font-weight:700}
+</style>
+<text class="ttl" x="60" y="62">Cheaper on paper, costlier on the bill</text>
+<line x1="60" y1="430" x2="900" y2="430" stroke="var(--line)" stroke-width="3"/>
+<rect x="130" y="230" width="150" height="200" rx="8" fill="var(--grey)" opacity="0.45"/>
+<text class="grp" x="130" y="212">The old one</text>
+<text class="cc" x="130" y="466">$100</text>
+<text class="bd" x="130" y="494">Rent it alone</text>
+<rect x="430" y="270" width="150" height="160" rx="8" fill="var(--accent)" opacity="0.4"/>
+<text class="grp" x="430" y="252" fill="var(--accent)">The new one</text>
+<text class="cc" x="430" y="466">$80</text>
+<text class="bd" x="430" y="494">Looks cheaper</text>
+<rect x="700" y="270" width="150" height="160" rx="8" fill="var(--accent)" opacity="0.4"/>
+<rect x="700" y="70" width="150" height="200" rx="8" fill="var(--grey)" opacity="0.45"/>
+<line x1="690" y1="70" x2="690" y2="430" stroke="var(--warn)" stroke-width="4"/>
+<text class="grp" x="700" y="52" fill="var(--warn)">Pay for both</text>
+<text class="cc" x="700" y="466" fill="var(--warn)">$180</text>
+<text class="bd" x="700" y="494">The windless months</text>
+<line x1="280" y1="230" x2="690" y2="230" stroke="var(--grey)" stroke-width="2" stroke-dasharray="6 6"/>
+</svg>
