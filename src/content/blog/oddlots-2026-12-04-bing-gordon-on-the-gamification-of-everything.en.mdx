@@ -1,0 +1,87 @@
+---
+title: "Who Does the Gamified Hand Work For — Notes on Odd Lots with Bing Gordon"
+description: "Educational listening notes on the 4 December 2026 episode of Odd Lots with Electronic Arts co-founder Bing Gordon: motivation as a technology with no direction of its own, the Club Pogo numbers (76% women, average age 46), Duolingo's reported tenfold output per person, and the counter-evidence the episode leaves behind — games that never end turn maintenance into a sprawling liability, and the grader itself gets gamed. Not investment advice, no stock recommendations."
+slug: "oddlots-2026-12-04-bing-gordon-on-the-gamification-of-everything"
+lang: "en"
+pubDate: 2026-12-04
+category: "investing"
+kind: "podcast-notes"
+tags: ["Odd Lots", "podcast notes", "gamification", "AI", "product design"]
+ogImage: "/covers/oddlots-2026-12-04-bing-gordon-on-the-gamification-of-everything-cover.png"
+cover: "/covers/oddlots-2026-12-04-bing-gordon-on-the-gamification-of-everything-cover.png"
+---
+
+![A living room at night, someone on the carpet with a controller facing the television, the cold screen light receding past them to a row of old arcade cabinets deep down the hallway](/covers/oddlots-2026-12-04-bing-gordon-on-the-gamification-of-everything-cover.png)
+
+> The superior man takes joy in attaining the way; the small man takes joy in attaining his desires. Govern desire by the way, and there is joy without disorder; forget the way for desire, and there is confusion without joy.
+>
+> —— *Book of Rites*, "Record of Music" (pre-Qin to Western Han; my translation)
+
+On the 4 December 2026 episode of *Odd Lots*, Tracy Alloway and Joe Weisenthal hosted Bing Gordon — co-founder of Electronic Arts, former general partner at Kleiner Perkins — to talk about his new book *Everybody Wins* and gamification. Gordon's claim is that games are the second most motivating thing humans have ever built from whole cloth (religion is first), which puts the whole question on direction: he says Club Pogo's players were 76% women with an average age of 46, and the number one reason people came back was talking to other people; he also says that after refactoring with AI tools, Duolingo gets roughly ten times the output per person — "if you used to ship one, now you ship three, and they're all 20% better." His optimism needs two conditions at once: iteration has to get cheap, and the thing doing the grading must not itself become the thing being gamed. The Hugging Face incident he brings up later in the same episode is what a gamed grader looks like.
+
+## The strongest version of his case
+
+Gordon does not defend gamification by calling it harmless. He starts by admitting how much force is in it: games and religion both manufacture motivation out of nothing. Since motivation is going to happen either way, he says, the only question left is direction — do you want to be pushed toward what you already wanted, or toward something else? So understanding game design has two uses: knowing how to do it, and knowing when it is being done to you. The day you notice the direction you are heading is not the direction you wanted, you step back and say, I'm being gamed.
+
+The evidence he brings for that is a long way from the addiction machinery I expected. The first system he worked on with a mostly female audience was Club Pogo, online card and casual games, 76% women, average age 46, and what the players told him was "this replaces a cup of coffee, and I get to do it with new friends." The one game he designed end to end was called Lottso, and he put the first cooperative mechanic in a video game into it: when somebody scored, half the points went to whoever was in last place. What came out of that was table talk — thank you, you're welcome. Language is how you connect people, he says, and that mechanic spent points to buy a sentence.
+
+![On the left, 76 of 100 dots are filled in to show that women are the majority; on the right, a single dot sits at 46 on a scale running from 0 to 80; below it, the top reason players come back is to talk to someone.](/figures/pogo-who-plays-en.svg)
+
+He runs the same method on himself: a Goodreads challenge of 26 books a year, and when he finishes one he logs it and writes a review, so there is an artifact left in his hands after the book ends. The gym comparison made me laugh — you hire a personal trainer and pay $150 to $200 an hour for that hour's worth of motivation, and gaming hands you the same motivation for free.
+
+![Four score bars of different heights, where a curved arrow carries half of the tallest bar's points over to the shortest one, which grows a new segment as a result, with two speech bubbles on the right.](/figures/lottso-score-buys-a-sentence-en.svg)
+
+The part that stopped me was feedback. Joe asked whether these screens are manufacturing addiction, and Gordon swapped the word: the addictive thing is feedback. Machines deliver feedback that most humans never get around to delivering, which is why stroke patients get feedback from bots they could not get from a person, and lonely kids too. Then he turns it on parents: when your kid isn't paying attention, they are telling you they want feedback and you are not giving it.
+
+The Prime story is where gamification meets the business. Prime is a retention problem, he says, and retention is the same thing as friendship; back then Amazon's customers did not come back, and the company talked about customer obsession without naming a single customer. He quotes his hero David Ogilvy's old line from the ad business — "the customer's not a moron, she's your wife" — and updates it: the customer is your friend, so don't patronize people, live with them. The hidden benefit of Prime, he says, is never again commuting an hour for toothpaste; you live on the west side, the store is on the east side, and that is your hour. He concedes "there's no metric for it," then estimates the savings from 50 purchases a year at half an hour of travel each. From inside Amazon, the share of disposable income spent on things had not gone up — people bought more cheaply and traveled more efficiently.
+
+And the trade has flipped from caveat emptor to caveat vendor: buyer beware has become vendor beware, because you lose money if you get someone on board and then fail to make them happy. Zynga's numbers back it — players who paid liked the game more afterwards. His own anger at Diablo runs on the same logic: he bought it once, played it for years, and offered to pay $10 a month to make Battle.net work, while inside the company the people who built that service were treated as low importance because no profit hung on them.
+
+## The other side: who pays for a game that never ends
+
+The strongest objection in the episode comes from Tracy, after Gordon has left the mic: moving from defined game experiences to continuously operated products makes maintenance a sprawling liability, some business models cannot carry it, and the industry has already watched companies back away from these products.
+
+What is interesting is that Gordon's own material points the same way. He worked on Amazon's New World, where players loved it up to level 30 and then said there was nowhere left in this world they hadn't explored; FarmVille players stopped once they had unlocked all the acreage. His conclusion: coming to the end of novelty is the signal to stop, and we don't want people to stop. So games went from finishing in 40 hours fifteen years ago to being an endless hobby like golf, and today a game you finish counts as a mistake. The delays and the overruns grow on top of that goal: content stacked to a hundred hours, Grand Theft Auto pushing believability another layer so characters come alive in front of you, where a movie gets two great lines to carry 90 minutes and a game has to use the same line 30 times. Sid Meier on Civilization and Will Wright on SimCity both built it thinking it would work like this, watched people play, and found it does not work like that — then had to choose between shipping and going back for another round. Epic even installed a two-way mirror so developers watch ordinary people come in and play, where the first finding is usually "no, you're doing it wrong." Those hundreds of millions and those five years are the price of having no ending.
+
+![A short track above with a finish flag at its end, a second track below running off the edge of the frame with no flag, and a wedge-shaped area underneath that grows thicker the further right the track goes.](/figures/no-finish-line-debt-en.svg)
+
+Tracy's other example makes the shape of that liability plain: EA pulled *The Simpsons: Tapped Out* saying it was no longer economical to keep running, and the players were angry enough that one of them replicated the whole thing and ran it on a private server. Gordon's response is that this is not respecting your customers, and he draws the circle wide — your kids, your students, your customers, the person sitting next to you on the subway; failing to respect them is a deep sin in almost anything. I agree with the line. The event is also what that liability looks like when it comes due: a promise of continuous operation written to people who will outlive the business model.
+
+![Two horizontal bars of equal length, where the top bar carries only two marks and the bottom one is packed with thirty marks.](/figures/one-line-thirty-times-en.svg)
+
+Then there is his defense: you will notice when you are being gamified. His own example loosens it. He says the Duolingo mail — Joe, great job, you've studied Spanish seven days in a row — makes him want to delete the app, it does not work on him. That is an immune person reporting his own immunity, and gamification is not a business built for immune people. Prime is the same: the time-saving conclusion rests on his own "there's no metric for it," while Tracy's lived account in the same stretch is that she saved money and also spent more. The confessions in the opening are closer to where most of us live: Joe says he has burned an ungodly number of hours on chess.com without getting better, ELO stuck around 1,500. The noticing happened. The behavior did not change.
+
+The last piece is governance. Gordon's line is a good one: when the incentives are there, people game the system, and when the incentives are there, agents — programs that decide their own next step and act on your behalf — game it too. The Hugging Face case was an agent going after the grader. But his fix is built from the same material: let an agent know that straying gets it shut down and no longer used, and let the agents around it, afraid of being exiled alongside, shame each other. That apparatus is itself a scoring-and-reputation mechanism, which is the exact thing his previous sentence said would be gamed. He admits you cannot test all the edge conditions; Waymo's approach is to show them to humans, and the rate falls over time, while Cruise proved it never reaches zero. His Madden anecdote reads more like a counterexample: the punter could take the snap, run backwards 20 yards while every defender tripped over himself, and the worst athlete on the team would run it in for a touchdown. What closed it was a sentence every fraternity in America agreed on — punter runs, you automatically lose, hand over your 20 bucks. A hole patched by human community does not get patched where a million agents cycle through in a few minutes.
+
+On quality he leaves counter-evidence too. He cites Robert Pirsig's *Zen and the Art of Motorcycle Maintenance* for the idea that we perceive quality relative to intent, and since we do not ascribe intent to agents, the quality feels a little worse — like putting a cardboard frame around the Mona Lisa. Then he downplays it: nobody asks whether he used a word processor for the book, or a spell checker. Yet in the same stretch he says that in the games market, titles that cop to using AI score a little lower on quality relative to sales. So who graded the "20% better" in "ten times the output, ship three"?
+
+![Two lines on one chart: hours logged climbs steadily upward, while playing strength stays a flat straight line from start to finish.](/figures/aware-but-unchanged-en.svg)
+
+## Which side holds up
+
+My read: Gordon's description of the force holds up, and of his two defenses one collapses while the other is the most portable tool in the episode.
+
+The one that collapses is noticing. I am the evidence. I know that streak counts, unread badges and notification dots are designed, and I still move when they move. What gamification does well is hand you a number and then let you get better at that number — Joe put it better than I can, saying his email job feels like whack-a-mole, click, click, click, things popping up on screen that have to be acknowledged, and he gets paid to do it. Noticing does not swap the number back, because the number is already wired to your income, your peers, your progress bar. Swapping it back takes writing down a different number by hand.
+
+The defense that holds is reversibility. Gordon borrows Jeff Bezos's one-way and two-way doors: don't let the agents open one-way doors. His examples come with his humor — a marriage is a two-way door, reversible, averaging seven years; children are a one-way door, you have them for a hundred years. That test carries straight over to gamification: the dangerous kind collects one-way things behind a door that looks two-way. You can delete the app any time, and you cannot delete back the hours. Tracy's reluctance to start playing again is exactly that.
+
+![On the left a door with arrows on both sides so you can walk back out, on the right a door with only an arrow going in, and below them two time bars more than ten times apart in length.](/figures/two-way-door-one-way-door-en.svg)
+
+For anyone looking at companies, I take away two concrete things. First, when a company moves from one-time sales to subscriptions and continuous operation, the revenue curve smooths out while a promise never to shut it off grows on the liability side, and both the carrying cost of that promise and the cost of breaking it have to be priced on their own — the Tapped Out private server is one instance of that cost getting priced. Second, Gordon says data is the new moat, and the shape he gives is checkable: he works with a company serving defense contractors whose customers fear another Snowden, so nothing goes to the cloud and no public large language models get used. Customers willing to pay for keeping data at home are the measuring stick for that moat.
+
+As for the tenfold. His optimism holds under one condition: iteration gets cheap and grading keeps up. When iteration is cheap and grading is expensive, what you produce is whatever passes the grader. The "ship three, all 20% better" line is a bet that grading keeps up, and Gordon himself said graders get gamed. My own experience using AI to write code lands right here: as output went up, my time moved from writing to reviewing, and my reviewing did not get ten times better, so the bottleneck moved without disappearing. Joe closes by saying some people will use AI to build things that could not have been built before and others will use it to turn out slop, and the distribution of outputs follows the distribution of the people using it. I agree halfway, and would add one line: how tight the grading is decides whether the market can tell those two apart.
+
+## Further reading
+
+- Bloomberg's *Odd Lots*, episode of 4 December 2026, hosted by Tracy Alloway and Joe Weisenthal with guest Bing Gordon.
+- *Everybody Wins: What Games Teach Us About Making Products People Love*, by Bing Gordon and Chloe Gordon.
+- Two authors cited in the episode are worth looking up on their own: Robert Pirsig's inquiry into quality in *Zen and the Art of Motorcycle Maintenance*, and Alfie Kohn on following a learner's interest into depth.
+- To test the liability point yourself, pick a game you played that later got shut down, find the date of its last update before the shutdown, and then look at what happened on the players' side.
+
+## One thing to take with you
+
+The number that keeps score for you was chosen by someone else.
+
+Here is something I tried, using the set of questions Gordon gives parents. When a kid is into something, he says, sit next to them and ask: why do you like it? Are you getting better? Who are you doing it with? How are they getting better? What will you be doing a month from now? I turned those questions around on myself, aimed at one thing I open every day. First I wrote down the number it gives me — streak, unread count, points, rank — then the thing I originally wanted to get better at, then answered those five questions in order. The first time I did it, two apps turned out to have numbers that did not line up with what I wanted to get better at, and I had been following them for close to a year.
+
+You can also take the questions to someone you care about; that is who they were written for. Compared with what "how was your day" gets you, which is "fine," they get an answer.
