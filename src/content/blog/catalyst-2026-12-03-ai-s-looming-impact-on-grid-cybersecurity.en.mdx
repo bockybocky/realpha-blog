@@ -1,0 +1,102 @@
+---
+title: "Catalyst on Grid Cybersecurity: Every Link of the Attack Chain Just Got a Clock on Fast-Forward"
+description: "Notes on Catalyst (3 December 2026), where Shayle Kann interviews Jason Christopher, SVP of AI, cybersecurity and resilience at EIP: AI has not handed attackers new capabilities, it has compressed how long each link of the attack chain takes, with reconnaissance falling from months to minutes. His own industrial cybersecurity survey of roughly 700 practitioners found over a third reporting an incident this year, the largest annual jump in the survey's nine-year history, with 72% of those incidents causing downtime. Three limits: exploration inside OT still takes months, motivation is set by geopolitics, and supply chains let attackers skip the chain entirely. Educational notes, not investment advice; no price targets, no stock picks, and my reading may be wrong."
+slug: "catalyst-2026-12-03-ai-s-looming-impact-on-grid-cybersecurity"
+lang: "en"
+pubDate: 2026-12-04
+category: "investing"
+kind: "podcast-notes"
+tags: ["Catalyst", "podcast notes", "grid cybersecurity", "data centers", "industrial control systems"]
+ogImage: "/covers/catalyst-2026-12-03-ai-s-looming-impact-on-grid-cybersecurity-cover.png"
+cover: "/covers/catalyst-2026-12-03-ai-s-looming-impact-on-grid-cybersecurity-cover.png"
+---
+
+![Inside an ageing substation control room, deep perspective running back along a row of 1980s relay panels, a modern laptop in the foreground patched by a single cable into the terminal block of an old panel, its screen light picking out dial faces and dust, one fluorescent tube still burning at the far end of the aisle while the racks between fall into darkness](/covers/catalyst-2026-12-03-ai-s-looming-impact-on-grid-cybersecurity-cover.png)
+
+> Do not trust the horse, Trojans. Whatever it is, I fear the Greeks, and I fear them even bearing gifts.
+>
+> —— Virgil, *Aeneid*, Book II (c. 19 BC; my own translation)
+
+On the 3 December 2026 episode of Catalyst, host Shayle Kann interviews his EIP colleague Jason Christopher, SVP of AI, cybersecurity and resilience, who has spent about two decades in grid security including leading cybersecurity risk work at the Department of Energy. Jason puts the AI effect in one line: attackers have not gained new capabilities, they do the same things in hours instead of months. He hangs three limits on that himself: exploration after crossing into the OT network still takes months; the actors currently operating in Poland and Ukraine have no motive to do the same thing to the United States, and that changes when geopolitics swings; and attackers can skip the utility's perimeter altogether by going through a vendor it depends on. His annual industrial cybersecurity survey of roughly 700 practitioners found over a third reporting an incident this year, the largest annual jump in the survey's nine-year history, and 72% of those incidents brought some facility or system downtime.
+
+## The lights in America have never been hacked out. How should we read that?
+
+Shayle opens with a fact that made me stop: as far as anyone knows, no major blackout in the United States has ever been caused by a cyber attack. Other countries have had them — Ukraine in 2015 and 2016, when hackers cut power to hundreds of thousands of people.
+
+To see why, you need the shape of the grid's attack surface. Jason splits it in two. One layer is enterprise IT, the utility's own office network, where staff read email, browse the web, visit Facebook, and that is where an attacker's foothold usually begins. The other is OT, operational technology, the industrial control systems out in transmission, distribution and generation. His line about OT stayed with me: the zeros and ones there will open a switch in the switchyard. The action happens in the physical world.
+
+The attacker population splits the same way. Groups fluent in IT number in the hundreds of thousands. Groups that can operate in OT number in the dozens. The barrier is knowledge: you need to know how utilities work, what a programmable logic controller is, how to manipulate one in the field, how to make it shed load. So OT attacks arrive at low frequency and high impact.
+
+Regulated utilities have had mandatory cyber standards, NERC CIP, since 2008, so the critical sites have been watched for fifteen years and more. Jason has been to hundreds of utilities and seen a thousand ways of dividing up the teams, and the investment of the past twenty years went into the IT half, with the big push into OT only arriving in the last ten.
+
+## Opening up the chain: which links did AI fast-forward?
+
+Jason's frame is the ICS cyber kill chain — the set of steps an attack has to go through, as unavoidable as laws of physics. Walk a generation site through it.
+
+Link one is reconnaissance. The attack still starts in IT, because the engineers on site are not reading email on the engineering workstation. So the attacker collects offline: which engineers work here, who is most likely to click the bad link, and for anyone who wants to be more James Bond about it, hand them a USB stick with malware on it at a conference. Before AI this link took months, and a physical implant meant trawling Google Maps and LinkedIn. Now you can subscribe to an unlocked language model that does the reconnaissance for you, and months become minutes.
+
+Link two is mapping once you are inside: drawing out the IT and OT systems, finding the route to that historian server, working out which firewalls stand in the way. In the Ukraine incidents of 2015 and 2016, this link took nine to twelve months. Scripts now automate a lot of locating what sits where, so the time shrinks, though Jason still puts it at weeks to months.
+
+The link that compressed hardest is offline testing, and this is the one I had not thought about. Once an attacker knows your equipment, they go offline, buy the same device, and test their malware against it, because they want high confidence rather than a gamble on the live target. Building a lab where a pile of devices talk to each other used to take weeks, and the whole link together with custom malware often ran months to a year. Jason cites a recent hardware-related release as his example: a lab interoperation setup that would have taken weeks came together in a matter of hours — protocols can now be read by AI very quickly, so research and setup shrink together.
+
+Ten years ago he would have told a utility that a typical attack chain runs about a year, so put your effort into detection. Now it may be months or weeks, depending on how fast the adversary moves. That compression of the clock on the basics is the thing he says keeps him up at night.
+
+## The link it cannot fast-forward
+
+Exploration after crossing into OT. Jason's reasoning has two layers, and both turn on what AI is.
+
+The first: AI needs context, and the fastest way to get context is to explore the systems, which means the clock is set by the thing being explored.
+
+The second is the temperament of OT equipment itself. These devices are twenty, thirty, fifty years old and they do not tolerate random scanning. Point a standard IT scanning tool at them, flood them with packets, when a zero or a one there opens a breaker or starts and stops a turbine, and a casual sweep can cause an outage on the spot. An attacker does not want to trip anything by accident; they want control. So they have to go slow, learning which assets are present and which they can actually command — the trade calls this living off the land. Jason puts this link at months.
+
+That yields a counterintuitive conclusion, and Shayle says it out loud in the episode: the newer and smarter the equipment, the easier it is to attack. A sixty-year-old oil-filled transformer has no logic to apply, which makes it a poor attack surface. Jason says this is one of his core principles at EIP: the impactful new technologies need more digitisation, more digitisation brings more cyber risk, so you add a cyber adjustment on top. Idaho National Lab and DOE have an approach called cyberinformed engineering, meaning you account for digitisation while you are engineering the system, and sometimes the answer is as plain as "never connect that system to the internet, never connect it to anything, run it manually" — and the cyber risk on that asset is gone. His phrase: old school is the new school.
+
+## America has not gone dark. Whose account should the credit go to?
+
+This is the part I most wanted to talk to someone about, because the easy explanation does not hold. The easy version is that American utilities defend well. Jason offers a different causal chain.
+
+He says there is a natural defence that comes out of the engineering of the power system: the most complicated machine ever built, running twenty-four hours a day, held together by interconnection. Take down one power plant in the United States and you do not get an outage, because the utility buys power from somewhere else. He goes further — there may have been incidents nobody discussed or saw, because the grid's own resilience covered whatever happened at an individual site.
+
+The control group already exists. Last December, the group that attacked Ukraine hit Poland, targeting a set of renewable generation sites, at a point when Poland had reached a quarter of its energy from renewable sources for the first time, and they did it all remotely. Those sites went down. There was no outage, because the power came from elsewhere.
+
+That causal chain changes a lot of judgements. If "no outage" comes from system redundancy, then measuring a utility's security cannot stop at whether anyone got in — Jason calls getting past the perimeter trivial, and in some cases attackers have reached OT. The difference is whether an intrusion can be reliably turned into an incident.
+
+Then there is motive, which is where the whole judgement is thinnest. Jason says that on the global stage some attackers want you to know they are inside Poland's systems, inside Ukraine's systems, for geopolitical reasons. Does that same political actor want to do the same thing to the United States right now? His read is no. But if geopolitics sways, additional vulnerabilities become exploitable. So a large share of America's clean record comes from nobody trying, and it cannot all be booked to the defence.
+
+And there is a route around the entire chain. Jason puts it plainly: if a utility's perimeter is robust, why bash my head against it, when I can find the soft underbelly of a vendor they depend on and short-circuit the whole kill chain from there. He says the community as a whole has underinvested in hardware security and in the firmware and software inside those devices, that we accept a great deal of risk, that a piece of code written in 1982 can still be in production and vulnerable with everyone relying on it. Where a supply chain attack works, the arithmetic of how long each link takes no longer applies.
+
+## Data centers buying speed with their own generation: what did they trade away?
+
+Shayle raises this himself, and it is the part I most wanted to take home. Many new data centers are built with behind-the-meter gas generation and run entirely on site power for a while. He asks Jason whether that collapses the attack surface into a single point.
+
+Jason's answer inverts the Poland case. What was hit in Poland was solar, wind and combined heat and power: sites went down, society was fine, because power came from elsewhere. Data centers run the other way, because so much of the economy now sits on them, and the question is what happens if one is singled out. He says we already have an answer, albeit from kinetic warfare: the Russia-Ukraine escalation has included physical strikes aimed at data centers. The recent Microsoft outage also gave a lot of people a taste of losing access to the systems they depend on. For an adversary looking for massive disruption, there is no need to launch a missile — go at the power source; he says this is a scenario any data center provider should be walking through as a tabletop exercise.
+
+Shayle adds a parallel observation: data centers want to be grid connected for a reason, which is that the grid here is resilient and reliable, and only when they cannot connect do they fall back on their own generation to move faster, accepting that they will not get those nines of uptime. Security is the other face of the same thing — the grid survives a Poland-style attack, while a gas plant that is the sole supply to a data center does not survive being broken into. Shayle calls it a blind spot he has not heard discussed much; Jason agrees, and adds that failure need not come from a cyber attack, because a device breaking can ripple down the same reliability line.
+
+So trading the years spent in the interconnection queue for your own generation also means taking on, in one building, a risk the whole grid used to spread.
+
+## A few other things worth keeping
+
+- Do not form a unicorn hunting committee. Jason's framing: if I told you a magical unicorn was going to pierce all your transformers, you have two responses — stand up a committee to hunt the unicorn, or go find the defences that patch the transformers. For most utilities, pinning down who the attacker is matters less than understanding how they attack.
+- He rejects "humans are the weakest link." His version is that humans are the biggest attack vector, the most commonly targeted, so what he talks about is patching the human: Bob does not know the USB stick from the conference is a problem, and does not know that charging his iPhone off the engineering workstation is one either.
+- AI tooling is reshaping how triage works on defence. A tier-one analyst used to sit in the security operations centre working alerts one at a time and escalating. Now that analyst manages a team of AI agents that absorb the tier-one volume while he reads their reports and decides what to escalate. A human stays in the loop, but he cannot keep up with that speed alone.
+- Attackers have had prepackaged toolkits for a while. CrashOverride, used in Ukraine, was automated: it recognised a European substation on IEC 61850 and loaded the module built for that protocol. An attacker can take the prepackaged version or write their own.
+- Jason does not land on fear. What he works on with the World Economic Forum is cyber resilience: accept that an incident will happen, while an incident is not the same as weeks without power. He wants it treated like a weather event — there are Hurricane Sandy events with millions out for two weeks and power restored in two weeks, and there are minor ones restored within the hour. His first question is whether we can recover quickly and keep the lights on.
+
+## Sources worth checking
+
+- Catalyst, 3 December 2026, Shayle Kann interviewing Jason Christopher of EIP
+- His annual industrial cybersecurity survey (roughly 700 practitioners, now in its ninth year), for the question wording behind the one-third and 72% figures
+- The current version of the NERC CIP standards, for which sites the mandate covers and which it leaves out
+- Idaho National Lab and DOE material on cyberinformed engineering
+- The IEC 61850 substation communication standard and public technical analyses of CrashOverride
+- Public reporting on the December 2025 Poland renewable site incidents and the 2015 and 2016 Ukraine outages
+- The US executive order on grid software and hardware supply chains, and the state of software bill of materials practice
+
+## The one thing to take away
+
+When the adversary gets faster, the thing to fix is the one you have not touched in ten years.
+
+Jason says any security practitioner you ask can point to where the skeletons are buried — the thing nobody has gone near in a decade because there was no budget and no cycles. Those holes used to be safe, because finding them took a long time. Now there is an adversary that never sleeps, is always on, and is single-mindedly determined, and it will dig that skeleton up whether you like it or not. His closing point is that the basics still keep the adversary out, even an AI swarm.
+
+Something I have tried: take a sheet of paper and write down the one thing in your life you know has a problem and have never dealt with — the loose railing at home, the password you have not changed in five years, the drive with no backup, the conversation with family you keep not having. Write one, write it specific enough to act on within a day, and then do it today rather than booking it for tomorrow. Once it is done you will notice that you already knew where it was.
