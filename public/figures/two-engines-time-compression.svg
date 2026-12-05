@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="兩條上升曲線，陡的那條提早抵達同一條能力水平線，兩者抵達點的水平距離就是被壓縮掉的時間">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+  </style>
+  <rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+  <text x="60" y="68" font-size="27" fill="var(--ink)">速度來自兩個引擎，政策端用的是另一張時刻表</text>
+  <line x1="120" y1="440" x2="900" y2="440" stroke="var(--line)" stroke-width="2"/>
+  <line x1="120" y1="440" x2="120" y2="120" stroke="var(--line)" stroke-width="2"/>
+  <text x="60" y="150" font-size="16" fill="var(--dim)">能力</text>
+  <text x="862" y="470" font-size="16" fill="var(--dim)">時間</text>
+  <line x1="120" y1="230" x2="900" y2="230" stroke="var(--grey)" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="760" y="218" font-size="16" fill="var(--dim)">同一道能力門檻</text>
+  <path d="M120 440 C 250 420 360 330 430 230 C 480 160 530 132 620 118" fill="none" stroke="var(--accent)" stroke-width="4"/>
+  <path d="M120 440 C 420 436 620 340 770 230 C 820 196 860 182 900 176" fill="none" stroke="var(--grey)" stroke-width="4" stroke-dasharray="9 7"/>
+  <text x="470" y="140" font-size="20" fill="var(--accent)">實際</text>
+  <text x="836" y="212" font-size="20" fill="var(--dim)">政策預期</text>
+  <circle cx="430" cy="230" r="7" fill="var(--accent)"/>
+  <circle cx="770" cy="230" r="7" fill="var(--grey)"/>
+  <line x1="430" y1="230" x2="430" y2="300" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="770" y1="230" x2="770" y2="300" stroke="var(--grey)" stroke-width="2"/>
+  <line x1="430" y1="300" x2="770" y2="300" stroke="var(--warn)" stroke-width="4"/>
+  <path d="M430 300 l16 -8 v16 z" fill="var(--warn)"/>
+  <path d="M770 300 l-16 -8 v16 z" fill="var(--warn)"/>
+  <text x="556" y="330" font-size="20" fill="var(--warn)">時間差</text>
+  <rect x="150" y="372" width="150" height="46" rx="10" fill="var(--card)" stroke="var(--line)"/>
+  <text x="168" y="402" font-size="16" fill="var(--ink)">堆算力</text>
+  <rect x="316" y="372" width="214" height="46" rx="10" fill="var(--card)" stroke="var(--line)"/>
+  <text x="334" y="402" font-size="16" fill="var(--ink)">AI 改自己的演算法</text>
+  <path d="M225 372 L260 300" stroke="var(--accent)" stroke-width="2"/>
+  <path d="M423 372 L400 290" stroke="var(--accent)" stroke-width="2"/>
+  <text x="60" y="500" font-size="22" fill="var(--ink)">被壓縮的不是曲線高度，是決策者手上的時間</text>
+</svg>
