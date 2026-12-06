@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="One extremely tall bar on the left is set against a few nearly invisible thin lines hugging the baseline on the right, a gap so wide the position cannot be sold.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:20px; font-weight:700; fill:var(--ink); }
+    .s { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text class="t" x="60" y="62">My lots vs a day's bids</text>
+
+  <line x1="60" y1="440" x2="900" y2="440" stroke="var(--line)" stroke-width="2"/>
+
+  <rect x="120" y="120" width="130" height="320" rx="4" fill="var(--accent)"/>
+  <text class="g" x="120" y="108">My 800 lots</text>
+
+  <g stroke="var(--warn)" stroke-width="3">
+    <line x1="600" y1="438" x2="636" y2="438"/>
+    <line x1="648" y1="437" x2="684" y2="437"/>
+    <line x1="696" y1="438" x2="732" y2="438"/>
+    <line x1="744" y1="437" x2="780" y2="437"/>
+    <line x1="792" y1="438" x2="828" y2="438"/>
+  </g>
+  <text class="g" x="600" y="412" fill="var(--warn)">Bids</text>
+  <text class="s" x="600" y="470">5  7  5  7  5</text>
+  <text class="s" x="600" y="496">Flat on the floor</text>
+
+  <polygon points="276,250 520,250 520,238 552,256 520,274 520,262 276,262" fill="var(--dim)"/>
+  <text class="g" x="320" y="230">Sell</text>
+  <g stroke="var(--warn)" stroke-width="5">
+    <line x1="556" y1="236" x2="588" y2="276"/>
+    <line x1="588" y1="236" x2="556" y2="276"/>
+  </g>
+  <text class="s" x="320" y="296">Stop: option not skill</text>
+
+  <text class="c" x="60" y="528">Exit size caps the bet</text>
+</svg>

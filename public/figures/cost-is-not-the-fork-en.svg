@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Cost is crossed out, while the real fork splits into one path converging upward and one going down and being cut off.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:20px; font-weight:700; fill:var(--ink); }
+    .s { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+  </style>
+  <rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+  <text class="t" x="60" y="62">Direction, not cost</text>
+
+  <rect x="60" y="230" width="170" height="90" rx="10" fill="var(--card)" stroke="var(--grey)" stroke-dasharray="6 5"/>
+  <text class="g" x="80" y="272" fill="var(--dim)">Cost</text>
+  <line x1="66" y1="316" x2="224" y2="234" stroke="var(--grey)" stroke-width="4"/>
+  <text class="s" x="60" y="352">Stock ignores it</text>
+
+  <circle cx="330" cy="275" r="9" fill="var(--ink)"/>
+  <text class="s" x="300" y="318">The fork</text>
+
+  <path d="M 342 262 L 470 180" stroke="var(--line)" stroke-width="2"/>
+  <path d="M 342 290 L 470 388" stroke="var(--line)" stroke-width="2"/>
+
+  <text class="g" x="486" y="132" fill="var(--accent)">Right</text>
+  <path d="M 486 196 C 600 180 700 150 832 122" stroke="var(--accent)" stroke-width="4" fill="none"/>
+  <path d="M 486 236 C 600 226 700 170 832 130" stroke="var(--accent)" stroke-width="4" fill="none" stroke-dasharray="7 6"/>
+  <text class="s" x="486" y="192">Low</text>
+  <text class="s" x="486" y="258">High</text>
+  <polygon points="836,108 876,126 836,144" fill="var(--accent)"/>
+  <text class="g" x="760" y="184">Same end</text>
+
+  <text class="g" x="486" y="368" fill="var(--warn)">Shift</text>
+  <path d="M 486 390 L 660 452" stroke="var(--warn)" stroke-width="4" fill="none"/>
+  <g stroke="var(--warn)" stroke-width="4">
+    <line x1="596" y1="408" x2="616" y2="444"/>
+    <line x1="616" y1="404" x2="636" y2="440"/>
+  </g>
+  <text class="g" x="690" y="452" fill="var(--warn)">Cut</text>
+  <text class="s" x="690" y="478">No price</text>
+
+  <text class="c" x="60" y="512">Hard: owning it in red</text>
+</svg>

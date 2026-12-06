@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="Hardware falls to the floor line, flattens and stops, while software passes through the floor line and keeps falling out of the frame.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:20px; font-weight:700; fill:var(--ink); }
+    .s { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+  </style>
+  <rect x="0" y="0" width="960" height="580" fill="var(--page)"/>
+  <text class="t" x="60" y="62">One has a floor</text>
+
+  <line x1="150" y1="100" x2="150" y2="500" stroke="var(--line)" stroke-width="2"/>
+  <text class="s" x="60" y="146">Val</text>
+  <text class="s" x="60" y="172">Hi</text>
+  <text class="s" x="60" y="470">Lo</text>
+
+  <circle cx="190" cy="140" r="8" fill="var(--ink)"/>
+  <text class="g" x="206" y="134">80x | 100x</text>
+  <text class="s" x="206" y="160">Same start</text>
+
+  <path d="M 190 140 C 300 200 400 300 520 356 C 600 392 700 396 880 396" stroke="var(--accent)" stroke-width="4" fill="none"/>
+  <text class="g" x="700" y="372" fill="var(--accent)">HW</text>
+  <text class="s" x="700" y="440">It stops</text>
+
+  <line x1="150" y1="396" x2="900" y2="396" stroke="var(--grey)" stroke-width="2" stroke-dasharray="8 6"/>
+  <text class="s" x="300" y="388">Floor: P/E 5x–8x</text>
+
+  <path d="M 190 140 C 290 230 350 330 420 420 C 470 486 500 520 520 556" stroke="var(--warn)" stroke-width="4" fill="none"/>
+  <polygon points="508,540 536,540 522,574" fill="var(--warn)"/>
+  <text class="g" x="548" y="500" fill="var(--warn)">SW</text>
+  <text class="s" x="548" y="526">No P/E</text>
+  <text class="s" x="548" y="552">Both reprice</text>
+
+  <text class="c" x="60" y="552">No floor, stop only</text>
+</svg>
