@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="同一塊模具費用，左邊切成極密的細格每單位接近零，右邊只切成少數大格每單位一美元">
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+</style>
+<rect x="0" y="0" width="960" height="580" fill="var(--page)"/>
+<defs>
+  <pattern id="dense" width="14" height="14" patternUnits="userSpaceOnUse">
+    <rect x="1" y="1" width="11" height="11" fill="var(--accent)" fill-opacity="0.35"/>
+  </pattern>
+  <pattern id="coarse" width="56" height="56" patternUnits="userSpaceOnUse">
+    <rect x="3" y="3" width="49" height="49" fill="var(--grey)" fill-opacity="0.55"/>
+  </pattern>
+</defs>
+<text x="60" y="56" font-size="27" fill="var(--ink)" font-weight="700">同一筆模具錢，攤到幾個單位上</text>
+<rect x="60" y="96" width="400" height="420" rx="14" fill="var(--card)" stroke="var(--line)"/>
+<rect x="500" y="96" width="400" height="420" rx="14" fill="var(--card)" stroke="var(--line)"/>
+<text x="84" y="134" font-size="19" fill="var(--dim)">樂高</text>
+<text x="524" y="134" font-size="19" fill="var(--dim)">美泰兒公仔</text>
+<rect x="84" y="152" width="140" height="62" rx="6" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<text x="154" y="190" font-size="16" fill="var(--ink)" text-anchor="middle">模具 五萬美元</text>
+<rect x="524" y="152" width="140" height="62" rx="6" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<text x="594" y="190" font-size="16" fill="var(--ink)" text-anchor="middle">模具 五萬美元</text>
+<rect x="84" y="248" width="336" height="168" fill="url(#dense)" stroke="var(--line)"/>
+<rect x="524" y="248" width="336" height="168" fill="url(#coarse)" stroke="var(--line)"/>
+<text x="84" y="446" font-size="16" fill="var(--dim)">六千萬塊磚</text>
+<text x="524" y="446" font-size="16" fill="var(--dim)">五萬隻公仔</text>
+<text x="84" y="492" font-size="22" fill="var(--accent)">每塊接近零</text>
+<text x="524" y="492" font-size="22" fill="var(--warn)">每隻一美元</text>
+<text x="60" y="552" font-size="22" fill="var(--ink)">分母決定成本</text>
+</svg>

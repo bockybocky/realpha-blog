@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="The same mold cost is split into extremely fine units on the left, nearly zero per unit, and a few large units on the right, one dollar per unit.">
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+</style>
+<rect x="0" y="0" width="960" height="580" fill="var(--page)"/>
+<defs>
+  <pattern id="dense" width="14" height="14" patternUnits="userSpaceOnUse">
+    <rect x="1" y="1" width="11" height="11" fill="var(--accent)" fill-opacity="0.35"/>
+  </pattern>
+  <pattern id="coarse" width="56" height="56" patternUnits="userSpaceOnUse">
+    <rect x="3" y="3" width="49" height="49" fill="var(--grey)" fill-opacity="0.55"/>
+  </pattern>
+</defs>
+<text x="60" y="56" font-size="27" fill="var(--ink)" font-weight="700">Same mold money, different denominators</text>
+<rect x="60" y="96" width="400" height="420" rx="14" fill="var(--card)" stroke="var(--line)"/>
+<rect x="500" y="96" width="400" height="420" rx="14" fill="var(--card)" stroke="var(--line)"/>
+<text x="84" y="134" font-size="19" fill="var(--dim)">LEGO</text>
+<text x="524" y="134" font-size="19" fill="var(--dim)">Mattel figures</text>
+<rect x="84" y="152" width="140" height="62" rx="6" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<text x="154" y="190" font-size="16" fill="var(--ink)" text-anchor="middle">Mold $50,000</text>
+<rect x="524" y="152" width="140" height="62" rx="6" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<text x="594" y="190" font-size="16" fill="var(--ink)" text-anchor="middle">Mold $50,000</text>
+<rect x="84" y="248" width="336" height="168" fill="url(#dense)" stroke="var(--line)"/>
+<rect x="524" y="248" width="336" height="168" fill="url(#coarse)" stroke="var(--line)"/>
+<text x="84" y="446" font-size="16" fill="var(--dim)">60 million bricks</text>
+<text x="524" y="446" font-size="16" fill="var(--dim)">50,000 figures</text>
+<text x="84" y="492" font-size="22" fill="var(--accent)">Nearly zero per brick</text>
+<text x="524" y="492" font-size="22" fill="var(--warn)">One dollar per figure</text>
+<text x="60" y="552" font-size="22" fill="var(--ink)">The denominator sets cost</text>
+</svg>

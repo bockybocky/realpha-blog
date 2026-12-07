@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Three arrows pull the same car in different directions, but the resultant arrow is very short.">
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+</style>
+<rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+<defs>
+  <marker id="p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M0,1 L9,5 L0,9 z" fill="var(--grey)"/>
+  </marker>
+  <marker id="p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M0,1 L9,5 L0,9 z" fill="var(--accent)"/>
+  </marker>
+</defs>
+<text x="60" y="56" font-size="27" fill="var(--ink)" font-weight="700">Three directions, one car</text>
+<text x="60" y="94" font-size="19" fill="var(--warn)">P&amp;L: hangs only on the CEO</text>
+<rect x="430" y="296" width="110" height="76" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<text x="485" y="342" font-size="19" fill="var(--ink)" text-anchor="middle">Company</text>
+<line x1="428" y1="300" x2="200" y2="180" stroke="var(--grey)" stroke-width="6" marker-end="url(#p1)"/>
+<line x1="542" y1="300" x2="790" y2="186" stroke="var(--grey)" stroke-width="6" marker-end="url(#p1)"/>
+<line x1="432" y1="370" x2="226" y2="470" stroke="var(--grey)" stroke-width="6" marker-end="url(#p1)"/>
+<text x="196" y="158" font-size="19" fill="var(--dim)">Operations: tolerance</text>
+<text x="800" y="166" font-size="19" fill="var(--dim)">Sales: revenue</text>
+<text x="196" y="500" font-size="19" fill="var(--dim)">Creative: surprise</text>
+<line x1="545" y1="334" x2="614" y2="334" stroke="var(--accent)" stroke-width="7" marker-end="url(#p2)"/>
+<text x="628" y="340" font-size="16" fill="var(--accent)">Resultant</text>
+<text x="60" y="534" font-size="22" fill="var(--ink)">Optimize each part, and the car goes nowhere</text>
+</svg>
