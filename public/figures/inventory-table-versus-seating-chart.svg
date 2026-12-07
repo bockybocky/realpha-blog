@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="左格一個只填到一半的存量槽代表庫存表，右格一片座位格子多數被塗實並標綁到二零二七與二零二八，少數留空，代表座位表。">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .h { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:20px; font-weight:700; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .s { font-size:15px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+    .a { font-size:16px; font-weight:700; fill:var(--accent); }
+    .w { font-size:16px; font-weight:700; fill:var(--warn); }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <g class="t">
+    <text x="48" y="66" class="h">我換掉了手上那張表</text>
+    <rect x="48" y="104" width="400" height="340" rx="14" fill="var(--card)" stroke="var(--line)"/>
+    <text x="72" y="144" class="g">庫存表</text>
+    <text x="72" y="176" class="s">現在夠不夠</text>
+    <rect x="96" y="210" width="300" height="180" rx="8" fill="none" stroke="var(--grey)" stroke-width="3"/>
+    <rect x="96" y="300" width="300" height="90" rx="4" fill="var(--grey)" opacity="0.6"/>
+    <text x="118" y="358" class="b">存量</text>
+    <rect x="512" y="104" width="400" height="340" rx="14" fill="var(--card)" stroke="var(--line)"/>
+    <text x="536" y="144" class="g">座位表</text>
+    <text x="536" y="176" class="s">誰已經坐下、綁到哪一年</text>
+    <rect x="536" y="210" width="80" height="60" rx="6" fill="var(--accent)"/>
+    <rect x="632" y="210" width="80" height="60" rx="6" fill="var(--accent)"/>
+    <rect x="728" y="210" width="80" height="60" rx="6" fill="var(--accent)"/>
+    <rect x="824" y="210" width="64" height="60" rx="6" fill="none" stroke="var(--grey)" stroke-width="3"/>
+    <rect x="536" y="290" width="80" height="60" rx="6" fill="var(--accent)"/>
+    <rect x="632" y="290" width="80" height="60" rx="6" fill="var(--accent)"/>
+    <rect x="728" y="290" width="80" height="60" rx="6" fill="none" stroke="var(--grey)" stroke-width="3"/>
+    <rect x="824" y="290" width="64" height="60" rx="6" fill="none" stroke="var(--grey)" stroke-width="3"/>
+    <text x="536" y="382" class="a">綁到 2027</text>
+    <text x="700" y="382" class="a">綁到 2028</text>
+    <text x="536" y="414" class="s">空位＝還能重新分配</text>
+    <text x="48" y="500" class="c">先問位子，再問存量</text>
+  </g>
+</svg>
