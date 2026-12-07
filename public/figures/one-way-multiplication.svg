@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="向下一條粗箭頭把兩個小質數乘成牆上的公開大數，向上一條虛線箭頭被標為難，兩個方向明顯不對稱">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .t { font-size:27px; font-weight:700; }
+    .g { font-size:20px; font-weight:700; }
+    .b { font-size:16px; fill:var(--dim); }
+    .n { font-size:46px; font-weight:700; }
+    .c { font-size:22px; font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text class="t" x="60" y="62">一個方向好走，另一個方向走不動</text>
+
+  <rect x="60" y="100" width="340" height="150" fill="var(--card)" stroke="var(--line)"/>
+  <text class="g" x="84" y="136">她手上的祕密</text>
+  <text class="n" x="150" y="206" fill="var(--accent)">7</text>
+  <text class="n" x="222" y="206" fill="var(--dim)">×</text>
+  <text class="n" x="286" y="206" fill="var(--accent)">13</text>
+
+  <rect x="560" y="100" width="340" height="150" fill="var(--card)" stroke="var(--line)"/>
+  <text class="g" x="584" y="136">布告牆上的公開資訊</text>
+  <text class="n" x="730" y="212" text-anchor="middle" fill="var(--ink)">91</text>
+
+  <path d="M410 150 L550 150" stroke="var(--accent)" stroke-width="10" fill="none"/>
+  <path d="M550 150 L528 136 L528 164 Z" fill="var(--accent)"/>
+  <text class="b" x="480" y="128" text-anchor="middle" fill="var(--accent)">好算</text>
+
+  <path d="M550 222 L410 222" stroke="var(--warn)" stroke-width="4" stroke-dasharray="10 10" fill="none"/>
+  <path d="M410 222 L432 208 L432 236 Z" fill="var(--warn)"/>
+  <text class="b" x="480" y="252" text-anchor="middle" fill="var(--warn)">很難</text>
+
+  <rect x="60" y="310" width="840" height="110" fill="var(--card)" stroke="var(--line)"/>
+  <text class="g" x="84" y="350">加密</text>
+  <text class="b" x="84" y="384">把內容藏起來</text>
+  <line x1="480" y1="330" x2="480" y2="400" stroke="var(--line)" stroke-width="2"/>
+  <text class="g" x="520" y="350">數位簽章</text>
+  <text class="b" x="520" y="384">驗明這張紙條出自她手</text>
+
+  <text class="c" x="60" y="486">公鑰密碼整套架在那條走不動的箭頭上</text>
+  <text class="b" x="60" y="520">量子撬開的是這一邊：不對稱的那一半</text>
+</svg>

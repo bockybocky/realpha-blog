@@ -1,0 +1,80 @@
+---
+title: "I Thought the Quantum Clock Hadn't Started Yet — Notes on Odd Lots on Post-Quantum Cryptography"
+description: "Educational listening notes on the 7 December 2026 episode of Odd Lots with Gorjan Alagic of the University of Maryland: why the NSA is urging a faster move to quantum-resistant cryptography, what Anthropic's disclosure of theoretical weaknesses actually says, the 7% enterprise deployment figure Tracy Alloway cited, and why harvest-now-decrypt-later moves the deadline to today. Not investment advice, no price targets, no stock recommendations."
+slug: "oddlots-2026-12-07-why-everyone-is-sounding-the-alarm-about-post-quan"
+lang: "en"
+pubDate: 2026-12-07
+category: "investing"
+kind: "podcast-notes"
+tags: ["Odd Lots", "podcast notes", "post-quantum cryptography", "quantum computing", "security"]
+ogImage: "/covers/oddlots-2026-12-07-why-everyone-is-sounding-the-alarm-about-post-quan-cover.png"
+cover: "/covers/oddlots-2026-12-07-why-everyone-is-sounding-the-alarm-about-post-quan-cover.png"
+---
+
+![An empty classroom after school, a blank folded note left on a desk with a phone lying face down beside it, the aisle running back toward a far bulletin wall in cold light](/covers/oddlots-2026-12-07-why-everyone-is-sounding-the-alarm-about-post-quan-cover.png)
+
+> Preparedness is the weight of a state; grain is its treasure; arms are its claws.
+>
+> —— *Mozi*, "The Seven Calamities" (Warring States; my translation)
+
+On the 7 December 2026 episode of *Odd Lots* (recorded on the afternoon of 4 December), Tracy Alloway and Joe Weisenthal spoke with Gorjan Alagic, a cryptographer at the University of Maryland, about why the US National Security Agency spent this week urging operators to speed up their move to quantum-resistant cryptography. Alagic's position came in two parts: no quantum computer today can break the cryptography we use, but he is fairly confident one will exist within a few years, and nobody can pin down when. What moves the deadline forward is harvest-now-decrypt-later — an attacker records your encrypted traffic today and comes back to it once the machine exists, so anything that has to stay secret for ten years is already on the clock. Bitcoin was trading around $50,000 that day, and Alagic pointed the risk there at digital signatures and at who can get a whole network to agree to an upgrade.
+
+## I thought the clock only started once the machine existed
+
+My first reaction to the phrase "post-quantum" was: the machine isn't built yet, what's the rush. Joe said my line for me at the top of the episode — he had thought quantum computers were the kind of thing that exists in principle but not at scale, and then suddenly everyone was talking about post-quantum when he hadn't even got to quantum. My timeline was simple: the day the machine runs reliably is the day the clock starts, and swapping out the world's cryptography before then is paying early.
+
+The more basic mistake was picturing a quantum computer as a much faster computer — fast enough, and every lock opens at once. Alagic took that apart. On clock speed and on how much data they can hold, quantum computers are far worse than the machines on our desks. Their abilities come from a set of moves that quantum mechanics allows, and those moves run fast on one narrow class of problems. For everyday computing, the machines we have leave them behind.
+
+![A high plateau spanning every kind of problem shows what today's computers do, while the quantum line sits almost at the bottom and rises into a single tall spike in one very narrow band.](/figures/quantum-not-a-faster-computer-en.svg)
+
+## A photographed note pulls the deadline back to today
+
+Alagic explains cryptography with passed notes. As a kid he wanted to pass a note to a girl sitting across the room, which meant going through someone in between, which meant trusting that person not to open it on the way. What cryptography does is replace trust in the courier with mathematics: I scramble the note so only she can unscramble it, and anyone handling it in between sees gibberish. He also separates two things people tend to blur: encryption hides the contents, and digital signatures verify that the note really came from her.
+
+There are two ways to scramble. We can meet beforehand and exchange a shared key, which I use to scramble and she uses to unscramble — that's symmetric. The breakthrough of the 1970s made it asymmetric: she pins a piece of public information on the classroom bulletin board that tells everyone how to send her a secret message, while the secret needed to unscramble stays with her. In RSA, the most widely used scheme today, the thing on the board is one very large integer, and the thing she keeps is two large primes whose product is that integer. Multiplying is easy; working backwards from the posted number to the two primes is hard. The whole of public-key cryptography sits on that word "hard."
+
+![Two small primes combine downward into one big public number along a thick, easy arrow, while the arrow running the other way is dashed and marked hard, making the asymmetry plain.](/figures/one-way-multiplication-en.svg)
+
+Since the early 1990s we have known there is an algorithm that, on a powerful enough quantum computer, finishes that hard step: take the big number off the board, feed it in, get the two primes out. So the asymmetric side is the one quantum pries open. Alagic's framing is that the machine doesn't exist today, and the case for spending money now rests on whether a small chance of losing everything is a bet worth taking.
+
+Tracy then pushed the note analogy somewhere I hadn't been. The friend carrying your note can photograph it first and hand it on as if nothing happened — and then he has all the time in the world to work out how to unscramble it at home. In practice that means tapping a line or capturing wireless signals, storing bulk encrypted traffic that looks like noise, and coming back once a quantum computer exists to pull the big number out of that stream, split it into two primes, and open the whole flow at once. That is harvest-now-decrypt-later. Its consequence is that the expiry date on your encryption is set by how long your data has to stay secret, not by what an attacker can do today.
+
+![On a timeline today's traffic is copied into a stored archive, and years later the machine arrives and opens it; above, a bracket for the years of secrecy required spans that moment, and the overlap is marked as an expiry date that falls today.](/figures/harvest-now-decrypt-later-en.svg)
+
+The lag has a number on it too. Tracy cited a DigiCert survey finding that only 7% of enterprises have deployed quantum-safe cryptography at meaningful scale. Alagic said foot-dragging is only part of it: when the factoring algorithm appeared in the early 1990s quantum computing was in its infancy, people genuinely questioned whether the devices could ever scale, and the time and money to replace all the world's cryptography were enormous — while inventing replacement cryptography takes years of its own. His timeline: a selection process for quantum-resistant systems began in 2016, the results were announced a couple of years ago, and deployment is starting now.
+
+My favourite stretch was Mary, Queen of Scots. She and her co-conspirators used a cipher that looked unbreakable, but someone had worked out how to break that cipher years earlier. Keeping the algorithm hidden bought her the illusion of security. From there Alagic draws a principle: cryptographic methods should be chosen in the open, where everyone can analyse and attack them, because the more you shelter a scheme in an isolated chamber the weaker it ends up, having never been exposed to enough analysis. That principle is also why this week's news has the shape it does — Anthropic disclosed that one of its models found theoretical weaknesses in the mathematics underpinning these protocols, and in this field saying so out loud is the correct move.
+
+![Out of a hundred squares only seven are filled and the other ninety-three sit empty, showing how small a sliver it is.](/figures/seven-percent-deployed-en.svg)
+
+## I now watch two clocks, and three things I can't settle
+
+My first instinct on news like this is "should I move something in my portfolio." After this episode I ask a different question first: which clock did this news move. One is the capability clock — when can the machine do it. Nobody reports a time on that one; Alagic won't either, so judging by it is measuring with a ruler that has no markings. The other is the deployment clock — are the standards chosen, how many organisations have switched. That clock has numbers (the 7%) and will keep having them. The one I can observe is the second one, so that's the one worth watching.
+
+![On the left a dial with no marks and no hands stands for the clock of capability, and on the right a dial with marks and a hand sitting low stands for the clock of deployment.](/figures/two-clocks-en.svg)
+
+My second instinct is "can't they just upgrade." Here Alagic's distinction earns its keep: for cryptocurrencies the part that matters is digital signatures, because a signature is what proves a transaction was authorised by its owner. Writing a protocol that uses quantum-resistant signatures is easy; getting a large enough fraction of the network to agree to the change and start using it is the hard part. Joe put it sharper at the end: the decentralisation long described as Bitcoin's advantage — nobody can decide unilaterally — showed up this week in the price as a weakness, because there is no one to make the call, while some more centralised coins may have one person or a handful who can push an upgrade through. Traditional finance runs on signatures too, but that path has humans and institutions on it: if something big is announced, a bank can ask for another form of verification and can halt transfers. The manual layer I usually treat as friction is, in this scenario, a brake.
+
+![Three panels side by side: the left has many small dots but no deciding hand, the middle has a hand over a few dots, and the right shows people and an institution with a brake drawn in, so the power to call it runs from none to real.](/figures/who-can-call-the-upgrade-en.svg)
+
+Three things I can't settle. First, the timeline. Second, P versus NP. Alagic said public-key cryptography can only exist if P is not equal to NP — being able to verify an answer quickly is not the same as being able to compute it quickly, and factoring is the example: multiply the two primes and check, easy; recover the primes from the product, nobody knows a fast way. He believes P is not equal to NP, but he said that a year ago he would have told you the question wouldn't be settled in his lifetime, and now he won't guess whether it gets settled next month. Third, I'm not a cryptographer, and he laughed that cryptographers are "panicky, risk-averse creatures" — so how much of his worry is occupational, I can't tell.
+
+The same stretch held the thing that surprised me on the upside. Alagic said what AI currently does better than the community of human scientists is prove lower bounds — theorems of the form "to solve this problem you will have to work at least this hard." Suppose someone proved that yes, you can compute the secret key from the public information on the bulletin board, but it will take you ten billion years. That is a satisfying thing to build cryptography on. A year ago he would have said human cryptographers wouldn't see such a theorem in his lifetime; now he isn't sure. Joe folded it into one line: we used to ask whether God could create a rock too heavy for Him to lift, and the question now reads — can Claude create a lock too complicated for Claude to pick.
+
+## Worth looking up yourself
+
+- Bloomberg's *Odd Lots*, 7 December 2026 episode (recorded 4 December), hosted by Tracy Alloway and Joe Weisenthal with guest Gorjan Alagic.
+- The NSA statement issued this week, and the statements from the AI companies the episode says backed the call — worth reading for the timelines each one asks for.
+- Anthropic's disclosure this week about the theoretical weaknesses its model identified.
+- The two outside documents mentioned on air: the Barclays note on cybersecurity risk from quantum computing, and the DigiCert enterprise deployment survey Tracy quoted.
+- To feel the public-key idea in your hands, multiply two three-digit primes, hand a friend the product, and ask them which two numbers you multiplied.
+
+## The one thing to take away
+
+The expiry date on a secret runs from the day you hand the thing over, not from the day the threat shows up.
+
+Here's something I tried, and it had nothing to do with cryptography. I listed three things I currently need to keep private — a family matter that isn't public yet, a contract still being negotiated, the recovery email on one account — and wrote two columns against each: how many years it has to hold, and who already has a copy. By the third one I'd noticed that the item I was worried about holds fine, and the one I never think about has four copies out in the world.
+
+You can run it on other things: that batch of files you sent a former colleague last year, who is holding the photocopy of your parents' medical records, how many offices got the form your kid filled in at school. Fill in those two columns, then see which item has the widest gap between how long it has to hold and who already has it.
+
+![A scatter plot with years it must hold on the horizontal axis and copies already out there on the vertical, and of the three labelled points the one at the top right sits furthest from the safe corner.](/figures/secrecy-vs-copies-en.svg)

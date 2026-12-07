@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="A scatter plot with years it must hold on the horizontal axis and copies already out there on the vertical, where of three points the top-right one sits furthest from the origin and is marked as the biggest gap.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .t { font-size:27px; font-weight:700; }
+    .g { font-size:19px; font-weight:700; }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text class="t" x="60" y="62">Two columns, new order</text>
+
+  <rect x="60" y="96" width="840" height="340" fill="var(--card)" stroke="var(--line)"/>
+  <line x1="150" y1="400" x2="870" y2="400" stroke="var(--line)" stroke-width="2"/>
+  <line x1="150" y1="400" x2="150" y2="124" stroke="var(--line)" stroke-width="2"/>
+  <text class="b" x="510" y="428" text-anchor="middle">Yrs held</text>
+  <text class="b" x="104" y="268" transform="rotate(-90 104 268)">Copies out</text>
+
+  <rect x="580" y="124" width="290" height="140" fill="var(--warn)" opacity="0.10"/>
+  <text class="b" x="860" y="150" text-anchor="end" fill="var(--warn)">Long and copied</text>
+
+  <circle cx="300" cy="352" r="13" fill="var(--accent)"/>
+  <text class="g" x="322" y="358">Open deal</text>
+
+  <circle cx="700" cy="318" r="13" fill="var(--accent)"/>
+  <text class="g" x="500" y="324" text-anchor="end">Family news</text>
+
+  <circle cx="760" cy="176" r="15" fill="var(--warn)"/>
+  <text class="g" x="738" y="182" text-anchor="end" fill="var(--warn)">Backup mail</text>
+  <line x1="150" y1="400" x2="760" y2="176" stroke="var(--warn)" stroke-width="2" stroke-dasharray="8 8"/>
+
+  <text class="c" x="60" y="486">Copies already out there</text>
+  <text class="b" x="60" y="520">Fix the biggest gap row first</text>
+</svg>

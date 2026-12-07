@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="A thick arrow running down multiplies two small primes into the big public number on the wall, while a dashed arrow running up is labelled hard, so the two directions are plainly unequal.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .t { font-size:27px; font-weight:700; }
+    .g { font-size:20px; font-weight:700; }
+    .b { font-size:16px; fill:var(--dim); }
+    .n { font-size:46px; font-weight:700; }
+    .c { font-size:22px; font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text class="t" x="60" y="62">Easy one way, hard back</text>
+
+  <rect x="60" y="100" width="340" height="150" fill="var(--card)" stroke="var(--line)"/>
+  <text class="g" x="84" y="136">Secret</text>
+  <text class="n" x="150" y="206" fill="var(--accent)">7</text>
+  <text class="n" x="222" y="206" fill="var(--dim)">×</text>
+  <text class="n" x="286" y="206" fill="var(--accent)">13</text>
+
+  <rect x="560" y="100" width="340" height="150" fill="var(--card)" stroke="var(--line)"/>
+  <text class="g" x="584" y="136">Public on wall</text>
+  <text class="n" x="730" y="212" text-anchor="middle" fill="var(--ink)">91</text>
+
+  <path d="M410 150 L550 150" stroke="var(--accent)" stroke-width="10" fill="none"/>
+  <path d="M550 150 L528 136 L528 164 Z" fill="var(--accent)"/>
+  <text class="b" x="480" y="128" text-anchor="middle" fill="var(--accent)">Easy</text>
+
+  <path d="M550 222 L410 222" stroke="var(--warn)" stroke-width="4" stroke-dasharray="10 10" fill="none"/>
+  <path d="M410 222 L432 208 L432 236 Z" fill="var(--warn)"/>
+  <text class="b" x="480" y="252" text-anchor="middle" fill="var(--warn)">Hard</text>
+
+  <rect x="60" y="310" width="840" height="110" fill="var(--card)" stroke="var(--line)"/>
+  <text class="g" x="84" y="350">Enc</text>
+  <text class="b" x="84" y="384">Hide content</text>
+  <line x1="480" y1="330" x2="480" y2="400" stroke="var(--line)" stroke-width="2"/>
+  <text class="g" x="520" y="350">Sign</text>
+  <text class="b" x="520" y="384">Proves it's hers</text>
+
+  <text class="c" x="60" y="486">Public-key rides that arrow</text>
+  <text class="b" x="60" y="520">Quantum breaks the asymmetry</text>
+</svg>
