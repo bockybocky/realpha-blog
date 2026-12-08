@@ -1,0 +1,89 @@
+---
+title: "The Circuit: One Bench Conversation at re:Invent Took Apart 'AWS Is Behind in AI'"
+description: "Notes on the 7 December 2026 episode of The Circuit, recorded on Thursday evening 3 December, where Ben Bajarin and Jay Goldberg bring back what they saw at AWS re:Invent. Jay, waiting on a bench, asked a site reliability engineer whether he had enough GPUs; the answer was 'we use Bedrock, and as long as they have enough, I have enough.' Ben runs that to its conclusion and imagines most — not all — enterprise inference workloads landing on AWS, carrying over the 60-70% share AWS has held for general cloud workloads, while flagging it as his own extrapolation. In the same episode Jay says a genuine GPU glut is possible next year, and Ben's yardstick is several hundred gigawatts of additional compute but not a terawatt. Educational listening notes only — no investment advice, no price targets, and the judgements here may be wrong."
+slug: "circuit-2026-12-07-aws-re-invent-ai-diffusion-and-more-ai-compute-and"
+lang: "en"
+pubDate: 2026-12-08
+category: "investing"
+kind: "podcast-notes"
+tags: ["AWS", "podcast-notes", "AI inference", "enterprise adoption", "GPU supply"]
+ogImage: "/covers/circuit-2026-12-07-aws-re-invent-ai-diffusion-and-more-ai-compute-and-cover.png"
+cover: "/covers/circuit-2026-12-07-aws-re-invent-ai-diffusion-and-more-ai-compute-and-cover.png"
+---
+
+![An early-morning convention centre concourse, a badged attendee on a bench in the foreground turned toward the stranger beside him mid-conversation, the hall receding deep into the distance where a queue stands along the wall outside a doorway spilling cold blue light](/covers/circuit-2026-12-07-aws-re-invent-ai-diffusion-and-more-ai-compute-and-cover.png)
+
+> The great man carries no ornament; the gentleman attends to what is real.
+>
+> —— Wang Fu, "Qianfu Lun", postscript (Eastern Han, c. 2nd century; my own translation)
+
+On the 7 December 2026 episode of The Circuit, Ben Bajarin and Jay Goldberg lay out what they brought home from AWS re:Invent; the episode mentions it was recorded on Thursday evening, 3 December. Jay, sitting on a bench waiting for someone, asked the stranger next to him — a site reliability engineer — whether he had enough GPUs, and got back: "we use Amazon Bedrock, and as long as they have enough GPUs, I have enough GPUs." Ben runs that kind of conversation through to where the data sits, and imagines most — not all — enterprise inference workloads ending up on AWS, carrying over the 60% to 70% share it has held for general cloud workloads; he flags that number as his own extrapolation. In the same episode Jay says that depending on how much capacity arrives next year and how much slips, there is a real chance we end up with more GPUs than we need, while Ben's yardstick is several hundred more gigawatts of compute and no faith in a terawatt.
+
+## I had filed "AWS is behind in AI" as a closed case
+
+I have been reading the three clouds' growth numbers for over a year and settled on a view: AWS missed this round. Its cloud growth trails Azure and GCP, the frontier models are not its own, and its role looked like renting out GPUs and waiting for somebody else to put a model on top. The event commentary pointed the same way — after re:Invent, the people who have followed public cloud for years said there was no wild innovation this year and the shine had come off, and my reflex on hearing that has always been to log a point of weakening momentum.
+
+Ben says in the episode that the criticism is fair: AWS is the slowest grower. What he does next is split the word "AI" into two stretches of time — a training cycle and an inference cycle — and say AWS was not prepared for the first and is best positioned for the second. My conclusion, then, had an expiry date at the end of the training cycle, and I had not noticed which stretch my own measurement covered.
+
+![A line crosses two eras: AWS sits low on the left during the training era, then rises to a high position on the right after the dividing line; on the left half a bracket marks the old conclusion as valid only up to that dividing line.](/figures/aws-two-eras-of-ai-en.svg)
+
+The episode also puts the two reactions to re:Invent side by side. The long-time cloud watchers found it boring; developers and the people inside companies tasked with getting AI into production said it was excellent, a pile of useful things. The comparison drawn is to Apple events: in the years the tech crowd called them dull, ordinary customers said the products were useful and kept buying.
+
+## The engineer on the bench, and a machine AWS itself cannot look inside
+
+Jay was only on site for 24 hours. He says his most informative conversation was entirely random: sitting on a bench waiting for someone, he struck up a chat with the man next to him, a site reliability engineer — the person who keeps a live service from falling over — at a fintech company he had never heard of. Jay asked what he made of AI, and got "it is just another piece of software for us to operate." He asked whether the engineer had enough GPUs, and got the Bedrock line.
+
+Jay points out that this man is immune to hype by the nature of his job. I stopped the episode there for a minute, because that answer moves the whole compute-anxiety question one step sideways. People on the enterprise side are not counting cards; this one had outsourced the card problem to the platform. Even the question I expected to be contentious — are you all switching to open-weight models — got a shrug: they mostly use Claude, a few colleagues prefer OpenAI, that is it. What he kept returning to was something else: Bedrock already sits inside their data environment, so the service level agreements and the compliance machinery cover it. Moving to a new cloud service, he said, was out of the question.
+
+The two hosts stack the rest of their field notes on top. Developer sessions were full enough that you had to queue an hour early — Ben's comparison is Disneyland — and what was being discussed inside was company-wide governance, a problem that five years ago counted as solved and has been reopened by new IT requirements. Jay walked the exhibition floor at length and found the booths talking telemetry, compliance and data security. Ben says that every time he talks to an enterprise, 100% of the time the conversation hits the same wall: where the data lives, and two days with CIOs left him in no doubt they think about it constantly. Whichever cloud holds the data is where the AI work runs, because moving a production line to another cloud is one big risky move, and most enterprises' data is already on AWS.
+
+For that reasoning to hold, one piece is missing: proof that handing over your data does not mean someone reads it. Ben says he learned something new about Nitro. He already knew it isolated virtual machines and fenced off noisy neighbours; what he did not know is that it also shields open weights, so when you run an Anthropic model on AWS hardware, AWS itself cannot see your data. The line he adds next is the most useful thing in the episode to me: being able to isolate data technically is one thing, being able to produce legal evidence of it for your auditors is another, and enterprises only scale when both hold. He says companies care less about a competitor seeing their data than about whether they can prove the point to their own auditors.
+
+![In the left box sits a thick stack of data, with a short arrow pointing to an AI workload inside the same box; a tall wall stands in the middle, and the box on the right is empty.](/figures/data-gravity-and-the-wall-en.svg)
+
+The episode then puts that on a timeline: ten to fifteen years ago nobody trusted AWS, and it took years of legal work plus things like Nitro before enterprises would put sensitive data there. The frontier labs are standing at that same starting line now, and this part moves at the speed of people rather than the speed of AI. The episode adds that people in electronic design automation are sensitive about it, unwilling to hand data to a company that might later compete with them.
+
+![Two panels side by side. In the left panel the flow stops in front of a second, closed gate; in the right panel both gates are open and the flow runs all the way through.](/figures/two-gates-before-scaling-en.svg)
+
+The episode also notes that Claude and OpenAI models can now run in a customer's own data centre under an enterprise licence, announced at re:Invent. Jay's read is that most companies will not need that step; what they want is a contract with audit standing. The ones with extremely sensitive data will genuinely go on-premises, and that is the same arithmetic as the cloud debate five years ago. The episode also lays out a set of numbers I had not considered: the most expensive and the cheapest models on the market belong to the same two companies — Opus looks like the priciest out there, while Haiku on simple tasks comes in cheaper than many open-weight models. So the motive for moving to open weights is a reluctance to be locked to a single lab; the price list rules out the cost explanation.
+
+AWS's own open-weight model, Ergo, took the same road. Ben says they were bold in the presentation about criticising how models get benchmarked, on the grounds that you can train a model for the test the way you can tune a phone or PC processor to score well; so they deliberately withheld the data that would let it optimise against the benchmarks, and then showed their results. The model has open weights and its best cost per completed task comes on Trainium, but it is not tied to AWS silicon — you can run it on anyone's infrastructure. The team behind it, the episode notes, was tiny, while two or three years ago AWS assembled an AI team of about a thousand people that failed, was disbanded, and whose engineers largely went to work on making Alexa better.
+
+Jay's comparison is Graviton. Nobody would dare call that the best processor in the world, yet it is good enough for AWS, 20% to 30% cheaper for them, lets them pass a chunk of the saving to customers, and spares them Intel's or AMD's margin. Ergo sits in the same place: some distance from the frontier, but not far. And since a meaningful share of Bedrock revenue came from Anthropic's models, having an in-house option loosens that dependency.
+
+![A horizontal axis runs from cheap to expensive with a marker at each end point, and a bracket above links the two ends together; open-weight models are a grey band across the middle.](/figures/price-axis-both-ends-en.svg)
+
+Ben ties this into why he is bullish on AWS: with that many customers, their telemetry shows where enterprises are stuck, so they can go and build for it. He says what re:Invent announced, from data governance to context-aware data storage, matched the top five barriers to scaling that CIOs and CTOs have been describing to him, one by one. He does not call it perfect — he calls it a very tactical approach.
+
+## Where I stand now, and the parts I am not ready to close
+
+I have rewritten my label from "AWS is behind in AI" to "AWS is behind in the training cycle." The difference is what each sentence tells me to do next: the first says cross it off the AI list, the second says go and find out what gets compared in the inference era. This episode's answer is data location, contracts, and whether you can satisfy an auditor — none of which appears on a model leaderboard. Follow that line and "re:Invent was boring this year" turns from bad news into a neutral observation, because what a diffusion cycle needs tends to look boring.
+
+I also kept the counter-argument Jay put on the table. He says he can talk to 100 people, 99 will say they cannot get enough GPUs and their developers are still queuing for compute time, and there is always one who says a glut is close; he is starting to think next year makes it genuinely possible. The two of them then work it through: three things arrive at once — NVIDIA's volumes next year are large, plus AMD, plus the ASICs out of Broadcom and Marvell — and on top of that a layer of model efficiency. China's labs, boxed in on compute, have produced a pile of methods through GLM and DeepSeek that could step up tokens per GPU. The American labs have not shown it yet, and the explanation offered is that gains of that size have to be baked in at pre-training, which takes time; they think someone starts next year, and when they do the answer to "how much compute do we need" changes with it. Ben's addition is that a decent analyst holds both theses at once: on one side, several hundred more gigawatts are needed; on the other, he does not believe in a terawatt.
+
+![On the left, a single bar built from three stacked segments of supply with a dashed efficiency layer added on top; on the right, a banded range of demand, with a dashed line marking a higher point he does not believe in.](/figures/supply-stack-vs-demand-range-en.svg)
+
+There is a force pushing the other way, and this is the first time I have heard someone try to size it: security. The episode likes the decode-speed story — AWS's SR3 is an SRAM-based decode chip with no HBM, rumoured to have been destined for the Inferentia name before staying under the Trainium brand — because real-time threat analysis needs extremely low latency, as does voice. NVIDIA, at GTC DC, mentioned how fast cybersecurity tasks run on Groq's architecture, which amounts to conceding the fit. Ben then points out that running those security models and encrypting data in near real time both carry a compute tax, and that tax is in nobody's demand model yet, because those workloads are not commonplace and nobody is benchmarking them.
+
+![A demand column whose lower half is two solid, already-measured blocks, topped by a block drawn only as a dashed outline; the ruler on the left stops at the upper edge of the solid blocks.](/figures/the-unmeasured-compute-tax-en.svg)
+
+Three things I am not ready to close. First, the hosts' verdict on the neoclouds — no chance in software, complements at best, able to pick up some diffusion-era inference work but not the main body of it — is their call, and I have no evidence of my own. Second, I have not run Ergo; the good reviews in the episode come from people inside AWS who have to use it and from developers testing it, which is not the same as my having measured it. Third, on Marvell and Lumentum, both hosts accept the vertical-integration logic while saying Marvell explained it poorly — and both stocks fell on the deal, which is odd for a takeover. I wrote down the counter-question raised: if integration wins, what becomes of Coherent? Jay says that as a junior analyst he would have put Coherent and Lumentum in the same row of a comparison table at similar multiples, and that digging in reveals two quite different businesses, with Coherent far more of a module company that already has answers on integration. Getting to the bottom of it, he says, is fourth-level chess.
+
+If you are carrying a label like "that company is behind in AI," the question I now add is: which stretch of time did the gauge measure? Growth rate measures who got there first; share measures the data and contracts that have already settled. A company can lose on getting there first and win on what has settled, and those two pay out at different times. The other thing I watch now is whose mouth the word "boring" comes out of — the people calling one event dull and the people calling it useful are looking at different things.
+
+## Sources worth checking
+
+- The 7 December 2026 episode of The Circuit, the source for this piece (the episode mentions a recording time of Thursday evening, 3 December)
+- The AWS re:Invent 2026 announcements, including the Ergo open-weight model, the Trainium SR3 decode chip, and the data governance and security releases
+- AWS's technical documentation on Nitro, particularly the isolation of model weights and customer data
+- The on-premises deployment clause in Anthropic's and OpenAI's enterprise licences
+- Marvell's investor day long-term targets, its most recent quarterly call, and the public filings on the Lumentum acquisition
+- Ciena's most recent quarter, and the roadmap for active copper cables and optical modules
+- NVIDIA's remarks at GTC DC on how fast cybersecurity workloads run on Groq's architecture
+- The published inference-efficiency work from GLM and DeepSeek
+
+## The one thing to take away
+
+In a diffusion cycle, what decides where a workload lands is the cost of switching away. Model scores, chip specifications and launch-event highlights all give way to it — the engineer on the bench did not compare models, because his data, his contracts and his audits all live in one place, and the answer had been written for him already. This holds outside investing too: which gym you stay at, which messaging app, which relationship, correlates less with how good it is than with how much has to be torn out to leave.
+
+Something I tried: find someone outside your circle and ask them the question your circle argues hardest about. This week I asked a friend who does not touch stocks whether AI was useful to him yet, and he said he uses it to fix typos in his kid's essays — then I wrote his answer next to the answer I had expected, and looked at the gap. That gap is the thickness of my own bubble.
