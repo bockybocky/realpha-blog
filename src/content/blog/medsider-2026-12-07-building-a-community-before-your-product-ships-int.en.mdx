@@ -1,0 +1,94 @@
+---
+title: "Notes on Medsider: Thirty Thousand People in Line First, FDA Clearance After"
+description: "Educational listening notes on the 7 December 2026 episode of Medsider, where host Scott Nelson interviews Jenny Duan and Abhinav Agarwal, co-founding CEO and CTO of Clair, a wrist-worn hormone monitor for women. Jenny describes running two paths in parallel: IRB-approved clinical studies alongside shipping first under a wellness positioning to collect data from real users. The figures cited on the episode are a waitlist above 30,000, a first lot of 5,000 devices pre-sold, and a $12 million seed round led by Khosla Ventures. It holds only for a low-risk product that can legally ship as wellness first. Not investment advice, no stock recommendations, no price targets, my reading may be wrong."
+slug: "medsider-2026-12-07-building-a-community-before-your-product-ships-int"
+lang: "en"
+pubDate: 2026-12-08
+category: "investing"
+kind: "podcast-notes"
+tags: ["Medsider", "podcast notes", "medical devices", "real-world data", "women's health"]
+ogImage: "/covers/medsider-2026-12-07-building-a-community-before-your-product-ships-int-cover.png"
+cover: "/covers/medsider-2026-12-07-building-a-community-before-your-product-ships-int-cover.png"
+---
+
+![A small immunoassay lab early in the morning, a wrist resting on the stainless bench in the near field wearing a band thin enough to pass for jewellery, window light catching the sensor glass on its underside, the same bench receding in deep perspective toward an analyser and a row of sample tubes lit only by cold white instrument indicators](/covers/medsider-2026-12-07-building-a-community-before-your-product-ships-int-cover.png)
+
+> Life is short, the art long, opportunity fleeting, experience deceptive, judgment difficult.
+>
+> —— Hippocrates, *Aphorisms*, Book I (c. 400 BC; my translation)
+
+On the 7 December 2026 episode of *Medsider*, host Scott Nelson interviews Jenny Duan and Abhinav Agarwal, co-founding CEO and CTO of Clair, a women's health wearable company. Jenny describes splitting the road in two and walking both at once: IRB-approved clinical studies on one side, and on the other, shipping first under a wellness positioning to gather data from real users. The numbers she cites hold it up — a waitlist above 30,000 people, a first lot of 5,000 devices already sold, and a $12 million seed round led by Khosla Ventures. Her reason for skipping the trials-first sequence is that she has seen companies put tens of millions of dollars and thousands of participants into studies, only to find afterwards that the market did not want the product. The conditions are narrow: the product has to carry low enough risk to ship legally as a wellness device first.
+
+## Two roads walked at once
+
+Clair makes a wrist-worn device that looks like a piece of jewellery and estimates hormones. Jenny is careful about the claim: they do not measure the hormones themselves — no sweat, no blood — they infer them from peripheral physiology. Abhinav describes what a woman has to stitch together today: urine strips bought for hormone tracking every morning, a period-tracking app, and a fitness wearable for her physiological data, after which she has to be Sherlock Holmes herself and work out how the hormones, the physiology and the cycle day relate. It is the most vivid line in the episode.
+
+![Across one 28-day cycle axis, three data bands at the top each break off at different points and never line up, while below them a single band runs unbroken from start to finish.](/figures/three-streams-versus-one-en.svg)
+
+The interesting part is that they started out wanting pure software. Jenny says the original idea was an app or add-on that could integrate with any wearable and hand users insights about hormones and female-specific health metrics. Looking into it, they found that current devices carry neither the sensors nor the firmware for it, and the question became what their own hardware would look like and whether they had the capability in house. Abhinav had built a wearable for non-invasive glucose monitoring at his previous company; he brought in a PhD in biosensors and electrical engineering and an embedded systems engineer, and then the hire he singles out — a VP of quality who had spent a long time at Johnson & Johnson building quality systems.
+
+The conventional order is familiar: feasibility study, pivotal trial, clearance or approval, then commercialise. Jenny's team moved shipping to the front, put the device in users' hands under a wellness positioning, and ran IRB-approved studies at the same time, each side growing its own data.
+
+![A single line at the top passes through four stations in order before reaching the end, while below it the same span splits into two parallel lines, with shipping moved into the early segment and trial data and real-world use data growing to the right at the same time.](/figures/two-tracks-at-once-en.svg)
+
+## How the reasoning holds up
+
+Jenny's argument comes in three layers, each one deeper than the last.
+
+The first is the order in which risk gets removed. During the raise, she says, the two things every investor wanted de-risked were whether people want this and whether it will work. The waitlist and pre-order volume answer the first — and answer it as a curve rather than a single figure, since investors watched both grow over time. The clinical work and the lab answer the second. Shipping early is aimed squarely at the first question.
+
+![On the left sits a single isolated dot; on the right a curve starts at the same height and climbs to the upper right, so both reach the same level but only the right one shows a direction.](/figures/curve-not-a-number-en.svg)
+
+The second layer is volume of data. Among the founders and advisors they talked to, some had put millions or tens of millions into trials with hundreds or thousands of participants and then found there was no market demand and the product was hard to commercialise. Others finished their studies and found that the fidelity and amount of data they held still paled next to competitors who had launched a product first and validated it on their end users. This layer is comparative: for the same money, which side buys more data.
+
+The third layer is the counterintuitive one, and the part that stayed with me. Jenny says the best data comes from people actually using the thing, because in the real world people do not adhere the way they would in a compensated study or a clinical trial, they carry all sorts of confounders, and that makes for better data. You want people using it in imperfect environments, whether you are training a model or validating one. Models raised in purely lab settings end up less representative. That step turns noise from a defect into an asset, and it only works if the thing you are building has to function inside that noise in the first place.
+
+![In the left panel the samples cluster tightly in one small clump at the center, while in the right panel they spread out to cover the whole square, and both panels sit over the same range that has to be covered.](/figures/noise-is-the-asset-en.svg)
+
+Abhinav supplies the piece that keeps this road from becoming debt. Setting up the quality management system early, he says, is what saves you from redoing the work: skip it and you later have to trace back every single line of code, every design decision, every device coming off the assembly line. He admits it felt annoying at the start — why are there so many things we have to do — and that the value showed up down the road. The host adds that early-stage founders tend to treat quality as a cost centre, and that it is the thing the sharper entrepreneurs on his show most often say they underappreciated.
+
+## Why most people cannot copy this
+
+My first thought at this point was probably yours too: this sounds too good, so why can't I ship first and backfill the evidence.
+
+The line runs through classification and risk. Clair ships as a wellness device, consumers pay for it themselves, and it sits on the outside of the skin. Jenny says that while they are a wellness device today, they design to medical device principles: skin-safe silicones, hypoallergenic metal wherever it touches skin, a quality management system, usability and certification testing. Move to an implantable, a prescription product, or anything that leaves its risk inside the body, and the ship-first step disappears.
+The host's own history is another case on the same side of that line. Around 2014 and 2015, running the red light therapy company Joovv, regulatory friends told him not to commercialise and to get a 510(k) first — the FDA's premarket submission that uses an already-cleared comparable device as its benchmark. He launched with wellness claims while parallel-pathing the submission, and 18 months to two years later the FDA revised its guidance on that product code and it became 510(k) exempt. Taking the advice, he says, would have cost a lot of money and time, and he still would not have known whether the product resonated with consumers. It ended that way because red light lands on the outside of the skin.
+
+The second obstacle: does shipping early leave a pile of holes to fill. That is where Abhinav's section sits. They had a regulatory advisor from the beginning of the company, and the quality system and VP of quality were in place before anything shipped. Shipping early and building systems early are two halves of one strategy, and anyone who copies the first half pays for it on submission day.
+
+The third obstacle is the easiest to miss. The feedback women give them, Jenny says, keeps coming back the same: whatever a device can do, if she does not like the way it looks she will not wear it, and she will not wear it every single day. Abhinav finishes the thought — however accurate the device is, if the user is not wearing it, its practical accuracy is zero, because you have zero data on her. That line is the foundation under the whole real-world-data strategy: its output equals days worn times people wearing, and days worn is settled by how the thing looks. The wrist follows from the same logic. They considered the gut, the ankle, a necklace, a ring, an earring; a ring or an earring cannot fit the number of sensors they need, power draw against current battery technology adds another limit, and the wrist is where people already wear things and where there is room.
+
+![Two rectangles are compared by area: one is a large block made by the number of users multiplied by the days the device is worn, while the other has the same number of users but its wear days collapse into a narrow strip.](/figures/data-yield-is-an-area-en.svg)
+
+So the ticket has three parts: risk low enough to ship as wellness, quality systems from day one, and a product good-looking enough to wear daily. Miss one and ship-first stalls.
+
+## Why this is not just luck with demand already there
+
+A waitlist of 30,000 invites the lucky explanation — the gap in women's health was already there, so anyone building into it would draw a queue. The sequence in the episode undercuts that.
+
+Jenny says they launched their social media at the beginning, while the product was still unfinished, where many companies wait until theirs is ready to launch. It gave them a way to tell their story, share progress and keep connecting with their community. Then the offline half: in the first couple of months after coming out of stealth they ran events in five cities around the country, meeting different geographies and different types of people, hearing which features excited them and what they wanted out of the product, and that reshaped the design of the mobile experience. One line of hers is worth copying down — in the Bay Area it is easy to get siloed in Silicon Valley and in what you expect people to want, so they had to go out to the rest of America and see what people were most excited about.
+
+Discovery runs mostly on word of mouth: a friend talking about it, a share into a group chat. So those 30,000 are a product of those months of community work, and those same 30,000 happen to be the answer to the investors' first question. The sequence in this episode's title is exactly that: the community grows, then the product ships.
+
+![On a timeline the waitlist curve starts climbing very early on the left, while the vertical line for shipping falls at the far right, and the curve's high point appears before it.](/figures/community-before-shipping-en.svg)
+
+Why don't other founders do it? Lack of time is Jenny's answer, plus how annoying it is to be extremely public and online all the time — against which she sets asymmetric upside. The host adds the flip side: building in public draws trolls, though seeing that critical feedback early leaves you better prepared for actual commercialisation. Jenny also draws a boundary: they are building a consumer product, and a B2B-only company would have a different ideal customer persona and would invest in other channels.
+
+## A few other things worth keeping
+
+- The raise: Jenny says they took over 100 calls before their first yes, and that there was a point where they were unsure they would raise at all. Some of their best conversations were the ones that ended in a no — investors are good at asking questions, and the questions taught them things about business strategy, the subscription model and product design.
+- The research fellowship: independent researchers, fellows, post-docs and PhDs get $15,000 each in cash plus free devices, with their own research question — perimenopause, cycle-based sleep symptoms, whatever they are curious about. Jenny notes women's health research funding is being cut and that private companies doing research benefits everyone. Abhinav's reason is more operational: research ideas come from people across different backgrounds, and that expands the corpus far beyond what the company could operationalise question by question.
+- The subscription trade-off: Abhinav says the software is where users get the value, and continuously improving it, maintaining cloud and servers, and keeping data encrypted all cost money, with the app's AI question-answering adding compute on top. Jenny adds the counter-observation: with some subscription-free devices, developers lose the incentive to maintain or improve the app, and users report the experience getting worse over time.
+- The pricing reference points: Abhinav says they benchmarked against what women pay for the three workflows today — about $10 a month for a period-tracking app, over $100 and closer to $140 for a 30-day supply of strips, and $100 to $500 for a fitness wearable with a subscription on top. The host, reading from his own notes, puts retail around $370 with early founder-member pricing under $300; neither founder confirmed those specifics.
+- Timing and handling: calibration is one-time and takes three to five days, the strips come in the box so nothing extra has to be bought, and shipping is set for Q1 2027, around March.
+- Abhinav's billboard line for other startups: fall in love with the consumers and their needs rather than with the technology, because you can spend a long time perfecting every little thing and lose sight of how an end user would use it.
+
+![On the left three grey bars stack up what a user already pays for three separate routines, and on the right two dashed-outline bars stand at heights that fall inside that same range.](/figures/pricing-reference-point-en.svg)
+
+## The one thing to take away
+
+Real-world data is valuable because it arrives carrying noise you do not control. I listened to Jenny's passage twice: people comply inside a compensated study and do not comply inside their own lives, and that makes the data better. The range of that idea runs well past medical devices — for anything that has to work inside a person's life, its performance under ideal conditions is a ceiling rather than a forecast.
+
+![A horizontal dashed line marks the height of ideal conditions, and the bars for real-world situations below it all fall short, with none of them touching that line.](/figures/ideal-is-the-ceiling-en.svg)
+
+Here is something I tried, offered rather than prescribed. Take one thing you have only thought through under ideal conditions and go find its least cooperative moment. My version was teaching an older relative in my family to use an app. My first approach was to write the steps out clearly and sit beside them through one run, and it looked like it had landed. Then I changed it: I sent the link one evening when they were tired, stayed out of the room, explained nothing, and watched whether they could open it alone — then wrote down the first place they got stuck. That place had nothing to do with anything in my instructions; they gave up because they could not find the icon. Swap in whatever you have: the runbook you wrote, the family schedule you set, the handover you gave a colleague. Try it once at the least cooperative moment and write down the first place it jams.
