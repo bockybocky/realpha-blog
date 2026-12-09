@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="上下兩條時間軸，內部模型的事件比開源模型的對應事件早一段固定距離，標為六到八個月並延伸到未來">
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+</style>
+<defs>
+<marker id="fD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--dim)"/></marker>
+<marker id="fW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+<text x="60" y="58" font-size="27" fill="var(--ink)">內部最強的模型，領先開源多久</text>
+
+<text x="60" y="140" font-size="19" fill="var(--accent)">前沿公司內部</text>
+<line x1="120" y1="190" x2="900" y2="190" stroke="var(--accent)" stroke-width="3" marker-end="url(#fD)"/>
+<circle cx="230" cy="190" r="7" fill="var(--accent)"/>
+<text x="230" y="170" font-size="15" fill="var(--ink)" text-anchor="middle">二月．資安門檻</text>
+<circle cx="620" cy="190" r="7" fill="var(--accent)"/>
+<text x="620" y="170" font-size="15" fill="var(--ink)" text-anchor="middle">現在．削弱 RSA 與 ECC</text>
+
+<text x="60" y="400" font-size="19" fill="var(--dim)">開源模型</text>
+<line x1="120" y1="350" x2="900" y2="350" stroke="var(--dim)" stroke-width="3" marker-end="url(#fD)"/>
+<circle cx="470" cy="350" r="7" fill="var(--dim)"/>
+<text x="470" y="382" font-size="15" fill="var(--ink)" text-anchor="middle">九月．大駭客時代</text>
+<circle cx="860" cy="350" r="7" fill="var(--warn)"/>
+<text x="860" y="382" font-size="15" fill="var(--warn)" text-anchor="middle">約半年後</text>
+
+<path d="M230 200 L230 300 L470 300 L470 340" fill="none" stroke="var(--dim)" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#fD)"/>
+<text x="350" y="290" font-size="19" fill="var(--dim)" text-anchor="middle">六到八個月</text>
+<path d="M620 200 L620 270 L860 270 L860 340" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#fW)"/>
+<text x="740" y="260" font-size="19" fill="var(--warn)" text-anchor="middle">同一段落差</text>
+
+<text x="60" y="470" font-size="16" fill="var(--dim)">Chrome 已排 2027 年 3 月 15 日起停止信任 ECC 機構</text>
+<text x="60" y="520" font-size="22" fill="var(--ink)">開源模型等於駭客想怎麼用就怎麼用</text>
+</svg>

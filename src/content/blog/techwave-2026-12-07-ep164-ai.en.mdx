@@ -1,0 +1,101 @@
+---
+title: "The Line Burned Into the Chip — Notes on Tech Wave EP164 on the AI Cryptography Breakthrough"
+description: "Educational listening notes on EP164 of the Mandarin tech podcast Tech Wave, 7 December 2026: host Harry lays out last week's sequence — Anthropic's lattice cryptography papers on 30 November, the NSA and nine technology companies urging a faster migration, and the 5 December admission by OpenAI and Anthropic that each found weaknesses in the mathematics under today's cryptography while Bitcoin fell below $50,000. Not investment advice, no price targets, no stock recommendations."
+slug: "techwave-2026-12-07-ep164-ai"
+lang: "en"
+pubDate: 2026-12-08
+category: "investing"
+kind: "podcast-notes"
+tags: ["Tech Wave", "podcast notes", "post-quantum cryptography", "Bitcoin", "security"]
+ogImage: "/covers/techwave-2026-12-07-ep164-ai-cover.png"
+cover: "/covers/techwave-2026-12-07-ep164-ai-cover.png"
+---
+
+![An underground vault corridor lined with steel safe-deposit doors, the round vault door at the far end standing slightly ajar with cold light spilling across the floor](/covers/techwave-2026-12-07-ep164-ai-cover.png)
+
+> It may well be doubted whether human ingenuity can construct an enigma of the kind which human ingenuity may not, by proper application, resolve.
+>
+> —— Edgar Allan Poe, *The Gold-Bug* (1843)
+
+In EP164 of *Tech Wave*, dated 7 December 2026, host Harry spends an episode putting last week's cryptography news in order: Anthropic published lattice cryptography research on 30 November; the US National Security Agency, together with Amazon, Apple, Google, Microsoft and five other companies, urged everyone to accelerate the move to post-quantum cryptography; Cloudflare's CEO, answering a question on X, said you can assume ECC and RSA are no longer safe; Bitcoin fell from around $80,000 to below $50,000. On 5 December, OpenAI and Anthropic jointly admitted for the first time that while testing unreleased models each had independently found weaknesses in the mathematics underneath today's cryptography, while adding that the findings pose no immediate threat to the public and have no bearing on post-quantum cryptography. From that, Harry puts the deadline at three months for critical systems and six months for everything else — and says plainly that the gap he used to get there is his own estimate. He also discusses his own position and plan in the same episode, and states that none of it is financial advice.
+
+## What one episode set out to answer: am I finished
+
+*Tech Wave* is Harry's Mandarin technology podcast, written for listeners with no technical background. He opens bluntly: if your money is in a bank or an online bank, if you use any digital service, if you hold Bitcoin — are you finished?
+
+He says last week's news flipped often enough to confuse him too. First X carried rumours that Anthropic and OpenAI had broken RSA, and everyone panicked; Anthropic's papers calmed it down; a day or two later the NSA told everyone to migrate now, and the panic came back worse. He recorded on a Sunday with a joint statement from the previous day in hand, with the market still leaning fearful. What he wanted to do was lay out the sequence, then separate what is settled from what is still rumour.
+
+## Every lock hangs on the same nail
+
+Harry spends the first fifteen minutes building one intuition, and every later argument stands on it: each cryptographic algorithm rests on different mathematics, and what they share is a problem that is easy to compute forwards and hard to compute backwards.
+
+He explains public and private keys with a safe. Your public key is a safe you hand out; anyone can put something in it and lock it. Your private key is the only key to it. Once Xiaomei encrypts a message with your public key, even she cannot open it again, and intercepting it on the way buys nothing. RSA's asymmetry is prime multiplication: multiply two 300-digit primes and you get a 600-digit product in an instant; give someone only the product and ask for the two primes, and the known methods come close to trying one at a time. Harry says the number of steps may exceed the count of atoms in the universe, which is why it holds.
+
+The real hinge of the episode sits right here. That difficulty comes from the fact that nobody has found the algorithm yet. Whether such an algorithm exists is a separate question.
+
+## A week that flipped three times
+
+From mid to late November, X and Silicon Valley carried every version: RSA broken, ECC broken, and at the far end, AI had already proved P equals NP. Harry says he wanted to cover it then and held back because it was all rumour.
+
+On 30 November Anthropic published several papers on lattice cryptography. Lattice mathematics has nothing to do with RSA or ECC; it is the foundation under part of the post-quantum standards. The result: under specific conditions Claude found an algorithm that takes a class of lattice problems from exponential to quasi-polynomial time. Harry's reading — computation that was extremely complex became merely very complex, still far from usable as an attack. The panic eased for two days.
+
+On the third day the NSA called on government bodies, suppliers and private firms to accelerate the move to post-quantum cryptography, citing new findings about the security of current cryptography that frontier AI companies had disclosed to the US government. Nine technology companies issued a joint statement in support. Cloudflare's CEO wrote on X: do not ignore this and do not underestimate how serious it is, we were briefed on a finding, and moving encryption to post-quantum standards is now urgent. Asked underneath whether it concerned RSA and ECC, he replied that you can assume ECC and RSA are no longer safe. Bitcoin broke $50,000.
+
+The 5 December joint statement pulled the story back toward the middle: weaknesses found, no immediate threat, nothing to do with post-quantum cryptography, nothing to do with those lattice papers. Harry reads the weaknesses as most likely sitting in RSA and ECC, at the stage where an attack starts to look possible — how far they weaken it, and whether anything is broken, nobody outside can see.
+
+## Post-quantum cryptography holds off quantum computers. Does it hold off AI?
+
+This is the layer Harry wants listeners to think about. Post-quantum cryptography was designed for the era after quantum computers arrive, and what it swaps out is the mathematical problem — one a quantum computer cannot speed through either. There is a detail in the Cloudflare CEO's wording: he said these standards would more aptly be called post-AI standards. That is the word Harry seized on.
+
+The new problems are still mathematics. And the structured lattices in Anthropic's papers are exactly the class of mathematics under several mainstream post-quantum standards. AI found a more efficient algorithm there than humans knew of; the margin is too small to be a threat, and as a clue it is strong enough. Harry's judgement: if P equals NP holds, every scheme whose security rests on a problem nobody has solved yet gets caught, post-quantum included; if P is proved not to equal NP, then problems with no fast solution genuinely exist, and finding them to build on leaves cryptography a road. He guesses an answer may come within a month or two, and flags that as his own guess.
+
+## Where three to six months comes from
+
+Harry derives it from one gap: how far the strongest internal models at frontier labs run ahead of open-weight models outside. He uses this year as his sample — Anthropic had Mythos internally around February, the model that marked AI crossing a threshold in offensive security capability, and the era of weekly breach headlines began around September. He calls that gap six to eight months and takes six to be safe.
+
+So if both labs now hold something internally that weakens RSA or ECC, open models get it in roughly half a year, and an open model is something any attacker can use however they like. Someone is already working to that clock: Google Chrome has announced that from 15 March 2027 it plans to stop trusting institutions still using ECC — migrate within four months, or lose its trust.
+
+## Two things the migration does not fix
+
+The first is harvest now, decrypt later. Attackers have done this for years: capture encrypted traffic they cannot read, store it, and come back when they can. They were waiting for quantum computers, and AI arrived first. Harry sorts it by layer: military-grade secrets sit on physically isolated networks and never get captured; an employee on café Wi-Fi with a corporate VPN is mostly running RSA and ECC on that link, so the noise captured today could be plaintext in six months; one layer down, you message family on LINE, and LINE's white paper says ECC. He puts the odds of being captured, stored, decrypted and then targeted at low, and not zero — once the services you use have migrated, change your passwords and anything sensitive.
+
+The second one I only registered on hearing it. When a laptop boots, the chip verifies the firmware's digital signature to confirm the firmware is factory-approved. Most of those signatures use RSA or ECC, and the verification algorithm is burned into hardware where it cannot be swapped. Once a signature can be forged, the operating system cannot see the layer beneath it, and reinstalling clears nothing. Harry thinks the likely path is an attack on a PC maker's servers, pushing one malicious firmware update to every customer at once.
+
+## For Bitcoin, the part that got named is the signature
+
+Harry defines the question first: the SHA-256 that miners use to validate transactions is not on this list, and what got named is the signature algorithm, which uses ECC 256-bit — the one the NSA singled out for replacement. Break the signature and any public address's key leads back to its private key, and every address and balance on the chain is already in the open, so you pick the fullest one and move it.
+
+Switching to a post-quantum signature is not technically hard; decentralisation is. He counts the steps: a proposal, public review, implementation and testing, community consensus, activation, and then every holder moving their own coins from an old address to a new one — a new signature scheme does not upgrade old addresses. On 3 December nine Bitcoin developers made quantum signatures their top priority in a joint statement and proposed finishing the proposal by late January; Harry thinks getting through it all inside six months would be a blessing. One disagreement has already surfaced: what to do with the large early addresses, the clearest being Satoshi's. Nobody knows that private key, nobody can move it for him, and doing nothing means it gets stolen eventually; freezing old addresses that miss the deadline is technically possible, and it collides with Bitcoin's core value of unconfiscatable property.
+
+The part worth keeping is where he discusses his own holding. He admits 3% of his assets are in Bitcoin, that it is the only crypto he buys, that he is in it for the digital gold case, and that he sized it at a share he could lose entirely. He sold 10% in mid-November when the rumours started, and says that was partly a panic sale. His destination now is to exit all of it, because AI has weakened the fundamentals: even with a smooth migration, he no longer feels able to vouch for the post-quantum layer unless P is proved not to equal NP. He plans to sell in tranches, and his reason is candid — he does not have the nerve to move that much money in a day. He says he has lost badly on Bitcoin and nobody should take his advice; he also says that beyond the money there is the ache of losing a dream, since digital gold was a breakthrough he believed in.
+
+## One story, a new version every day
+
+Plenty of people had my week: the conclusion you read in the morning is overturned by evening and back by the next day, and you end up unsure which one to believe. I used to read news like this out of one bucket, and what this episode does well is separate the layers.
+
+Three layers make it readable. The first is who said what and when, which needs no judgement: Anthropic's papers on 30 November, the NSA's call, the 5 December admission of weaknesses in the underlying mathematics. The second is mechanism: why the NSA is in a hurry, why the Cloudflare CEO reached for "post-AI." This layer can be wrong, and it is wrong in traceable ways. The third is price and sentiment, which moves faster than the other two and then rewrites the second layer's story.
+
+My own mistake is reading the third layer as the first. Price falls, I go looking for an explanation, the one I find sounds right, and I file it as fact. This week offers a clean comparison: during the rumour days nothing was settled; after the lattice papers, what was settled was the lattice part; after the joint statement, what was settled was weaknesses found plus no immediate threat. Three different facts implying very different actions, and across all three stretches the price layer handed me the same signal.
+
+## The day the thesis under something you own gets rewritten
+
+Cut it or hold it is the question I see most. What this episode gave me is an order of operations: Harry fixes the destination first — he is selling all of it — and only then discusses how. The destination rests on fundamentals, that Bitcoin's value sits on consensus and he judges the technical ground under that consensus to be weakened. The pace of execution is a separate question, and his reason there is his own nerve, not valuation.
+
+When I mix those two, my decisions get bad. I revise my view of the destination because today was ugly, or I rename "in tranches" as "let's watch it a while." His line about not having the nerve to sell it all in one day reads to me as naming the difficulty of execution and leaving it in the execution layer.
+
+Consensus assets carry one more fragility I had not considered. Harry says that even with a flawless algorithm at the end, Bitcoin could still become digital gold, while the consensus gets harder to build — because explaining elliptic curves and signature algorithms to ordinary people is hard. The version people retain will be "AI is good at maths, it can break computers, so Bitcoin is in danger." For something whose value comes from consensus, fixing the technology leaves the understanding to fix next, and the second repair runs much slower than the first.
+
+## Worth looking up yourself
+
+- *Tech Wave* EP164, 7 December 2026, hosted by Harry (in Mandarin).
+- The NSA's statement last week urging a faster move to post-quantum cryptography, and the joint statement from the nine technology companies — worth reading for the timeline each one asks for.
+- Anthropic's lattice cryptography research of 30 November, and the OpenAI–Anthropic joint statement of 5 December.
+- The 3 December joint statement from nine Bitcoin developers on quantum signatures.
+- Google Chrome's announcement about ending trust in ECC certificates, for the dates and scope it lists.
+- To find out which side your daily messaging app is on, open its technical white paper and search for ECC.
+
+## The one thing to take away
+
+Some choices cannot be unmade. What the firmware section lodged in me is this: what lives in software can be changed, and the one line of verification burned into the chip cannot be swapped even by the manufacturer, so a decision made ten years ago becomes a hole in the present with no exit.
+
+Here is something I tried, using my phone as the exercise. I listed three things and asked of each how much work it would take to replace: an app I use daily, the mobile number my accounts are tied to, and the email address my cloud backup hangs on. The app took a minute, the number took an afternoon, and with the email I gave up at the eleventh service. You can run it on other things: the flat you rent, the skill that currently pays for dinner, the school your kid attends. Line them up, find the one with the highest replacement cost, and ask whether you knew that when you chose it.
