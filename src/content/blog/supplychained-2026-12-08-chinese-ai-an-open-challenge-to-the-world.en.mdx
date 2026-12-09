@@ -1,0 +1,104 @@
+---
+title: "He Was Working on a Battery Video — Notes on Supply Chained on Chinese AI"
+description: "Educational listening notes on the 8 December 2026 episode of Supply Chained: Tim Culpan and co-host John on where Chinese AI came from, John's compression of the playbook into 'sell eighty percent of what you have for twenty percent of the price', the evidence from the 2021-2023 Chinese battery takeover that changed the pack architecture and left the chemistry alone, DeepSeek's engineering trade-offs under a compute ceiling, whether censorship weakens a model, and R&D running at roughly eighty percent of revenue. Not investment advice, no price targets, no stock recommendations."
+slug: "supplychained-2026-12-08-chinese-ai-an-open-challenge-to-the-world"
+lang: "en"
+pubDate: 2026-12-09
+category: "investing"
+kind: "podcast-notes"
+tags: ["Supply Chained", "podcast心得", "中國AI", "開放權重模型", "電池"]
+ogImage: "/covers/supplychained-2026-12-08-chinese-ai-an-open-challenge-to-the-world-cover.png"
+cover: "/covers/supplychained-2026-12-08-chinese-ai-an-open-challenge-to-the-world-cover.png"
+---
+
+![A late-night engineering office: an opened prismatic battery pack and loose module shells on a long bench, the lamp beam carrying back down a corridor to a rack of indicator lights in the dark](/covers/supplychained-2026-12-08-chinese-ai-an-open-challenge-to-the-world-cover.png)
+
+> One who is good at war takes the momentum as it stands and guides it to advantage.
+>
+> —— Sima Qian, *Records of the Grand Historian*, "Biographies of Sun Tzu and Wu Qi" (Western Han; my translation)
+
+In the 8 December 2026 episode of *Supply Chained*, Tim Culpan and co-host John spend the hour on where Chinese AI came from. John compresses the playbook into one line: sell eighty percent of what you have for twenty percent of the price. His evidence sits outside AI, in the 2021-2023 Chinese battery takeover, where the winning move left the chemistry alone and changed the structure of the pack. From there he argues that as long as progress in AI means making models bigger, Chinese models stay a few months behind and close that gap fast. He names his own break condition: change the path, and everybody lines up again.
+
+![Two paired bar groups: on the left the function bar and the price bar stand at equal height, while on the right the function bar is almost as tall but the price bar is only a short stub.](/figures/eight-tenths-function-two-tenths-price-en.svg)
+
+## He was working on a battery video
+
+Tim asks whether Chinese AI will catch the Americans. John answers by detour, starting with the other video on his desk: Chinese batteries.
+
+He went back through how the Chinese battery industry took the market between 2021 and 2023. The input they had was iron phosphate — cheap, easy to get, and generally seen in the industry as an underperforming battery chemistry. A Western team dealt that hand, John says, mostly goes looking for a new chemistry, or tries to improve iron phosphate itself.
+
+## The answer was not in the chemistry
+
+What the Chinese firms did sat one level out: re-engineer the whole architecture, remove the modules, tighten the packs, and get the ceiling out of the limited chemistry they had. The chemistry could be dealt with later.
+
+![Two battery packs of the same outer size: on the left the cells sit inside modules that leave wide empty gaps, on the right the same cells are packed tight side by side, and a height bar shows usable capacity rising clearly.](/figures/same-chemistry-different-packing-en.svg)
+
+I stopped the episode here. Nothing in that move is mysterious — it accepts the recipe as given and changes everything around the recipe. Tim's line is "that is the Chinese development model in general," and John carries it over to AI.
+
+## The same shape, applied to compute
+
+John says DeepSeek's account has the same shape: we have this limited amount of compute, so let us engineer the most intelligence we can get out of it. Then the selling comes back to eighty percent of the function at twenty percent of the price.
+
+This runs against a tightening backdrop. The US cut off access to Nvidia GPUs inside China and also cut the offshore route of reaching them remotely. John reads these companies as already moving toward Chinese hardware, and he is plain about the state of it: they are not quite there yet. There is supply they have not been able to use, bounded by what Huawei and the others can do; Huawei cannot make enough, and what it does make goes first to Alibaba, Tencent and ByteDance. So DeepSeek's founder is the one saying we do not have enough GPUs and we want more.
+
+![A supply flowing out of a narrow pipe is handed in turn to three large companies, thinning at every step, with the thinnest final strand left for the startup at the back of the line.](/figures/who-gets-the-chips-first-en.svg)
+
+That detail is the one I keep. You would assume the best-known AI startup in China gets whatever it asks for, and it turns out to be further back in the queue. John adds that these firms are preparing for the squeeze, and he thinks they will be fine for a while.
+
+## Once you have squeezed it, then what
+
+Then John asks his own question: once you have engineered out everything there is to engineer, what comes next.
+
+He is unsure Chinese firms produce that other kind of thing — the outfit with strange ideas and a name like safe superintelligence. Tim's version is blunter: China will innovate the development of AI, and pushing the frontier outward stays with the Americans. He calls that the shape of thirty years of Chinese technical development — not much invented, but the best technology borrowed from around the world, stolen in some cases, though putting it that way misses the point.
+
+John pushes back here, and this is the exchange I would keep from the whole hour: China does not lack innovation, it ties to how Chinese firms operate, and what they want is to sell you eighty percent for twenty percent of the price. Tim agrees and sharpens his own claim: China has not developed as many new technologies as the West, or Japan and Korea, but it has innovated on what others invented further than most of us imagined. He points at Tencent — Tencent invented almost nothing itself, yet innovated the mobile and pre-mobile gaming technologies to the point of a super app in WeChat; he also mentions a newer approach in semiconductor manufacturing that is not a Chinese invention, just existing ideas finding new uses. Tim closes the thought: this is no criticism of China, since innovating on what someone else invented is part of industrial development.
+
+## The thing his parents watch all day
+
+At the other end of the hour John tells a story from home. He went to see his parents and found them watching AI-generated dramas all day. He says the stuff is terrible, and Tim fires back: your parents are addicted, which means it is good.
+
+That pulls "where is Chinese AI" off the leaderboard and back into the phone. Tim wants to know what real deployment of Chinese closed-weight AI looks like, and John's answer is to open TikTok — that recommendation algorithm is Chinese AI at the largest scale, lit up in your hand. As for the models feeding those dramas, he says both open-weight and closed-weight are in there.
+
+Tim then asks the question he expects hate mail for: does censorship leave Chinese models structurally weaker, since the inputs are filtered before they go in — never mind Tiananmen, what about code bases and scientific journals. John says no. The political censorship people screenshot is mostly beside the point, and these models are built for engineering, chemistry, certain sciences and maths, all of which sit outside it. Tim presses: pure maths and writing Python need no censorship, but what about literature, philosophical discussion, the road toward AGI — how does a system that cannot think cleanly or freely get there.
+
+![A small circle marks the censored political topics and a large circle marks the engineering, chemistry and maths uses; the two do not overlap, and between them sits an undecided band labelled literature, philosophy and artificial general intelligence.](/figures/where-censorship-lands-en.svg)
+
+John's answer moves the question: it depends on what you think AI is eventually good for. People like Ben Thompson treat AI as a tool, and he reads the Chinese as broadly agreeing; apart from the DeepSeek people he calls weirdos, who believe AGI has something larger behind it, the rest want the work done — emails, buying things, folding clothes, delivering food. On that reading, censorship lands outside the use cases.
+
+## The money question, where neither side has an answer
+
+Tim wants a summary: Chinese AI is not as good as American AI yet, will it ever be. John says as it looks now it stays a couple of months behind, and then he turns to what he is more curious about — how these companies make money.
+
+Zhipu's finances are public. John recalls R&D at something like eighty percent of revenue, the company raising money hard for five or six years, and he doubts the founders still hold even one percent. Open-weight models barely earn anything; his recollection of last year's income is around 500 million. Tim picks it up: Anthropic's finances are well known too, so the Chinese and the Americans can both innovate ways to lose money in AI, and that is the real race. At the close John says open source, and Tim corrects him: open weight, which is a different thing.
+
+![A row of ten cells stands for revenue, the first eight filled in by R&D, leaving only the last two for every other expense.](/figures/eight-of-ten-goes-to-rd-en.svg)
+
+## "The company I hold leads on technology — does that make it safe?"
+
+This is the first place the episode pointed back at me. When a filing or a news piece says a company leads on technology, I relax and treat it as a reason to hold longer.
+
+The battery stretch takes that back. Leads come in two kinds: one in the recipe — the chemistry, the process node, the model architecture — and one in the ability to rearrange everything around the recipe. The Chinese battery makers won the market from behind on the recipe, so a recipe lead does not equal a safe position. Working out what a company can defend starts with which layer the moat sits in: a recipe moat needs watching for when rivals route around it without matching it, and a systems-integration moat needs asking whether the cost advantage comes from scale or from nobody else having thought of it yet. These days I add a line after the words "technology leader": is the lead in the recipe or in the assembly order, and what would a rival have to replace to get around it.
+
+![A small circle at the centre is the recipe, a ring of separate arcs around it is the assembly order, and a route passes from outside through the ring without ever touching the small central circle.](/figures/two-layers-of-a-moat-en.svg)
+
+## "When does a few months behind become never catching up?"
+
+John's answer is conditional, which I find more useful than a verdict. As long as the path is bigger and bigger models, the chasers stay a few months back and they move fast; a real reshuffle needs something that changes the view of how things work altogether, and then everybody lines up again.
+
+![In the top panel two dots on a straight track sit only a short way apart, and in the bottom panel the track turns another way and all the dots line up side by side on one starting line.](/figures/a-few-months-behind-until-the-path-turns-en.svg)
+
+That form carries its own break condition, so it can be marked against reality. The version I am practising is two lines: "I think the next stretch of progress runs on X," then "if it turns out to run on Y, the judgement above is void" — and a quarter later I look at which line held. The eighty-percent R&D figure stays with me for a separate reason: catching up and making money are two sets of books, and closing the gap says nothing about surviving.
+
+## Worth reading yourself
+
+- The 8 December 2026 episode of *Supply Chained*, with Tim Culpan and co-host John.
+- Public technical material on iron phosphate chemistry and module-free packs — the makers' own technical releases and white papers beat second-hand summaries.
+- Zhipu's public financials; the R&D line and the revenue line are worth reading yourself.
+- DeepSeek's own technical reports, which are about engineering trade-offs under a compute ceiling.
+- The text of the US restrictions on Nvidia chips and on remote access.
+
+## The one thing to take away
+
+Rearranging what you already have under a constraint gets a result sooner than replacing the constraint.
+
+Here is something I have tried, and you could try it today: take one thing you keep saying you do badly for want of resources — time, money, people, equipment all count — and write down a single approach in which that resource does not grow at all, where the only change is the order of the steps or dropping one of them. One is enough, and then go do that step today. When I tried it, I moved the most time-consuming step later, and after the first two steps were done it no longer needed doing.
