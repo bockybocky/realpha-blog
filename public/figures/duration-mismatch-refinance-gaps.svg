@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="長資產條對上由短融資段拼接的條，接縫處是再融資斷點">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .d { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--dim); }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <text class="t" x="40" y="52" font-size="27" font-weight="700">借短投長：長度不一樣的兩條</text>
+
+  <text class="d" x="40" y="136" font-size="20" font-weight="700">資產</text>
+  <rect x="140" y="112" width="760" height="54" rx="10" fill="var(--accent)" opacity="0.85"/>
+  <text class="d" x="150" y="196" font-size="16">20 年</text>
+
+  <text class="d" x="40" y="286" font-size="20" font-weight="700">融資</text>
+  <g fill="var(--grey)">
+    <rect x="140" y="262" width="178" height="54" rx="10"/>
+    <rect x="330" y="262" width="178" height="54" rx="10"/>
+    <rect x="520" y="262" width="178" height="54" rx="10"/>
+    <rect x="710" y="262" width="178" height="54" rx="10"/>
+  </g>
+  <text class="d" x="150" y="346" font-size="16">5 年轉一次</text>
+
+  <g stroke="var(--warn)" stroke-width="3" stroke-dasharray="6 6">
+    <path d="M324 232 L324 346"/>
+    <path d="M514 232 L514 346"/>
+    <path d="M704 232 L704 346"/>
+  </g>
+  <g fill="var(--warn)">
+    <circle cx="324" cy="222" r="9"/>
+    <circle cx="514" cy="222" r="9"/>
+    <circle cx="704" cy="222" r="9"/>
+  </g>
+  <text class="t" x="514" y="406" font-size="20" font-weight="700" text-anchor="middle" fill="var(--warn)">再融資＝斷點</text>
+
+  <path d="M140 440 L900 440" stroke="var(--line)" stroke-width="2"/>
+  <text class="d" x="140" y="472" font-size="16">今天</text>
+  <text class="d" x="860" y="472" font-size="16">20 年後</text>
+  <text class="d" x="40" y="472" font-size="16">時間</text>
+</svg>

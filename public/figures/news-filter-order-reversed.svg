@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="左格新聞雜亂湧向問號，右格新聞落進事先畫好的格子">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .d { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--dim); }
+  </style>
+  <rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+  <text class="t" x="40" y="52" font-size="27" font-weight="700">新聞與因果，誰先誰後</text>
+
+  <rect x="40" y="88" width="420" height="412" rx="14" fill="var(--card)" stroke="var(--line)"/>
+  <text class="d" x="64" y="124" font-size="20" font-weight="700">先新聞</text>
+  <g fill="var(--grey)">
+    <rect x="70" y="150" width="54" height="26" rx="5" transform="rotate(-8 97 163)"/>
+    <rect x="150" y="142" width="54" height="26" rx="5" transform="rotate(6 177 155)"/>
+    <rect x="236" y="156" width="54" height="26" rx="5" transform="rotate(-4 263 169)"/>
+    <rect x="322" y="146" width="54" height="26" rx="5" transform="rotate(10 349 159)"/>
+    <rect x="104" y="202" width="54" height="26" rx="5" transform="rotate(5 131 215)"/>
+    <rect x="196" y="208" width="54" height="26" rx="5" transform="rotate(-9 223 221)"/>
+    <rect x="290" y="200" width="54" height="26" rx="5" transform="rotate(7 317 213)"/>
+    <rect x="150" y="262" width="54" height="26" rx="5" transform="rotate(-3 177 275)"/>
+    <rect x="244" y="258" width="54" height="26" rx="5" transform="rotate(8 271 271)"/>
+  </g>
+  <path d="M250 300 L250 346" stroke="var(--grey)" stroke-width="3"/>
+  <path d="M250 352 l-8 -14 h16 z" fill="var(--grey)"/>
+  <circle cx="250" cy="406" r="40" fill="none" stroke="var(--warn)" stroke-width="3"/>
+  <text class="t" x="250" y="420" font-size="34" font-weight="700" text-anchor="middle" fill="var(--warn)">?</text>
+  <text class="d" x="250" y="478" font-size="16" text-anchor="middle">每則都像重要</text>
+
+  <rect x="500" y="88" width="420" height="412" rx="14" fill="var(--card)" stroke="var(--line)"/>
+  <text class="d" x="524" y="124" font-size="20" font-weight="700">先因果</text>
+  <g stroke="var(--accent)" stroke-width="2" fill="none">
+    <rect x="540" y="200" width="112" height="80" rx="6"/>
+    <rect x="664" y="200" width="112" height="80" rx="6"/>
+    <rect x="788" y="200" width="112" height="80" rx="6"/>
+    <rect x="540" y="296" width="112" height="80" rx="6"/>
+    <rect x="664" y="296" width="112" height="80" rx="6"/>
+    <rect x="788" y="296" width="112" height="80" rx="6"/>
+  </g>
+  <g fill="var(--accent)" opacity="0.85">
+    <rect x="564" y="226" width="64" height="26" rx="5"/>
+    <rect x="688" y="226" width="64" height="26" rx="5"/>
+    <rect x="812" y="226" width="64" height="26" rx="5"/>
+    <rect x="564" y="322" width="64" height="26" rx="5"/>
+  </g>
+  <text class="d" x="710" y="170" font-size="16" text-anchor="middle">假設＋路牌＝格子</text>
+  <text class="d" x="710" y="420" font-size="16" text-anchor="middle">落不進格子的，先記下來</text>
+  <text class="d" x="710" y="478" font-size="16" text-anchor="middle">多數落格，少數待解</text>
+</svg>

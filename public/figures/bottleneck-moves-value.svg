@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="供應鏈堆疊兩格對比，價值從中間的瓶頸層滑到最靠近客戶那層">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .d { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--dim); }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text class="t" x="40" y="52" font-size="27" font-weight="700">瓶頸在哪，價值就停在哪</text>
+
+  <rect x="40" y="92" width="420" height="412" rx="14" fill="var(--card)" stroke="var(--line)"/>
+  <text class="d" x="64" y="128" font-size="20" font-weight="700">現在</text>
+  <rect x="80" y="152" width="340" height="52" rx="8" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <text class="d" x="100" y="186" font-size="16">晶片</text>
+  <rect x="130" y="222" width="240" height="60" rx="8" fill="var(--accent)"/>
+  <text class="t" x="150" y="260" font-size="20" font-weight="700" fill="var(--page)">電力與許可</text>
+  <rect x="80" y="300" width="340" height="52" rx="8" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <text class="d" x="100" y="334" font-size="16">算力供應</text>
+  <rect x="80" y="370" width="340" height="52" rx="8" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <text class="d" x="100" y="404" font-size="16">貼客戶那端</text>
+  <text class="d" x="80" y="464" font-size="16">需求強＋最窄＝議價權</text>
+
+  <rect x="500" y="92" width="420" height="412" rx="14" fill="var(--card)" stroke="var(--line)"/>
+  <text class="d" x="524" y="128" font-size="20" font-weight="700">卡點解除後</text>
+  <rect x="540" y="152" width="340" height="52" rx="8" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <text class="d" x="560" y="186" font-size="16">晶片</text>
+  <rect x="540" y="222" width="340" height="52" rx="8" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <text class="d" x="560" y="256" font-size="16">電力與許可</text>
+  <rect x="540" y="300" width="340" height="52" rx="8" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <text class="d" x="560" y="334" font-size="16">算力供應</text>
+  <rect x="590" y="366" width="240" height="60" rx="8" fill="var(--accent)"/>
+  <text class="t" x="610" y="404" font-size="20" font-weight="700" fill="var(--page)">貼客戶那端</text>
+  <text class="d" x="540" y="464" font-size="16">離客戶近＋是入口</text>
+
+  <path d="M250 440 C 360 500 620 500 700 448" stroke="var(--warn)" stroke-width="3" fill="none" stroke-dasharray="7 7"/>
+  <path d="M706 442 l-4 16 l-13 -9 z" fill="var(--warn)"/>
+</svg>

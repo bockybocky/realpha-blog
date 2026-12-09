@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="橫軸上多數假設擠成共識團塊，右端一個孤立的點">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .d { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--dim); }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <text class="t" x="40" y="52" font-size="27" font-weight="700">把各家假設擺在同一條線上</text>
+
+  <rect x="150" y="150" width="330" height="200" rx="14" fill="var(--card)" stroke="var(--line)"/>
+  <text class="d" x="315" y="186" font-size="20" font-weight="700" text-anchor="middle">共識區</text>
+  <g fill="var(--accent)">
+    <circle cx="210" cy="250" r="11"/><circle cx="246" cy="232" r="11"/>
+    <circle cx="276" cy="266" r="11"/><circle cx="308" cy="240" r="11"/>
+    <circle cx="340" cy="262" r="11"/><circle cx="372" cy="234" r="11"/>
+    <circle cx="404" cy="256" r="11"/><circle cx="434" cy="238" r="11"/>
+    <circle cx="262" cy="300" r="11"/><circle cx="330" cy="304" r="11"/>
+    <circle cx="396" cy="298" r="11"/>
+  </g>
+
+  <circle cx="800" cy="250" r="14" fill="var(--warn)"/>
+  <text class="t" x="800" y="212" font-size="20" font-weight="700" text-anchor="middle" fill="var(--warn)">非共識</text>
+  <text class="d" x="800" y="300" font-size="16" text-anchor="middle">他敢寫出來</text>
+
+  <path d="M80 380 L900 380" stroke="var(--line)" stroke-width="3"/>
+  <path d="M906 380 l-14 -8 v16 z" fill="var(--line)"/>
+  <text class="d" x="80" y="414" font-size="16">保守</text>
+  <text class="d" x="860" y="414" font-size="16">樂觀</text>
+
+  <path d="M480 250 L770 250" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 6"/>
+  <text class="t" x="625" y="240" font-size="20" font-weight="700" text-anchor="middle" fill="var(--warn)">預期差距</text>
+
+  <text class="t" x="480" y="474" font-size="22" font-weight="700" text-anchor="middle">記假設，不記點位</text>
+</svg>
