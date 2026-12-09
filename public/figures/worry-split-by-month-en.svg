@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="A vertical line splits the chart into two columns, with five worries already underway on the left and three placed on a month axis on the right, all after March, leaving the span before March blank.">
+<rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+</style>
+<g font-family='"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif'>
+<text x="60" y="62" font-size="27" fill="var(--ink)">Split the worries by which year they land in</text>
+<text x="60" y="96" font-size="16" fill="var(--dim)">Each right-column item gets one field: earliest month it can bite</text>
+<line x1="380" y1="140" x2="380" y2="470" stroke="var(--ink)" stroke-width="3"/>
+<text x="90" y="176" font-size="20" fill="var(--dim)">Already underway</text>
+<rect x="90" y="200" width="250" height="30" fill="var(--grey)"/>
+<rect x="90" y="242" width="250" height="30" fill="var(--grey)"/>
+<rect x="90" y="284" width="250" height="30" fill="var(--grey)"/>
+<rect x="90" y="326" width="250" height="30" fill="var(--grey)"/>
+<rect x="90" y="368" width="250" height="30" fill="var(--grey)"/>
+<text x="90" y="436" font-size="16" fill="var(--dim)">Out of reach, set aside</text>
+<text x="420" y="176" font-size="20" fill="var(--accent)">Not started</text>
+<line x1="420" y1="400" x2="890" y2="400" stroke="var(--line)" stroke-width="2"/>
+<line x1="580" y1="200" x2="580" y2="430" stroke="var(--warn)" stroke-width="3" stroke-dasharray="9 7"/>
+<text x="580" y="192" font-size="19" fill="var(--warn)" text-anchor="middle">Mar</text>
+<circle cx="660" cy="300" r="16" fill="var(--accent)"/>
+<circle cx="740" cy="340" r="16" fill="var(--accent)"/>
+<circle cx="830" cy="268" r="16" fill="var(--accent)"/>
+<text x="430" y="300" font-size="19" fill="var(--dim)">This span is empty</text>
+<text x="420" y="428" font-size="15" fill="var(--dim)">This month</text>
+<text x="890" y="428" font-size="15" fill="var(--dim)" text-anchor="end">Mid-next-year</text>
+<text x="60" y="508" font-size="22" fill="var(--ink)">The empty span is what to do this month</text>
+</g>
+</svg>

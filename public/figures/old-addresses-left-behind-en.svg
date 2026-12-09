@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Most old addresses in the top row migrate down to the new addresses, a few cells on the right have no arrows and stay where they are, with a side note that freezing and non-confiscation pull against each other.">
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+</style>
+<defs>
+<marker id="gA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
+<marker id="gW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+<marker id="gWs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--warn)"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+<text x="60" y="58" font-size="27" fill="var(--ink)">Old addresses won't upgrade</text>
+
+<text x="60" y="130" font-size="19" fill="var(--dim)">Today: ECC addresses</text>
+<rect x="120" y="150" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--line)"/>
+<rect x="186" y="150" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--line)"/>
+<rect x="252" y="150" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--line)"/>
+<rect x="318" y="150" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--line)"/>
+<rect x="384" y="150" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--line)"/>
+<rect x="450" y="150" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--line)"/>
+<rect x="516" y="150" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--line)"/>
+<rect x="648" y="150" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--warn)" stroke-width="3"/>
+<rect x="714" y="150" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--warn)" stroke-width="3"/>
+<rect x="780" y="150" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--warn)" stroke-width="3"/>
+
+<line x1="148" y1="220" x2="148" y2="330" stroke="var(--accent)" stroke-width="3" marker-end="url(#gA)"/>
+<line x1="214" y1="220" x2="214" y2="330" stroke="var(--accent)" stroke-width="3" marker-end="url(#gA)"/>
+<line x1="280" y1="220" x2="280" y2="330" stroke="var(--accent)" stroke-width="3" marker-end="url(#gA)"/>
+<line x1="346" y1="220" x2="346" y2="330" stroke="var(--accent)" stroke-width="3" marker-end="url(#gA)"/>
+<line x1="412" y1="220" x2="412" y2="330" stroke="var(--accent)" stroke-width="3" marker-end="url(#gA)"/>
+<line x1="478" y1="220" x2="478" y2="330" stroke="var(--accent)" stroke-width="3" marker-end="url(#gA)"/>
+<line x1="544" y1="220" x2="544" y2="330" stroke="var(--accent)" stroke-width="3" marker-end="url(#gA)"/>
+
+<text x="648" y="248" font-size="15" fill="var(--warn)">No key</text>
+<text x="648" y="272" font-size="15" fill="var(--warn)">Unmovable</text>
+
+<text x="60" y="420" font-size="19" fill="var(--accent)">New: post-quantum</text>
+<rect x="120" y="340" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--accent)"/>
+<rect x="186" y="340" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--accent)"/>
+<rect x="252" y="340" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--accent)"/>
+<rect x="318" y="340" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--accent)"/>
+<rect x="384" y="340" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--accent)"/>
+<rect x="450" y="340" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--accent)"/>
+<rect x="516" y="340" width="56" height="60" rx="6" fill="var(--card)" stroke="var(--accent)"/>
+
+<line x1="648" y1="400" x2="836" y2="400" stroke="var(--warn)" stroke-width="3" marker-end="url(#gW)" marker-start="url(#gWs)"/>
+<text x="648" y="432" font-size="16" fill="var(--warn)">Freeze</text>
+<text x="770" y="432" font-size="16" fill="var(--warn)">Immune</text>
+
+<text x="60" y="510" font-size="22" fill="var(--ink)">Not tech: those cells can't move</text>
+</svg>

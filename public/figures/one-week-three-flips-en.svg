@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="The price line drops one-way from 80k to 50k, while the panic level across the four event markers below rises, eases and then rises a further notch, so the two directions do not agree.">
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+</style>
+<rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+<text x="60" y="58" font-size="27" fill="var(--ink)">3 flips/week</text>
+
+<line x1="120" y1="420" x2="900" y2="420" stroke="var(--line)" stroke-width="2"/>
+<line x1="160" y1="120" x2="160" y2="420" stroke="var(--line)" stroke-dasharray="5 6"/>
+<line x1="380" y1="120" x2="380" y2="420" stroke="var(--line)" stroke-dasharray="5 6"/>
+<line x1="580" y1="120" x2="580" y2="420" stroke="var(--line)" stroke-dasharray="5 6"/>
+<line x1="770" y1="120" x2="770" y2="420" stroke="var(--line)" stroke-dasharray="5 6"/>
+
+<text x="160" y="140" font-size="16" fill="var(--warn)" text-anchor="middle">Fear</text>
+<text x="380" y="140" font-size="16" fill="var(--accent)" text-anchor="middle">Ease</text>
+<text x="580" y="140" font-size="16" fill="var(--warn)" text-anchor="middle">Up again</text>
+<text x="770" y="140" font-size="16" fill="var(--dim)" text-anchor="middle">Erased</text>
+
+<polyline points="160,200 250,214 380,222 470,262 580,340 670,356 770,372 900,366" fill="none" stroke="var(--accent)" stroke-width="4"/>
+<circle cx="160" cy="200" r="6" fill="var(--accent)"/>
+<circle cx="380" cy="222" r="6" fill="var(--accent)"/>
+<circle cx="580" cy="340" r="6" fill="var(--accent)"/>
+<circle cx="770" cy="372" r="6" fill="var(--accent)"/>
+<text x="178" y="192" font-size="16" fill="var(--dim)">80k</text>
+<text x="786" y="398" font-size="16" fill="var(--dim)">50k</text>
+
+<text x="160" y="456" font-size="19" fill="var(--ink)" text-anchor="middle">Rumor</text>
+<text x="160" y="482" font-size="15" fill="var(--dim)" text-anchor="middle">Mid-Nov</text>
+<text x="380" y="456" font-size="19" fill="var(--ink)" text-anchor="middle">Lattice</text>
+<text x="380" y="482" font-size="15" fill="var(--dim)" text-anchor="middle">11/30</text>
+<text x="580" y="456" font-size="19" fill="var(--ink)" text-anchor="middle">NSA alert</text>
+<text x="580" y="482" font-size="15" fill="var(--dim)" text-anchor="middle">Day 3</text>
+<text x="770" y="456" font-size="19" fill="var(--ink)" text-anchor="middle">Joint</text>
+<text x="770" y="482" font-size="15" fill="var(--dim)" text-anchor="middle">12/5</text>
+
+<text x="60" y="528" font-size="22" fill="var(--ink)">Facts flipped 3x, price one way</text>
+</svg>
