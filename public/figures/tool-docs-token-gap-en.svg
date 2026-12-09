@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Two bars far apart: loading everything reaches the top, reading on demand is a thin line at the floor">
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif }
+</style>
+<rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+<text x="60" y="68" font-size="27" fill="var(--ink)">Same tools, two ways to read</text>
+<text x="60" y="102" font-size="16" fill="var(--dim)">What the model must read</text>
+
+<line x1="150" y1="470" x2="870" y2="470" stroke="var(--line)" stroke-width="2"/>
+
+<rect x="250" y="140" width="150" height="330" rx="4" fill="var(--warn)" opacity="0.85"/>
+<text x="325" y="124" font-size="20" fill="var(--ink)" text-anchor="middle">150,000</text>
+<text x="325" y="502" font-size="19" fill="var(--ink)" text-anchor="middle">Load everything</text>
+<text x="325" y="528" font-size="15" fill="var(--dim)" text-anchor="middle">Gone at startup</text>
+
+<rect x="620" y="459" width="150" height="11" rx="3" fill="var(--accent)"/>
+<text x="695" y="440" font-size="20" fill="var(--ink)" text-anchor="middle">2,000</text>
+<text x="695" y="502" font-size="19" fill="var(--ink)" text-anchor="middle">Read on demand</text>
+<text x="695" y="528" font-size="15" fill="var(--dim)" text-anchor="middle">Stored as files</text>
+
+<text x="880" y="300" font-size="15" fill="var(--dim)">tokens</text>
+</svg>

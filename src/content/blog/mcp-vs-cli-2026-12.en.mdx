@@ -1,0 +1,83 @@
+---
+title: "MCP vs CLI: Two Ways to Hand an AI Its Tools, and Why the Answer Depends on Whether It Has a Terminal"
+description: "MCP (Model Context Protocol) and CLI tools are both ways to let an AI act in the world. This piece makes the strongest case for each side, checks it against the twelve MCP servers on my own machine, and sorts out when each one fits. An educational piece, not investment advice."
+slug: "mcp-vs-cli-2026-12"
+lang: "en"
+pubDate: 2026-12-09
+category: "tech"
+tags: ["mcp", "cli", "claude-code", "ai-agent", "tools", "education"]
+tldr: "MCP is a tool manual every AI app can read, and it earns its place where there is no terminal or where each user needs their own login. CLI tools are things models already know how to use, and where a terminal exists they are cheaper and easier to chain. Both camps are drifting toward the same idea: show the model a tool's instructions only when it needs them."
+ogImage: "/covers/mcp-vs-cli-2026-12.png"
+cover: "/covers/mcp-vs-cli-2026-12.png"
+draft: false
+---
+
+![A Rococo-style oil painting: in an ornate court workshop, a row of drawers with elaborate labels stands on one side, while a craftsman on the other holds an old, well-polished tool, with soft pastel light falling between them](/covers/mcp-vs-cli-2026-12.png)
+
+> *The fish trap exists because of the fish; once you've got the fish, you can forget the trap.*<br/>
+> —— Zhuangzi, "External Things" (Warring States); translation mine
+
+MCP is an open standard Anthropic released on November 25, 2024. On December 9, 2025, it was donated to the Agentic AI Foundation, a new body under the Linux Foundation co-founded by Anthropic, Block and OpenAI. MCP and command-line tools (CLIs) solve the same problem: letting an AI reach out and use tools. My conclusion is that neither one replaces the other. The dividing line is whether the AI has a terminal. If it does, and the tool already has a mature command-line version, the CLI is cheaper and chains better. If it doesn't, as in a phone app or a chat window in the browser, or if every user needs to sign in separately, MCP is the right call.
+
+![A path labeled "AI needs a tool" splits into two branches: the upper one, "Has a terminal," leads to CLI, and the lower one, "No terminal," leads to MCP, each end listing where it fits](/figures/terminal-is-the-fork-en.svg)
+
+## The two terms, in plain words
+
+CLI stands for command-line interface: you type a line into a black window and a program does the thing, like `git` for version control or GitHub's `gh`. If you have never opened a terminal, [this install guide](/en/blog/install-ai-cli-beginners/) is a gentle place to start.
+
+MCP stands for Model Context Protocol. Think of it as a tool manual written in one shared format. Once a service writes its manual that way, Claude, ChatGPT and other AI apps can all read it and call the tool. The manual can live in a small program on your own computer (the spec calls this stdio) or on a server out on the internet (the spec calls this Streamable HTTP).
+
+Both roads lead to the same place, and GitHub proves it: it ships the `gh` command-line tool and an official GitHub MCP server side by side. So "which one should I use" is a real question.
+
+## The case for MCP
+
+The strongest argument for MCP is that a lot of AI simply has no terminal. When you chat with Claude on your phone or with ChatGPT in a browser tab, there is no black window behind it where the model could type commands. If you want it to check your calendar or read your cloud drive, the service has to provide an MCP connector, and the AI calls through that.
+
+The second argument is sign-in. A command-line tool usually runs as whoever is logged in on that machine, which is fine when it's just you. For servers on the internet, the MCP spec defines an authorization flow built on OAuth 2.1, the same kind of flow you see when an app asks you to "sign in with Google and allow access to your calendar." If a company wants a hundred employees to each reach the same service with their own permissions, that is far safer than having an AI share one command-line login.
+
+The third argument is that it has become a shared standard. When Anthropic handed it to the Linux Foundation in December 2025, OpenAI was one of the co-founders. A service writes one MCP server and every AI can plug into it, instead of building a separate plugin for each vendor. For service providers, that is real work saved.
+
+## The CLI camp pushes back
+
+The first objection hurts the most: MCP eats the model's working memory. A model can only look at so much text at once, and every MCP server you connect has to load all its tool descriptions up front. In a November 4, 2025 engineering post, "Code execution with MCP," Anthropic gave an example: turn the tool descriptions into code files the model reads only when it needs them, and usage dropped from about 150,000 tokens (the unit models use to count text) to about 2,000, a 98.7% cut. That is a single example. Still, when the company that invented MCP is working on ways to make models read less MCP, the problem is real.
+
+![Two bars of very different heights: "Load every description" reaches the top, while "Read only when needed" is a thin line at the floor](/figures/tool-docs-token-gap-en.svg)
+
+The second objection is that models already know the command line. Tools like `git`, `gh` and `curl` have decades of tutorials and examples online, and models saw them countless times in training. They can issue those commands without being handed a manual, and if they forget, one `--help` looks it up. The command line also has pipes, which feed one tool's output straight into the next. MCP tools don't chain that smoothly.
+
+![Top row: three boxes joined end to end in one straight line to the right; bottom row: the same three tools each make a round trip to the AI in the middle, six back-and-forth arrows](/figures/pipeline-versus-round-trips-en.svg)
+
+The third objection came from my own machine. I have twelve MCP servers connected, mostly for looking up financial statements and macro data. When I opened a new session on the morning of December 9, 2026, two of them failed to connect within 30 seconds and timed out, so they were unusable for that whole session. Five more plugins popped up asking to be authorized first. Thirty seconds happens to be Claude Code's default limit for waiting on an MCP server to start, which means every server you add is one more part that can drop out at the start. A command-line tool doesn't sit running in the background. It runs when called, so there is no "connect first" step to fail.
+
+![Twelve circles in a row stand for servers that must connect at startup: two marked timed out, five awaiting authorization, only five usable; below, the CLI row has no circles to connect](/figures/twelve-servers-opening-roll-call-en.svg)
+
+## Side by side
+
+| | MCP | CLI (command-line tools) | Skill (a folder of instructions) |
+|---|---|---|---|
+| Who it suits | People using AI in chat apps and browsers | People using AI in a terminal | Either |
+| Needs a terminal? | No | Yes | Depends on what's inside |
+| Working memory used day to day | Every tool description loads up front unless you manage it | Almost none; `--help` when needed | Just a name and one-line description |
+| Sign-in | Standard OAuth 2.1 flow for remote servers | Reuses the machine's login | Reuses whatever tool it calls |
+| Can it drop out at startup? | Yes, every server must connect first | No, it runs when called | No |
+| Chaining several tools | The AI calls them one at a time | Pipes chain them directly | Depends on contents |
+
+The third column, Skills, is an approach Anthropic announced on October 16, 2025: a folder holding an instruction file, where the model sees only the name and a one-line description at startup and reads the full text when it actually needs it. I included it because it illustrates the point of the next section.
+
+## My take: it comes down to the terminal, and the two sides are converging
+
+Lay both cases out and the line looks clear to me: does the AI have a terminal? If it does, and the tool has a mature command-line version, as with writing code, managing GitHub or running data jobs, I go straight to the CLI. It saves working memory and removes a part that can fail. If there's no terminal, or many people need their own logins, say a support bot that reads each customer's own orders, MCP is the answer. Forcing the AI to type commands there just doesn't work.
+
+While checking the facts I noticed something fewer people talk about: the two camps are moving in the same direction. Claude Code now defers loading MCP tools by default. The model normally knows only which tools exist, and searches out a tool's full description when it wants to use it. In the system message at the start of my session that morning, dozens of financial-data tools sat listed by name only. Anthropic's engineering post follows the same idea, packaging MCP tools as files the model reads on demand. And Skills were designed that way from day one.
+
+So underneath the "MCP or CLI" argument, the real question is when a model should see a tool's instructions. All three approaches now give the same answer: when it needs them. The protocol is just the trap that holds the manual. Zhuangzi said that once you have the fish you can forget the trap, so pick your trap by the river you're fishing in.
+
+![Two panels of the same model window: on the left it is filled with tool descriptions and little space is left; on the right only a few names sit in a row, and one is pulled out and opened](/figures/when-to-show-the-manual-en.svg)
+
+If you're curious how we've had several AI agents hand work off to one another, [this write-up on automation](/en/blog/herdr-agent-automation/) covers it.
+
+## One thing to take with you
+
+Before choosing a tool, ask what the person using it has on hand, not which option is newer.
+
+Here's something I've been trying. Open the settings of the AI app you use most, count how many connectors or plugins are hooked up, pick one you haven't touched in thirty days, and switch it off. Then see over a week whether you miss it. The question works well beyond AI. Run it past your phone notifications, the extension cords plugged in at home with nothing attached, the subscriptions you pay for and never open: is this helping with what I'm doing now, or is it just holding a spot?
