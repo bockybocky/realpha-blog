@@ -121,6 +121,7 @@ except (OSError, ValueError):
 
 # 封面檔名不一定等於 slug（早期幾篇用短名），對不上時在這裡指名
 COVERS = {
+    'mcp-vs-cli-2026-12': 'mcp-vs-cli-2026-12.png',
     'warsh-rate-hike-truth-2026-11': 'warsh-rate-hike-truth-2026-11.png',
     'costco-subscription-scam-email-2026-11': 'costco-subscription-scam-email-2026-11.png',
     'dayanjue-phone-dashboard-tailscale': 'dayanjue-phone-dashboard-tailscale.png',
