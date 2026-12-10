@@ -1,0 +1,111 @@
+---
+title: "Could the Weight on a Memory Card Make the Fed Hike Wrong — Notes on Odd Lots on Building an Inflation Index from Scratch"
+description: "Educational listening notes on the 10 December 2026 episode of Odd Lots with Anna Wong, Chief US Economist at Bloomberg Economics: after eighteen months building the Bloomberg Price Project, she finds that the gap between core PCE at 3.3% and core CPI near 2.2% is carried largely by the computer software line item, where the things actually rising are SD cards and blank storage drives. The conversation was recorded before the November CPI print and the Fed decision, and her own index still has a known gap in its used-car data source. Not investment advice, no price targets, no stock recommendations."
+slug: "oddlots-2026-12-10-how-bloomberg-economics-built-a-totally-new-way-to"
+lang: "en"
+pubDate: 2026-12-10
+category: "investing"
+kind: "podcast-notes"
+tags: ["Odd Lots", "podcast notes", "inflation data", "Federal Reserve", "statistical method"]
+ogImage: "/covers/oddlots-2026-12-10-how-bloomberg-economics-built-a-totally-new-way-to-cover.png"
+cover: "/covers/oddlots-2026-12-10-how-bloomberg-economics-built-a-totally-new-way-to-cover.png"
+---
+
+![A brass balance scale on a wooden counter, one pan low and one high, a few small weights lying unplaced beside it, the counter receding into a long corridor of wooden drawers with window light slanting in from the far end](/covers/oddlots-2026-12-10-how-bloomberg-economics-built-a-totally-new-way-to-cover.png)
+
+> The weights are the zhu, the liang, the jin, the jun and the shi: by them things are weighed evenly, and heavy is known from light.
+>
+> —— Ban Gu, *Book of Han*, Treatise on Harmonics and Calendars (Eastern Han, c. 1st century; my translation)
+
+On the 10 December 2026 episode of *Odd Lots*, Tracy Alloway and Joe Weisenthal spoke with Anna Wong, Chief US Economist at Bloomberg Economics, about the Bloomberg Price Project — an eighteen-month effort to rebuild US CPI out of alternative data. She put her finger on the biggest mismatch of the year: core PCE — the gauge the Fed prefers — has drifted up to 3.3% while core CPI sits near 2.2%, a gap that has shown up in only 3% to 4% of the time since 1958, and it is carried largely by the computer software line item, where the things rising are SD cards and blank storage drives. PCE puts a 1.2% weight on that box, which works out to assuming the average household spends roughly $1,900 a year on memory cards. She said all of this before the November CPI print and before the Fed decision, and her own index still has an unfilled gap in its used-car data source.
+
+## "The inflation the Fed looks at doesn't match what I feel at the checkout"
+
+That was the question in my head before I listened. Joe's opening question is the professional version of the same thing: strip out tariffs, strip out energy shocks, and what is the true state of inflation? Or should we be stripping anything out at all?
+
+Anna's answer pushes the question back a layer. You and the Fed may be looking at different contents under the same name. Her specimen is the split between the two main US inflation gauges this year: core PCE at 3.3%, core CPI around 2.2%. Those two numbers are built from broadly the same price material. The weights differ.
+
+![Two bars of different heights rise from the same base: the left one reaches 3.3% while the right one stops at 2.2%, with a bracket between them marking the 1.1 percentage point gap.](/figures/pce-cpi-gap-same-ingredients-en.svg)
+
+## The gap lives in the box called "computer software"
+
+Anna said the line item driving PCE higher this year is computer software: CPI gives that box roughly zero weight this year, and PCE gives it 1.2%. Across the whole year it is the only box with a startling increase, and computer peripherals, TVs and phones only started moving recently.
+
+Then comes the sharpest cut in the episode. They opened the box, and what is pushing computer software up turns out to be SD cards and blank storage drives. Memory prices have gone through the roof this year, and this is the hole they leak into consumer price statistics through. Because PCE puts 1.2% weight on that box, the statistics implicitly assume the average household spends about $1,900 a year on SD cards. Tracy's reply: I myself keep a strategic reserve of dozens of SD cards.
+
+![On the left stand two very short weight bars; on the right rises a stack of memory cards reaching the top of the frame, showing a 1.2% weight translated into about $1,900 per household a year.](/figures/weight-translated-into-a-household-en.svg)
+
+Anna said this is what she has been vocal about. The PCE–CPI gap is a clear historical anomaly, visible in only 3% to 4% of the time since 1958, and most of it comes from this one box. The inference that follows gave me a chill: suppose the Fed decides to hike three more times next year and pops the AI bubble, and then six years later BLS introduces an update to this stuff. She called that a missed opportunity.
+
+## How she got there: BLS doesn't publish the sub-items, so it's detective work
+
+The load-bearing step is how anyone knows SD cards are inside.
+
+What BLS publishes are relative importance weights for roughly 200 item strata, and the Bloomberg Price Project uses exactly those. The sub-items underneath computer software are the problem, because BLS doesn't publish them. Anna's description: at that point it becomes a detective game. What items sit under computer software? How much weight goes to the floppy disk versus an SD card? Yes — the floppy disk is still in the price index BLS publishes, filed under computer software.
+
+Which is why she stresses that the CPI item structure in the report today is based in 1998 and hasn't been updated in a long while, and is now set for an update.
+
+To be clear about what kind of claim this is: "the thing rising inside is SD cards and blank storage drives" is her team's inference. Her evidence is the behavior of her own thousand sub-indices, and BLS publishes no control group. The inference holds on the condition that her sub-item classification lines up with what BLS is actually sampling.
+
+The interesting part is that they refuse to fit forecasts. Anna was explicit: this is a measurement project, and the job of printing the official number before the official release is nowcasting, which is Omer Sharif's lane. Fitting the official number would mean picking models, building mappings and tuning to the official data, and they deliberately held back on modeling — so when their index doesn't match BLS, they publish it anyway. The way to improve it is to think like a statistician: expand the sampling, stratify, test which groupings deserve more sampling. Are they under-sampling boutique women's overcoats, or over-sampling non-brand names? She added that taking their aggregate core CPI number and running it against the field would land them in the top twenty forecasters, and that this isn't the intent.
+
+## Why this one can't be put on tariffs
+
+The part I respect most is how she rules the other explanations out one at a time.
+
+Tariffs go first. They tracked prices on high-tariff goods through last year, pass-through peaked in October 2025 and came down after that, and they corroborated it with earnings call transcripts and the papers the Fed has published since. She is flat about it: the recent wave in tools, hardware and major appliances is no tariff story. Her image for it — the man went overboard a long time ago, he's way back there, and what's hitting now is another wave.
+
+![Two waves sit on one timeline: the grey one peaks in October 2025 and recedes, while the blue one only starts climbing recently.](/figures/two-waves-tariff-and-diesel-en.svg)
+
+So what is it? Diesel. An oil shock normally seeps into core through jet fuel and airfares and nowhere else, yet the last two months brought rising prices in construction and gardening tools of the sort you buy at Home Depot, plus major appliances like tumble dryers and washing machines. The housing market is ice cold and these are going up, because they are all bulky, freight is a large share of their cost, and diesel prices went up. Grocery items travel the same road. She stresses not confusing diesel inflation with tariff inflation: call it tariffs and you end up claiming a one-off shock has very long legs, when that shock finished long ago.
+
+Aluminum and copper are the third explanation, and she breaks them into four separate shocks: the aluminum tariffs in early 2025 (Joe has a son, so her example is Hot Wheels cars), China hitting its export quota and stopping exports in autumn 2025, the Iran war in early 2026, and then three months later demand from AI data centers. Metal prices tend to correlate with the ISM price index and come down fast within four to six months, so those four waves are four events with four separate starting points.
+
+One counter-explanation remains: could hedonic adjustment — stripping out the part of a price rise that bought you better quality, the way a fridge costs a hundred dollars more and comes with Wi-Fi — be hiding the increase in hardware? Her answer runs the other way. Hardware has hedonic regressions too, and historically those items drift down in price, which is part of why computer hardware hasn't caught up yet. She offered an observation pointing the opposite direction as well: the Bloomberg Price Project tracked Black Friday and Cyber Monday, and discounts on video and audio products this year were smaller than the last two years. Memory-driven pressure is moving toward consumer electronics; it hasn't reached the main road of the statistics.
+
+## The conditions under which this inference fails
+
+Anna handed over several failure points herself, and I find them more useful than the conclusion.
+
+The first is the BLS classification update. She said BLS told them the 1998 item structure is set for an imminent update, and that federal agencies face budget problems, personnel problems and bureaucratic inertia, and like to run research series for a while before making anything official. Once the update lands, the contents of the computer software box change, and the gap may close on its own.
+
+The second is migration. Smaller Black Friday discounts and new phone and smart TV models reflecting chip costs all point the same way: if the increases move into the hardware boxes, the gap also closes, for reasons unrelated to her inference. "Mismeasured" would become "the thing being measured moved house."
+
+The third is that her own index isn't finished. They cover 87% of the existing CPI basket, the remaining 13% is waiting on data contracts, and she said negotiating a single data purchase takes a year. On a year-over-year basis their numbers have run above the official ones: 4.7% in October, down to 3.96% in November, core at 3.1%, all higher than official CPI. Asked where the discrepancy comes from, she answered plainly: cars, used cars. BLS uses J.D. Power; they currently use a mix of Edmunds, CarGurus and J.D. Power, and that line item drives the whole report up and down. So "their number is the truer one" is a claim this episode does not establish, and she never made it.
+
+![A long horizontal bar is 87% filled with the last 13% left empty, and beneath it a small cell labelled used cars tugs the whole bar with an up-and-down arrow.](/figures/coverage-87-and-the-loose-cell-en.svg)
+
+The last condition is mine. There's a moment where Joe says out loud that the episode is kind of like an ad for the Bloomberg Terminal. That joke reminded me that the person telling me this also sells the product. I treat it as a reason to check rather than a reason to discount, because parts of what she gives are checkable: the size of the gap, how often it has happened historically, the weight difference between the two gauges.
+
+What the episode changed for me is a habit. I used to look at inflation data and ask only whether the number was high. Now I ask which boxes are holding it up, who set the weights on those boxes, and how many years ago.
+
+## A few other things worth keeping
+
+- The project started with a letter. After the BLS commissioner was fired in the summer of 2025, a client close to Michael Bloomberg wrote to him saying Bloomberg should be in the business of serving as a hedge to official statistics, in case the federal statistics bureau went dark or people lost trust in it. It was debated internally: maintaining a massive CPI index is a hard problem on its own, BLS has two thousand people on it, and a private enterprise has to ask about commercial purpose and return on investment.
+- Eighteen months in, her conclusion is that she respects BLS more than ever: the methodology behind every line item is thoughtful, and harder than it looks.
+- The scale of hedonic adjustment was beyond what I pictured. The parameter table BLS publishes for women's dresses has about 30 entries: formality (bridal, formal, casual), brand category (exclusive, boutique, high-end, national, private), fiber (cashmere, silk, nylon, polyester). Women's overcoats are among the hardest items to fit, and any forecaster who wants to nail CPI has to get them right. Sell-side economists roll their eyes at hedonics, treating it as a trick to show less inflation, and Anna's verdict on the people who do it is: you cannot fake passion on hedonics.
+- Scraping is under 20% of their data. Among more than a hundred sources are Second Measure, which Bloomberg bought a few years ago (credit and debit card transactions), weekly grocery detail from the USDA, regulatory filings covering postage, parking fees and municipal utility bills, and the Symphony prescription drug database that Bloomberg invested millions in — which she says is how they caught the effect of TrumpRx and GLP-1s on drug prices. BLS wanted another grocery price data set they bought, and the cost was prohibitive; she says cost is the key roadblock keeping BLS from this big-data approach.
+- They publish price indices for roughly a thousand items on the terminal against BLS's two hundred, and hedge funds have started downloading those tickers in bulk to run a horse race against BLS.
+- The trimmed mean section deserves its own note: the Cleveland Fed does it with 45 categories and reads 2.9% right now, while they do the same exercise with 20,000 categories and read 2.0%. One order of magnitude of granularity, nearly a full percentage point of difference.
+- Where do AI tokens sit today? Her short answer is nowhere. What BLS is working through is whether AI is an independent product or a feature of a product, and if it's a feature, it goes into hedonics. The example from the head of the prices and wages division was an electric toothbrush: suppose the toothbrush is now AI-enabled, then that feature belongs in the hedonic regression.
+- The funniest stretch is Joe's observation that a year or so ago, the first thing every guy thought of when he got Claude Code was: now I'm going to make my own inflation index, I'm going to go scrape the web. Tracy named it the male urge to create an inflation index. That urge stops at what Anna calls step one; where they spent most of their time is step two — choosing the index formula, geometric or arithmetic mean, Laspeyres or Törnqvist, with hundreds of combinations available for every single item.
+
+![On the left a coarsely divided square is labelled 2.9%; on the right a square of the same size, cut into far finer cells, is labelled 2.0%, showing that granularity changes the number.](/figures/granularity-trimmed-mean-en.svg)
+
+## Worth a look
+
+- The 10 December 2026 episode of Bloomberg's *Odd Lots*, hosted by Tracy Alloway and Joe Weisenthal, with Anna Wong of Bloomberg Economics.
+- The hedonic parameter tables BLS publishes; the women's apparel one tells you more through its columns than any secondhand description.
+- The Cleveland Fed trimmed mean CPI, published on their site, to compare against the 2.9% cited in the episode.
+- The long series for core PCE and core CPI (both on FRED) — plot the difference yourself and see what that historical anomaly looks like.
+- Professor Cavallo's pioneering academic price-scraping project (later commercialized as PriceStats), plus Truflation and Adobe's digital price index, read against the methodological differences described in the episode.
+
+## The one thing to take with you
+
+To judge whether a weight is believable, translate it back into what one person does on an ordinary day.
+
+Here's something I tried, and it has nothing to do with stocks. Next time you see any "per person" or "per household" average, before believing or dismissing it, divide it back down to one specific person and write out how many times a year that person has to do something to get there: cups of coffee per year becomes cups per day; household medical spending per year becomes visits to the doctor. If what comes out is something a person does, the number is worth leaning on. If it comes out as someone who buys two thousand dollars of memory cards a year, it's measuring something else.
+
+![On the left a person stands beside a few cups of coffee; on the right a person of the same size stands beside a stack of memory cards piled above head height, the two panels set side by side.](/figures/divide-the-average-back-to-one-person-en.svg)
+
+It works in reverse too. When I'm the one quoting a number to someone, I divide it back down to one person and say it out loud first, and send it only if I can get it out.
