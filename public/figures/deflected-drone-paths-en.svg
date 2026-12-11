@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Two tracks enter a dashed box standing for national airspace, one bent and pushed off course, the other crossing the border directly from the right.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+  </style>
+  <rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+  <defs>
+    <marker id="a3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="var(--accent)"/>
+    </marker>
+    <marker id="a3w" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="var(--warn)"/>
+    </marker>
+    <marker id="a3g" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="var(--grey)"/>
+    </marker>
+  </defs>
+  <text x="60" y="58" font-size="27" font-weight="700" fill="var(--ink)">Whose drones are landing here</text>
+
+  <rect x="330" y="110" width="340" height="170" rx="14" fill="var(--card)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="500" y="146" font-size="20" font-weight="600" fill="var(--accent)" text-anchor="middle">Latvian airspace</text>
+  <text x="500" y="205" font-size="16" fill="var(--ink)" text-anchor="middle">Jets scrambled</text>
+  <text x="500" y="235" font-size="16" fill="var(--ink)" text-anchor="middle">Two shot down</text>
+
+  <text x="90" y="430" font-size="19" font-weight="600" fill="var(--dim)">Ukraine</text>
+  <path d="M120 410 L420 300" fill="none" stroke="var(--grey)" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#a3g)"/>
+  <text x="300" y="368" font-size="15" fill="var(--dim)">Meant to pass around</text>
+  <path d="M120 410 C260 380 300 360 380 330 C420 316 430 300 445 282" fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#a3)"/>
+  <text x="330" y="430" font-size="16" fill="var(--accent)">Pushed off by jamming</text>
+
+  <text x="880" y="430" font-size="19" font-weight="600" fill="var(--warn)" text-anchor="end">Russia</text>
+  <path d="M880 408 C780 380 720 340 640 288" fill="none" stroke="var(--warn)" stroke-width="2.5" marker-end="url(#a3w)"/>
+  <text x="860" y="330" font-size="16" fill="var(--warn)" text-anchor="end">2024, the first one</text>
+
+  <text x="60" y="500" font-size="22" font-weight="700" fill="var(--ink)">An accident and a probe look the same from the side being flown over</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="A closed circle on the left, and on the right a point radiating in eight directions with no closing line.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <defs>
+    <marker id="a1" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="var(--warn)"/>
+    </marker>
+  </defs>
+  <text x="60" y="58" font-size="27" font-weight="700" fill="var(--ink)">Where does the border run</text>
+
+  <rect x="60" y="96" width="390" height="300" rx="14" fill="var(--card)" stroke="var(--line)"/>
+  <text x="84" y="130" font-size="19" font-weight="600" fill="var(--dim)">The circle the boy drew</text>
+  <circle cx="255" cy="256" r="100" fill="none" stroke="var(--accent)" stroke-width="3"/>
+  <text x="255" y="262" font-size="16" fill="var(--ink)" text-anchor="middle">This far and no further</text>
+  <text x="255" y="424" font-size="19" font-weight="600" fill="var(--ink)" text-anchor="middle">Closed</text>
+
+  <rect x="510" y="96" width="390" height="300" rx="14" fill="var(--card)" stroke="var(--line)"/>
+  <text x="534" y="130" font-size="19" font-weight="600" fill="var(--dim)">The official line</text>
+  <circle cx="705" cy="256" r="7" fill="var(--warn)"/>
+  <line x1="705" y1="256" x2="825" y2="256" stroke="var(--warn)" stroke-width="2.5" marker-end="url(#a1)" opacity="0.9"/>
+  <line x1="705" y1="256" x2="790" y2="171" stroke="var(--warn)" stroke-width="2.5" marker-end="url(#a1)" opacity="0.8"/>
+  <line x1="705" y1="256" x2="705" y2="136" stroke="var(--warn)" stroke-width="2.5" marker-end="url(#a1)" opacity="0.7"/>
+  <line x1="705" y1="256" x2="620" y2="171" stroke="var(--warn)" stroke-width="2.5" marker-end="url(#a1)" opacity="0.6"/>
+  <line x1="705" y1="256" x2="585" y2="256" stroke="var(--warn)" stroke-width="2.5" marker-end="url(#a1)" opacity="0.55"/>
+  <line x1="705" y1="256" x2="620" y2="341" stroke="var(--warn)" stroke-width="2.5" marker-end="url(#a1)" opacity="0.5"/>
+  <line x1="705" y1="256" x2="705" y2="376" stroke="var(--warn)" stroke-width="2.5" marker-end="url(#a1)" opacity="0.45"/>
+  <line x1="705" y1="256" x2="790" y2="341" stroke="var(--warn)" stroke-width="2.5" marker-end="url(#a1)" opacity="0.4"/>
+  <text x="705" y="424" font-size="19" font-weight="600" fill="var(--warn)" text-anchor="middle">Does not exist</text>
+
+  <text x="60" y="484" font-size="22" font-weight="700" fill="var(--ink)">The neighbour plans with no line that says "this is far enough"</text>
+</svg>
