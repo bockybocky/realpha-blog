@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="同一條時間軸上兩條線，下面那條利差先往上翹，上面那條股價晚一段時間才轉頭往下，兩個轉折點之間有一段時間差">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <g font-family="&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,&quot;PingFang TC&quot;,sans-serif">
+    <text x="60" y="68" font-size="27" font-weight="700" fill="var(--ink)">出錢的人先動，成績單後動</text>
+    <text x="60" y="104" font-size="16" fill="var(--dim)">形狀為示意，無刻度</text>
+
+    <text x="60" y="150" font-size="19" font-weight="700" fill="var(--accent)">成績單</text>
+    <text x="60" y="176" font-size="16" fill="var(--dim)">股價與每股盈餘</text>
+    <path d="M140 230 L400 190 L640 166 L880 300" stroke="var(--accent)" stroke-width="5" fill="none"/>
+
+    <text x="60" y="400" font-size="19" font-weight="700" fill="var(--warn)">出錢的人</text>
+    <text x="60" y="426" font-size="16" fill="var(--dim)">信用利差</text>
+    <text x="60" y="452" font-size="16" fill="var(--dim)">證券化</text>
+    <text x="60" y="478" font-size="16" fill="var(--dim)">租卡公司的違約交換</text>
+    <path d="M140 392 L430 392 L640 356 L880 312" stroke="var(--warn)" stroke-width="5" fill="none"/>
+
+    <path d="M430 392 L430 220" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+    <path d="M640 166 L640 356" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+    <circle cx="430" cy="392" r="9" fill="var(--page)" stroke="var(--warn)" stroke-width="4"/>
+    <circle cx="640" cy="166" r="9" fill="var(--page)" stroke="var(--accent)" stroke-width="4"/>
+
+    <path d="M430 262 L640 262" stroke="var(--ink)" stroke-width="2" fill="none"/>
+    <polygon points="430,262 448,255 448,269" fill="var(--ink)"/>
+    <polygon points="640,262 622,255 622,269" fill="var(--ink)"/>
+    <text x="468" y="252" font-size="16" fill="var(--ink)">時間差</text>
+
+    <text x="356" y="528" font-size="19" font-weight="700" fill="var(--warn)">第一個徵兆</text>
+    <text x="604" y="528" font-size="19" font-weight="700" fill="var(--accent)">股價才反應</text>
+    <text x="60" y="528" font-size="22" font-weight="700" fill="var(--ink)">盯下面那條</text>
+  </g>
+</svg>

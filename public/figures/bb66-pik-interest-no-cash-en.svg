@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Three bars: in year one a principal of 100 plus 10 of interest, in year two the principal has become 110, and beside them the bar standing for cash actually received is empty.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+  </style>
+  <rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+  <g font-family="&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,&quot;PingFang TC&quot;,sans-serif">
+    <text x="60" y="68" font-size="27" font-weight="700" fill="var(--ink)">Cannot pay the interest? Roll it into principal</text>
+    <text x="60" y="104" font-size="16" fill="var(--dim)">Small numbers for illustration</text>
+
+    <path d="M100 440 L900 440" stroke="var(--line)" stroke-width="2" fill="none"/>
+
+    <rect x="140" y="240" width="140" height="200" fill="var(--accent)"/>
+    <rect x="140" y="200" width="140" height="40" fill="var(--grey)"/>
+    <text x="164" y="228" font-size="16" font-weight="700" fill="var(--ink)">Interest 10</text>
+    <text x="164" y="348" font-size="19" font-weight="700" fill="var(--page)">Principal 100</text>
+    <text x="140" y="474" font-size="19" font-weight="700" fill="var(--ink)">Year 1</text>
+
+    <path d="M300 300 L380 300" stroke="var(--ink)" stroke-width="3" fill="none"/>
+    <polygon points="394,300 374,292 374,308" fill="var(--ink)"/>
+    <text x="300" y="282" font-size="16" fill="var(--dim)">Rolled in</text>
+
+    <rect x="420" y="220" width="140" height="220" fill="var(--accent)"/>
+    <text x="440" y="348" font-size="19" font-weight="700" fill="var(--page)">Principal 110</text>
+    <text x="420" y="474" font-size="19" font-weight="700" fill="var(--ink)">Year 2</text>
+
+    <rect x="700" y="420" width="140" height="20" fill="var(--page)" stroke="var(--warn)" stroke-width="3" stroke-dasharray="7 5"/>
+    <text x="700" y="398" font-size="19" font-weight="700" fill="var(--warn)">Cash in: 0</text>
+    <text x="700" y="474" font-size="19" font-weight="700" fill="var(--ink)">Actually received</text>
+    <text x="700" y="186" font-size="16" fill="var(--dim)">Booked as cash</text>
+    <text x="700" y="214" font-size="16" fill="var(--dim)">Fees still paid</text>
+
+    <text x="60" y="516" font-size="22" font-weight="700" fill="var(--ink)">Income on the books, no cash in the pocket</text>
+  </g>
+</svg>
