@@ -1,0 +1,81 @@
+---
+title: "A Human Brain Burns About What One Pre-Train Burns — Notes on Invest Like the Best EP.504 with Ben and Asher Spector"
+description: "Educational listening notes on the 10 December 2026 episode of Invest Like the Best with Ben Spector and Asher Spector, co-founders of Flapping Airplanes: Ben puts the human brain at roughly 10 petaflops and about 10^25 FLOPs over a lifetime, the same order as a good pre-train today, yet a human takes in only one to ten billion tokens of language while frontier pre-trains consume 100 trillion to a quadrillion. He also traces the supply-chain loop that makes benchmark scores a poor progress gauge. This comes from a 23-person company that says it is two to three orders of magnitude smaller than its competitors, and the thesis is unproven. Not investment advice, no price targets, no stock recommendations."
+slug: "iltb-2026-12-10-ben-asher-spector-inside-the-ai-lab-teaching-model"
+lang: "en"
+pubDate: 2026-12-11
+category: "investing"
+kind: "podcast-notes"
+tags: ["Invest Like the Best", "podcast notes", "AI compute", "data efficiency", "GPU"]
+ogImage: "/covers/iltb-2026-12-10-ben-asher-spector-inside-the-ai-lab-teaching-model-cover.png"
+cover: "/covers/iltb-2026-12-10-ben-asher-spector-inside-the-ai-lab-teaching-model-cover.png"
+---
+
+![A brass and linen ornithopter model on a workbench, its jointed wings frozen halfway through an upstroke, the bench receding into a long hall with daylight coming through a tall window at the far end](/covers/iltb-2026-12-10-ben-asher-spector-inside-the-ai-lab-teaching-model-cover.png)
+
+> The caterpillar's young is taken dead by the potter wasp, which chants over it: "Be like me, be like me." Given time, it comes to resemble it.
+>
+> —— Yang Xiong, *Fayan*, chapter on Learning and Conduct (Western Han; my translation)
+
+On episode 504 of *Invest Like the Best*, released 10 December 2026, Patrick O'Shaughnessy hosts a new lab called Flapping Airplanes — Flappy, as they call it themselves — with co-founders and brothers Ben Spector and Asher Spector. Ben puts the human brain at about 10 petaflops and roughly 10^25 FLOPs over a lifetime, the same order of magnitude as a good pre-train today; and yet a human takes in only one to ten billion tokens of language, while frontier pre-trains run on 100 trillion to a quadrillion. Compute has caught up; data is still off by thousands of times. He also traces a loop that makes benchmark scores unfit as a progress gauge. All of this comes from a 23-person company that, by Ben's own account, is two to three orders of magnitude smaller than its competitors, with the thesis still unproven.
+
+## I treated benchmark scores and compute spending as the progress gauge for AI
+
+For two years my way of tracking this was two dials: who ordered how many GPUs this quarter, and which model knocked which other model off the leaderboards. Inputs on one side, outputs on the other, both climbing, and I took that as the industry making progress.
+
+The shallow part was treating the benchmarks as an external scoreboard, the way you'd treat audited financials. Someone else sets the questions and someone else marks the answers, so I filed it as a different kind of evidence from a company saying it is good.
+
+## The people who set the questions, sell the questions and sit the exam are in one supply chain
+
+Ben takes the loop apart in three steps. Model providers know adoption depends in large part on the evals — benchmark well and people start using you — so they care how a model performs on those tests. Data providers know the model providers will buy data that helps on those tests, so they work backwards: what data can we produce that lifts your score? Close the loop and the industry is indirectly training on the test set, which Ben notes is very bad practice statistically.
+
+![On the left, a straight line keeps the benchmark authors, the data sellers and the models being tested at separate ends with no connection between them; on the right the same three are joined into a closed ring, with arrows carrying the test questions back into training to form a loop.](/figures/benchmark-supply-chain-loop-en.svg)
+
+The result is that scores went up, capability went up too, and it went up spiky — that is his word. His specimen is mathematics: frontier math pushed from 50% to 80% toward 99%, while the median human score on the same set is 0%. Not 1%. Zero. His read is that this kind of ability and the abilities that make humans useful in the real world are two separate things. Judging by the new scores these models ought to be superhuman at everything, and they remain well below human on a lot of what we care about.
+
+![On the left, one group of bars shows the model almost topping out at 99% on frontier math while the human sits at 0%, flat against the floor; on the right the heights are flipped, with the model short and the human tall, so the two groups cross.](/figures/spiky-benchmark-vs-real-world-en.svg)
+
+One layer out is the part of the episode that stayed with me. Around ten entities are doing the same thing right now, six or seven American and three or four Chinese, training similar architectures at a similar scale on similar data, aimed at similar applications and customers — no wonder, Ben says, the models all come out so alike. That is what Yang Xiong's "be like me" is about: feed the same thing in, and in time it grows into the same shape. Ben says that outlook makes him somewhat nihilistic, and also delights him, because the whole world has conspired to leave him the other side of the bet — that this is not the end of history.
+
+## How he got to that number for the brain
+
+His estimate runs like this. An adult brain holds on the order of 300 trillion synapses — the peak is at age three, around a quadrillion, and a bunch get pruned after that. The average synapse fires about four times a second, so roughly a quadrillion synapse firings per second. How many FLOPs one firing corresponds to is the most contested slot in the chain: simulate all the neurochemical detail and you can argue for millions, and some people argue for less than one. Ben takes about ten, treating it as a multiply-add. Multiply through and you get 10 petaflops. Multiply by the run to adulthood — thirty years is about a billion seconds — and you get 10^25 FLOPs, which he says is what a good modern pre-train looks like. That is why he never felt there was strong evidence you could be a thousand times more efficient on compute.
+
+The data side is a different story. His upper-bound estimate gives a human ten tokens a second of input — Asher cuts in that his own reading speed measures lower — which runs to one to ten billion tokens by adulthood. They ran the experiment: take the highest-quality data the world has ever seen, give a model one to ten billion tokens of it, and the model comes out roughly as dumb as a rock.
+
+![The top pair of bars are nearly equal in length, showing that the compute a human brain uses in a lifetime is comparable to that of a single pretraining run; below, a barely visible short bar sits against one that spans the whole figure, showing that the language data a person receives in a lifetime is thousands of times less than a pretraining run consumes.](/figures/brain-compute-matches-data-does-not-en.svg)
+
+They run a public mailbox for disagreements, and the two most common are vision and evolution. On vision, Ben's counter is that people born congenitally blind are just as smart as sighted people; if sight were that central to intelligence, they would be developmentally challenged, and they are not. On evolution — the argument that childhood is only fine-tuning and evolution was the real pre-train — he goes to the bandwidth of DNA: the genome is 3.2 billion base pairs, about 800 megabytes, maybe 400 compressed; you and a cat are about 92% the same, so the delta is a few tens of megabytes, and much of that goes on not being furry and not walking on four legs. Tens of megabytes cannot carry what a pre-train carries, so his conclusion is that DNA plays the role of source code for a model.
+
+![Four bars run top to bottom, each shorter than the last, shrinking from the 800 MB human genome down to the tens of MB that separate a human from a cat; the bar at the very bottom spans the whole figure and stands for the data a pretraining run moves, an entirely different order of magnitude.](/figures/dna-bandwidth-ladder-en.svg)
+
+On the systems side, what they build is called a megakernel. One H100 has 132 compute units — 144 are manufactured and 12 disabled for yield — and the traditional way to program it is to cut the workload into isolated operations with a global barrier between them, where every unit starts together and then waits for the slowest to finish. A megakernel erases the barrier and runs the whole thing as one operation, which lets you interleave a compute-bound matmul with a memory-bound attention decode, and keeps the GPU from declocking under sustained power draw. Ben's image for systems work is squeezing wet sand: the harder you squeeze the more water comes out — water being wasted performance — and there is more water in a GPU than you think, with the difficulty being all the things standing in the way of the squeeze. He does the arithmetic for Patrick: NVIDIA is selling on the order of $500 billion a year of these GPUs, and even 10% more value out of them is $50 billion a year.
+
+![In the top row, a timeline is cut apart by several vertical barriers, and after each segment a blank gap remains while the slowest unit is waited for; in the bottom row the barriers are erased, the two kinds of work interleave and fill the timeline completely, and the whole run becomes visibly shorter.](/figures/megakernel-removes-the-barrier-en.svg)
+
+The bigger piece runs the other direction: once you understand the hardware that deeply, you can design the model around what the megakernel wants. Ben says Google has historically been the best at that with its own TPUs. Big dense models mainly need all-gather and reduce-gather, which run well on ring topologies, so a large torus was enough and the network came cheap; with mixture-of-experts models the traffic becomes all-to-all, this chip sending straight to that chip, so Google put more into optical switching so pods can route dynamically between each other. For his own data center he took the lazy branch: the math said a rail-optimized topology would save about two-thirds of the network cost, but the network is not expensive relative to the GPUs and a full fat tree is easier on financing and resale, so he left it.
+
+## Where I stand now, and what I still have no floor under
+
+I will not use leaderboard position as a progress gauge again. The episode left me three questions to ask the next time a headline says a model set a record. Are the people setting this test and the people selling the training data in the same business chain? What is the median human score on the same set? If it is 0%, a model winning does not take over the work in front of you. And did anything improve alongside the score, because the unmeasured abilities are what Ben means by generalization.
+
+The second question is one I have myself: is efficiency bad news for the companies selling shovels? Asher says that is what people close to New York ask him most. His answer runs through Jevons paradox, and the richer version is his threshold one: drop below a certain efficiency threshold and a whole new market opens. His example is folding laundry — robots still cannot do it, a problem maybe harder than the Riemann hypothesis, because there is no internet-scale data for it — and he sizes the door behind it at a $10 trillion TAM. Whether that holds depends on the thresholds existing, rather than only "it got cheaper so people buy more units".
+
+![A line rises gently as cost falls, then jumps straight up one big step when it reaches a dashed threshold, which is where a whole new market opens; the gentle slope on the left only means buying a bit more.](/figures/efficiency-threshold-step-en.svg)
+
+I laughed a little at the signal Ben says he wants. He likes other people being confused more than he likes them agreeing or disagreeing: agreement or disagreement both mean people understand what you are doing, and in AI it takes about a month before everyone copies you; confusion means they have not seen the bottom of it yet. The standard carries its own trouble, in that confusion looks the same from outside as being pointed the wrong way.
+
+Three things I have no floor under. First, the FLOPs-per-synapse slot, which decides how firmly "a brain and a pre-train are the same order" stands; Ben calls it the most debated part himself. Second, the compute cycle: he says he is net long compute, and says he is going on the record voluntarily and may look like an idiot in two years. By the historical rhythm of semis, the world only realized in mid-2025 that it needed a lot more chips, the supply chain takes two years to turn, a gigantic flood of supply lands in the second half of 2027, and late 2027 into early 2028 is where a winter belongs. Third, themselves: Ben says the heaviest critique the big labs would give is that they are not big enough, and their Series A is among the largest in history for a company of their kind while still being two to three orders of magnitude smaller than their competitors.
+
+## Worth a look
+
+- The episode itself: *Invest Like the Best* EP.504, 10 December 2026
+- Ben Spector's megakernel post from last year, and ThunderKittens, the kernel library he wrote during his PhD
+- DeepSeek's papers on MLA, DualPipe and sparse attention — Ben holds them up in the episode as the model for hardware-software co-design
+- The origin of Jevons paradox: William Stanley Jevons, *The Coal Question* (1865)
+
+## The one thing to take with you
+
+A score can be contaminated by its own supply chain. When the people setting the questions, the people selling the questions and the people sitting the exam do business with each other, the score going up only proves the chain is turning, which is a separate matter from ability going up — and from outside, the number is all you get to see.
+
+Something I have tried, and it takes five minutes: pick a score you look at every week — the reading on the bathroom scale, that one KPI in the quarterly deck, the mark on your kid's test, the rings your watch gives you — and write two lines on paper. First line: who decides how this score is calculated. Second line: if all I wanted was for this score to look good, what is the laziest way to get there. Whatever you can write on the second line is the direction in which the score has already started to break.
