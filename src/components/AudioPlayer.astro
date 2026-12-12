@@ -41,13 +41,65 @@ const speeds = [1, 1.25, 1.5];
 		const group = root.querySelector<HTMLElement>('.audio-speeds');
 		if (!audio || !group) continue;
 		const buttons = [...group.querySelectorAll<HTMLButtonElement>('[data-speed]')];
+		const positionKey = 'rp.audio.pos.' + location.pathname;
+		const rateKey = 'rp.audio.rate';
+		const availableRates = buttons.map((button) => Number(button.dataset.speed));
+		let savedRate = 1;
+		try {
+			const rate = Number(localStorage.getItem(rateKey));
+			if (availableRates.includes(rate)) savedRate = rate;
+		} catch {
+			// 無痕模式可能禁止讀取 localStorage，沿用預設倍速
+		}
+		const applyRate = () => {
+			audio.defaultPlaybackRate = savedRate;
+			audio.playbackRate = savedRate;
+			for (const b of buttons) b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === savedRate));
+		};
+		applyRate();
 		for (const button of buttons) {
 			button.addEventListener('click', () => {
-				audio.playbackRate = Number(button.dataset.speed) || 1;
+				savedRate = Number(button.dataset.speed) || 1;
+				applyRate();
 				for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+				try {
+					localStorage.setItem(rateKey, String(savedRate));
+				} catch {
+					// 無痕模式可能禁止寫入 localStorage，播放器仍維持本次倍速
+				}
 			});
 		}
 		group.hidden = false;
+		let lastSavedPosition = 0;
+		const savePosition = () => {
+			try {
+				localStorage.setItem(positionKey, String(audio.currentTime));
+			} catch {
+				// 無痕模式可能禁止寫入 localStorage，不影響本次播放
+			}
+		};
+		audio.addEventListener('timeupdate', () => {
+			if (Math.abs(audio.currentTime - lastSavedPosition) < 5) return;
+			lastSavedPosition = audio.currentTime;
+			savePosition();
+		});
+		audio.addEventListener('pause', savePosition);
+		audio.addEventListener('loadedmetadata', () => {
+			applyRate();
+			try {
+				const position = Number(localStorage.getItem(positionKey));
+				if (position > 3 && position < audio.duration - 5) audio.currentTime = position;
+			} catch {
+				// 無痕模式可能禁止讀取 localStorage，從頭播放即可
+			}
+		});
+		audio.addEventListener('ended', () => {
+			try {
+				localStorage.removeItem(positionKey);
+			} catch {
+				// 無痕模式可能禁止存取 localStorage，無需額外處理
+			}
+		});
 
 		// 鎖定畫面與耳機鍵控制（Media Session，2026-09-15 PWA）；瀏覽器不支援就略過
 		if ('mediaSession' in navigator) {
@@ -72,8 +124,8 @@ const speeds = [1, 1.25, 1.5];
 				const handlers: [MediaSessionAction, MediaSessionActionHandler][] = [
 					['play', () => void audio.play()],
 					['pause', () => audio.pause()],
-					['seekbackward', (d) => { audio.currentTime = Math.max(0, audio.currentTime - (d.seekOffset || 10)); setPosition(); }],
-					['seekforward', (d) => { audio.currentTime = Math.min(audio.duration || Infinity, audio.currentTime + (d.seekOffset || 10)); setPosition(); }],
+					['seekbackward', (d) => { audio.currentTime = Math.max(0, audio.currentTime - (d.seekOffset || 15)); setPosition(); }],
+					['seekforward', (d) => { audio.currentTime = Math.min(audio.duration || Infinity, audio.currentTime + (d.seekOffset || 15)); setPosition(); }],
 					['seekto', (d) => { if (d.seekTime != null) audio.currentTime = d.seekTime; setPosition(); }],
 				];
 				for (const [action, handler] of handlers) {
