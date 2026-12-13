@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="The stair-step rate path rises two steps and then returns to its starting point, while the inflation and unemployment forecasts at its two ends give opposite answers.">
+<rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .h1 { font-size:27px; fill:var(--ink); }
+    .g  { font-size:19px; fill:var(--ink); }
+    .b  { font-size:15px; fill:var(--dim); }
+    .cc { font-size:22px; fill:var(--ink); }
+</style>
+<text class="t h1" x="60" y="60">Two ends of one dot plot</text>
+
+<rect x="60" y="110" width="240" height="96" rx="10" fill="var(--card)" stroke="var(--line)"/>
+<text class="t g" x="80" y="142">Formula says: hike</text>
+<text class="t b" x="80" y="170">Core PCE 3.3%</text>
+<text class="t b" x="80" y="192">Unemployment 4.1%</text>
+
+<rect x="660" y="110" width="240" height="96" rx="10" fill="var(--card)" stroke="var(--line)"/>
+<text class="t g" x="680" y="142">Formula: no hike</text>
+<text class="t b" x="680" y="170">Core PCE 2.7%</text>
+<text class="t b" x="680" y="192">Unemployment 4.2%</text>
+
+<line x1="90" y1="430" x2="900" y2="430" stroke="var(--line)" stroke-width="2"/>
+<line x1="90" y1="310" x2="900" y2="310" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 6"/>
+<line x1="90" y1="370" x2="900" y2="370" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 6"/>
+
+<polyline points="110,430 300,430 300,370 430,370 430,310 690,310 690,430 890,430"
+          fill="none" stroke="var(--accent)" stroke-width="5"/>
+<circle cx="300" cy="370" r="7" fill="var(--accent)"/>
+<circle cx="430" cy="310" r="7" fill="var(--accent)"/>
+<circle cx="690" cy="430" r="7" fill="var(--accent)"/>
+
+<text class="t b" x="130" y="458">End-2026</text>
+<text class="t b" x="272" y="458">Jan.</text>
+<text class="t b" x="402" y="458">Mar.</text>
+<text class="t b" x="660" y="458">2028</text>
+<text class="t b" x="330" y="352">One hike</text>
+<text class="t b" x="460" y="292">One more</text>
+<text class="t b" x="700" y="402">Back to start</text>
+
+<text class="t cc" x="60" y="518">Hike in H1, unnecessary by year-end</text>
+</svg>

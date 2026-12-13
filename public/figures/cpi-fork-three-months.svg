@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="通膨折線在接下來三個月分岔成往下與往上兩條路徑，各自對應一套劇本">
+<rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .h1 { font-size:27px; fill:var(--ink); }
+    .g  { font-size:20px; fill:var(--ink); }
+    .b  { font-size:15px; fill:var(--dim); }
+    .cc { font-size:22px; fill:var(--ink); }
+</style>
+<text class="t h1" x="60" y="60">判準在接下來三個月</text>
+
+<line x1="90" y1="470" x2="900" y2="470" stroke="var(--line)" stroke-width="2"/>
+<line x1="470" y1="120" x2="470" y2="470" stroke="var(--grey)" stroke-width="2" stroke-dasharray="6 6"/>
+<text class="t b" x="482" y="140">11、12、1 月</text>
+
+<polyline points="110,300 200,250 300,232 400,228 470,230" fill="none" stroke="var(--accent)" stroke-width="5"/>
+<text class="t b" x="120" y="278">8、9、10 月</text>
+<text class="t b" x="120" y="340">月增都在 0.3% 以上</text>
+
+<polyline points="470,230 600,300 740,352 890,372" fill="none" stroke="var(--accent)" stroke-width="5"/>
+<circle cx="890" cy="372" r="8" fill="var(--accent)"/>
+<text class="t g" x="640" y="412">月增 0.2%</text>
+<text class="t b" x="640" y="438">年化 2.25%，終點落在第一季</text>
+
+<polyline points="470,230 610,190 750,160 890,142" fill="none" stroke="var(--warn)" stroke-width="5" stroke-dasharray="10 6"/>
+<circle cx="890" cy="142" r="8" fill="var(--warn)"/>
+<text class="t g" x="640" y="118">月增 0.3% 以上</text>
+<text class="t b" x="640" y="94">年化 3.75%，換 2022 年的劇本</text>
+
+<text class="t cc" x="60" y="528">同一個起點，兩套劇本</text>
+</svg>
