@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="同一個產品分向兩個環境，一邊經過放大負面的迴圈變成災情，一邊評價很好">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+  </style>
+  <rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+  <text class="t" x="60" y="56" font-size="27" font-weight="700" fill="var(--ink)">同一支產品，兩種名聲</text>
+
+  <rect x="400" y="96" width="160" height="56" rx="10" fill="var(--grey)"/>
+  <text class="t" x="480" y="132" font-size="19" font-weight="700" text-anchor="middle" fill="var(--ink)">同一支產品</text>
+
+  <path d="M440 152 L250 212" stroke="var(--warn)" stroke-width="3" fill="none"/>
+  <path d="M520 152 L710 212" stroke="var(--accent)" stroke-width="3" fill="none"/>
+
+  <rect x="60" y="212" width="380" height="230" rx="10" fill="var(--card)"/>
+  <rect x="520" y="212" width="380" height="230" rx="10" fill="var(--card)"/>
+  <text class="t" x="250" y="246" font-size="19" font-weight="700" text-anchor="middle" fill="var(--warn)">Threads 多</text>
+  <text class="t" x="710" y="246" font-size="19" font-weight="700" text-anchor="middle" fill="var(--accent)">Threads 少</text>
+
+  <g fill="none" stroke="var(--warn)" stroke-width="3">
+    <circle cx="250" cy="340" r="62"/>
+    <path d="M250 278 L262 292 L236 292 Z" fill="var(--warn)" stroke="none"/>
+  </g>
+  <text class="t" x="250" y="334" font-size="16" text-anchor="middle" fill="var(--ink)">負面被推</text>
+  <text class="t" x="250" y="358" font-size="16" text-anchor="middle" fill="var(--ink)">互動更高</text>
+  <text class="t" x="250" y="428" font-size="16" text-anchor="middle" fill="var(--warn)">災情十幾萬觀看</text>
+
+  <g>
+    <rect x="620" y="300" width="180" height="80" rx="10" fill="none" stroke="var(--accent)" stroke-width="3"/>
+    <text class="t" x="710" y="348" font-size="19" font-weight="700" text-anchor="middle" fill="var(--ink)">4.9 顆星</text>
+  </g>
+  <text class="t" x="710" y="428" font-size="16" text-anchor="middle" fill="var(--dim)">沒有放大迴圈</text>
+
+  <text class="t" x="60" y="500" font-size="22" font-weight="700" fill="var(--ink)">差的不是產品，是傳播的那一圈</text>
+</svg>

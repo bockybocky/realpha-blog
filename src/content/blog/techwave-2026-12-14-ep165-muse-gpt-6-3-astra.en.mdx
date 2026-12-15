@@ -1,0 +1,90 @@
+---
+title: "Tech Wave EP165 Notes: GPT-6.3 Astra Flipped the Table in a Month, and Harry's Explanation Sits in Three Counterintuitive Numbers"
+description: "Notes on Tech Wave EP165 (14 Dec 2026): GPT-6.3 Astra lands within one point of Fable 5.2 on the Artificial Analysis Intelligence Index while costing $6.13 per task against $26.50, and $4.40 against $50.00 on Terminal-Bench. Host Harry offers his own hypothesis — that the Astra generation is a Looped Transformer, that 6.2 deepened the loop without the post-training to use it, and that 6.3 fixed that — while stating plainly that OpenAI has never published the architecture. Also covers the Taiwan backlash around Meta's Muse launch. Educational notes, not investment advice; no price targets, no stock picks, and my reading may be wrong."
+slug: "techwave-2026-12-14-ep165-muse-gpt-6-3-astra"
+lang: "en"
+pubDate: 2026-12-15
+category: "investing"
+kind: "podcast-notes"
+tags: ["Tech Wave", "podcast notes", "AI", "GPT-6.3 Astra", "Looped Transformer"]
+ogImage: "/covers/techwave-2026-12-14-ep165-muse-gpt-6-3-astra-cover.png"
+cover: "/covers/techwave-2026-12-14-ep165-muse-gpt-6-3-astra-cover.png"
+---
+
+![Inside an old mill, an engineer holding a lamp stands at the rim of a deep circular shaft, a single belt running from his feet down into the darkness below, the lamplight falling as rings of light down the shaft wall](/covers/techwave-2026-12-14-ep165-muse-gpt-6-3-astra-cover.png)
+
+> An old book will bear a hundred readings; read it closely and think it through, and you will know for yourself.
+>
+> —— Su Shi, "Seeing Off the Scholar An Dun on His Return West After Failing the Examination" (Northern Song, c. 1061; my own translation)
+
+In Tech Wave EP165, released on 14 December 2026, host Harry works through GPT-6.3 Astra, which OpenAI shipped on 13 December. His numbers come from the third-party evaluator Artificial Analysis: the model sits one point behind Fable 5.2 on the Intelligence Index, while its average cost per task is $6.13 against $26.50, and on the agent-heavy Terminal-Bench, $4.40 against $50.00. For how a company that was being torn apart a month ago turned the table, he offers his own hypothesis: the Astra generation is a Looped Transformer, last month's 6.2 deepened the loop without the follow-up training needed to use it, and 6.3 patched that gap. He also says outright that the foundation of this argument is unverified, since OpenAI has never published the architecture.
+
+## A month ago, everyone said OpenAI was finished
+
+Start with the timeline. The GPT-6.2 line shipped on 17 November to reviews so bad that even OpenAI's own staff would not defend it. Around the same stretch, word spread that the funding round was not drawing interest, "OpenAI is cooked" was everywhere, and the consensus put the company third, behind Google and Anthropic.
+
+GPT-6.3 Astra arrived on 13 December, and within two days the community had settled on calling it the best model available. "Best" here is a composite. On raw intelligence it trades blows with Fable 5.2, beating both Fable 5.2 and Opus 5.5 on video production and 3D understanding while pushing the frontier itself only a little. The gap that matters is cost, and the two figures above are a factor of four and a factor of eleven.
+
+OpenAI also announced that subscription usage allowances would triple. Harry draws the line carefully here: what rose is the allowance itself, with the model's efficiency gain counted separately, so the two multiply. He is on the $100 plan, and after switching to 6.3 Astra on Saturday he had it cut 13 short videos and build two 3D games that night, re-prompting repeatedly to make the games better. The next morning he had burned 10% of his weekly allowance.
+
+## Three fingerprints, and he says all three show up
+
+The hypothesis starts with the Looped Transformer. In plain terms, part of the model's weights run several times over, so before it produces each token it can circle internally a few times and think a little deeper, then emit the token.
+
+If the jump from GPT-6 to 6.2 came mostly from deepening that loop, where would it leave marks? He names three, all measurable after the fact.
+
+First, reasoning with thinking mode off would improve, because the thinking moved inside the weight loop. The UK AI Security Institute ran exactly this test on over 1,300 maths problems with no thinking tokens at all: GPT-5.6 Sol got 36.3% right, GPT-6 Astra jumped to 70%, and 6.2 Astra reached 79%.
+
+Second, the tokens needed for a given job would fall, since each token carries more thought. Artificial Analysis shows a drop of 20% to 40% across that generation.
+
+Third, tokens per second would decline, because the compute behind each token grew. Again from Artificial Analysis: GPT-6 Astra averaged 50 tokens per second, and 6.2 Astra dropped to 40.
+
+The third fingerprint is the one I keep coming back to. As point releases of one generation roll out, speed normally climbs, because everyone is hunting for efficiency wins. A model that gets slower after launch is an anomaly that needs explaining, and the deeper-loop hypothesis predicts that anomaly.
+
+Then comes why 6.2 was bad. Harry's account is that execution half-worked: the model did think deeper, the gain showed up in benchmarks, and the agentic training that would let it spend that depth on daily work never arrived. He suspects OpenAI was rushing to counter Anthropic's IPO and Fable 5.2 and pushed the model out the door early. In 6.3, he thinks the loop depth is close to 6.2's and the follow-up training is what got fixed.
+
+His supporting evidence is the two capabilities 6.3 unlocked. Native audio understanding was closed before; 6.2 Astra had to route tone and musical rhythm through external tools that turned them into text first, while 6.3 breaks an audio file into tokens and listens directly. 3D understanding stepped up another level, with reviewers who have unlimited quota letting it run for days and producing game scenes that approach AAA realism. Both connect to the line from EP163: shapes and vocal tone are awkward to describe in words, and looping lets the model think in an abstract space, which is where multimodal and robotics ability benefit. The timing of these unlocks matches the hypothesis.
+
+## Why not bigger parameters, and why not training alone
+
+Three alternative explanations are worth taking one at a time.
+
+The first is that the model simply got bigger. Harry argues that a jump from 36.3% to 70% is hard to buy with total parameter count alone, so another scaling axis has to be at work. To me this is the weakest link in the chain: we do not know how much larger GPT-6 Astra is than 5.6 Sol, nor how their training data differs, so "that jump cannot be bought" rests on figures nobody can check.
+
+The second is that the gains came purely from training method with the architecture untouched. That one cannot get past the slowdown. Post-training tunes how a model spends the ability it already has; it does not raise the compute behind a single token, so it leaves 50 tokens per second falling to 40 unexplained.
+
+The third is some other form of latent reasoning. Harry keeps this one open himself, saying the Looped Transformer is one path among several and happens to be the hottest right now. Reading it through, this is the sturdiest objection: the three fingerprints above are the shared signature of the whole family of methods that move thinking outside token space. They identify a category, not a specific architecture.
+
+## Where this argument breaks
+
+The brick at the bottom is unverified. Whether Astra is a Looped Transformer at all is a mainstream guess in the research community, supported by the benchmark clues above. Harry's phrasing leaves no doubt: we do not even know this part.
+
+The second loose joint is the measurement. A decline in tokens per second has plenty of mundane explanations — server load, a different service tier, a straightforwardly larger model, a changed quantization strategy. Artificial Analysis measures the public API, where architecture and deployment sit inside the same number.
+
+The third is the cost figures. Four times and eleven times are gaps in price, not in compute. OpenAI can subsidize to buy share, and inferring efficiency from pricing walks into that trap.
+
+Two falsifiers occur to me. If someone measures 6.3 Astra back above 50 tokens per second with capability holding, the deeper-loop story needs rewriting. If OpenAI publishes details showing an architecture identical to 6.2 with only the training pipeline changed, the hypothesis has to go back in the drawer.
+
+Harry revised his own position. Two weeks ago in EP163 he put the odds of the Looped Transformer becoming the default architecture for all models at 30%; in this episode he moved it to 50% and pushed the bear case from 10% down toward zero. His reason is external evidence accumulating: Zhipu's GLM shipped a new generation using the architecture, and in a widely shared chart, Anthropic's internally codenamed Model 7 breaks vertically off the linear trend other models follow on no-thinking reasoning. His closing line: don't sleep on Looped Transformer.
+
+## A few other things worth keeping
+
+- **The Muse backlash in Taiwan**: Meta's personal assistant Muse launched in the US in September and runs around 7 million daily active users, against roughly 700,000 to 800,000 for the comparable Grok Bot, with hundreds of thousands of App Store ratings averaging 4.9. It reached Taiwan last week to two positive days, and from the second or third day Threads filled with reports of forced logouts, locked accounts and credit card fraud. One post claimed Muse quietly logged into the poster's sister's Facebook while driving a browser, with no password of hers in hand. Posts like that drew over a hundred thousand views each. Harry read through the complaints and asked friends at Meta, and his read is that individual cases got amplified by social media, with the severe categories weakly linked to Muse.
+- **His technical reason for using it**: credentials live in a vault called the Secure Credentials Store, the model only ever touches an encrypted token, and the system swaps that token for the real password at the moment of entry. Card numbers are handled by Stripe, so the entire Muse system holds nothing but a payment credential. A separate review AI called Sentinel Agent checks each action before Muse takes it. He judges the highest leakage risk to be a third-party platform Muse visits getting breached.
+- **The culprit he names is Meta itself**: the Threads algorithm favors negative posts, negative posts earn engagement and get pushed further, and the loop produces the platform as it stands. The same product enjoys a strong reputation in countries where nobody uses Threads and gets shredded where Threads is popular.
+- **His trust flywheel took two months**: stage one kept permissions tight and asked for confirmation on everything; stage two connected every official connector and loosened permissions; stage three handed an always-on Mac mini to the agent. Stage three unlocked the most, because project conversations often migrate to LINE where the agent previously could not see the context, and access to that machine closed the loop.
+- **Two agents emailing each other**: his office gift exchange came with a list of constraints, so he handed them to OpenAI's Dots to produce six candidates, picked one, and had Dots email Muse to place the order. Muse checked out through PChome inside its virtual machine, raised a card confirmation prompt, and emailed Dots a report once the purchase went through. He calls the setup pretty old-fashioned.
+
+## Further reading
+
+- Tech Wave EP165 (2026-12-14), hosted by Harry; the Muse segment and the GPT-6.3 Astra segment stand alone
+- Tech Wave EP163, for the Looped Transformer architecture walkthrough and the scenario odds he gave at the time
+- The Artificial Analysis model pages, where the Intelligence Index, cost per task and tokens per second can be checked directly
+- The UK AI Security Institute's no-thinking mathematics evaluation, where the 1,300-plus problem set and its scoring can be verified
+- The long post written by Epic Games' COO on the Astra 6.3 release, which carries the industry reaction on 3D content production
+
+## The one thing to take away
+
+When something gets slower while getting better, that slowness is a map of where it spends its effort. The number carrying the most information in this episode is 50 tokens per second falling to 40 — read by common sense it is a regression, and read inside the hypothesis it marks which layer the extra compute landed in. Metrics that carry a built-in direction are the ones that flip a judgment the wrong way: read correctly they are evidence, read backwards they are decline.
+
+Something I've tried: take one thing you have recently been called slow at — answering messages, making decisions, taking an hour over one dish. Cut it into three stages, write down how long each takes, and add a line under each saying what that slowness bought. I did this with answering messages and found the slow stage was rereading what the other person was actually asking, which buys something real, while the stage spent rewording the reply bought nothing and could go.
