@@ -197,6 +197,8 @@
     '  --surface:var(--rp-surface,#fffefb);--shadow:var(--rp-shadow-hover,0 14px 26px -16px rgba(0,0,0,.35));--r:var(--rp-radius,6px);',
     '  --z:var(--rp-z-nav,40);--dur:var(--rp-dur,160ms);--ease:var(--rp-ease,cubic-bezier(.2,.7,.2,1))}',
     ':host([data-mode="sticky"]){position:sticky;top:0;z-index:var(--z)}',
+    /* 2026-12-15 橫條模式也要墊層級：原本沒設，部落格封面圖（有定位）會蓋住下拉選單 */
+    ':host([data-mode="bar"]){position:relative;z-index:var(--z)}',
     ':host([data-mode="float"]){position:fixed;top:10px;right:10px;z-index:var(--z);width:auto}',
     /* v2 角落：只在 data-corner 存在時生效；站內 rp-nav{...} 屬外層樣式，照樣蓋得過 :host */
     ':host([data-mode="float"][data-corner="tl"]){top:10px;left:10px;right:auto;bottom:auto}',
