@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="左格是上翹與貼地的分岔曲線，右格是水平線加階梯狀小格">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .h { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:20px; font-weight:600; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .s { font-size:15px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:600; fill:var(--ink); }
+  </style>
+  <rect x="0" y="0" width="960" height="580" fill="var(--page)"/>
+  <text class="t h" x="60" y="62">世上只有兩種東西</text>
+
+  <rect x="60" y="100" width="400" height="330" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <rect x="500" y="100" width="400" height="330" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <text class="t g" x="90" y="140">選擇權</text>
+  <text class="t s" x="200" y="140">押在技術或經營能力上</text>
+  <text class="t g" x="530" y="140">債券</text>
+  <text class="t s" x="610" y="140">一條往上爬的股息流</text>
+
+  <line x1="90" y1="390" x2="430" y2="390" stroke="var(--line)" stroke-width="2"/>
+  <path d="M90 390 C 200 386, 270 340, 430 180" fill="none" stroke="var(--accent)" stroke-width="4"/>
+  <path d="M90 390 C 200 392, 300 394, 430 396" fill="none" stroke="var(--grey)" stroke-width="4" stroke-dasharray="8 6"/>
+  <text class="t s" x="430" y="166" text-anchor="end" fill="var(--accent)">兌現</text>
+  <text class="t s" x="430" y="420" text-anchor="end">沒兌現</text>
+
+  <line x1="530" y1="390" x2="870" y2="390" stroke="var(--line)" stroke-width="2"/>
+  <line x1="530" y1="300" x2="870" y2="300" stroke="var(--grey)" stroke-width="4"/>
+  <text class="t s" x="530" y="286">股價</text>
+  <g fill="var(--accent)">
+    <rect x="552" y="356" width="26" height="28"/>
+    <rect x="602" y="350" width="26" height="34"/>
+    <rect x="652" y="344" width="26" height="40"/>
+    <rect x="702" y="338" width="26" height="46"/>
+    <rect x="752" y="332" width="26" height="52"/>
+    <rect x="802" y="326" width="26" height="58"/>
+  </g>
+  <text class="t s" x="530" y="420">配息</text>
+
+  <line x1="60" y1="460" x2="900" y2="460" stroke="var(--line)" stroke-width="2"/>
+  <text class="t g" x="60" y="498">對答案的標準</text>
+  <text class="t b" x="60" y="532">新高、獲利從哪長出來、管理層兌現了沒</text>
+  <text class="t b" x="500" y="532">股息有沒有被砍、配息率撐不撐得住</text>
+</svg>
