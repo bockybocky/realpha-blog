@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" width="960" height="530" role="img" aria-label="左右兩組柱狀對照：左邊毛利率這一季比上一季略矮，右邊毛利金額這一季反而更高，右側一支虛線箭頭指出金額掉頭才是壞掉的樣子">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .ttl{font:700 27px "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;fill:var(--ink)}
+    .grp{font:600 20px "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;fill:var(--dim)}
+    .bdy{font:400 16px "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;fill:var(--dim)}
+    .bdk{font:600 16px "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;fill:var(--ink)}
+    .cnc{font:700 22px "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;fill:var(--ink)}
+  </style>
+  <rect x="0" y="0" width="960" height="530" fill="var(--page)"/>
+  <text class="ttl" x="60" y="60">百分比低了，金額大了</text>
+  <text class="grp" x="80" y="126">毛利率</text>
+  <line x1="80" y1="400" x2="420" y2="400" stroke="var(--line)" stroke-width="2"/>
+  <rect x="120" y="190" width="86" height="210" fill="var(--grey)"/>
+  <rect x="260" y="226" width="86" height="174" fill="var(--accent)"/>
+  <text class="bdy" x="120" y="426">上一季</text>
+  <text class="bdy" x="260" y="426">這一季</text>
+  <text class="bdk" x="256" y="212">掉一點</text>
+  <line x1="480" y1="110" x2="480" y2="440" stroke="var(--line)" stroke-width="2"/>
+  <text class="grp" x="540" y="126">毛利金額</text>
+  <line x1="540" y1="400" x2="900" y2="400" stroke="var(--line)" stroke-width="2"/>
+  <rect x="580" y="280" width="86" height="120" fill="var(--grey)"/>
+  <rect x="720" y="214" width="86" height="186" fill="var(--accent)"/>
+  <text class="bdy" x="580" y="426">上一季</text>
+  <text class="bdy" x="720" y="426">這一季</text>
+  <path d="M846 244 L846 326" fill="none" stroke="var(--warn)" stroke-width="5" stroke-dasharray="10 8"/>
+  <path d="M846 340 L836 316 L856 316 Z" fill="var(--warn)"/>
+  <text class="bdk" x="820" y="226">掉頭</text>
+  <text class="cnc" x="60" y="492">要垮掉的樣子：金額掉頭</text>
+</svg>

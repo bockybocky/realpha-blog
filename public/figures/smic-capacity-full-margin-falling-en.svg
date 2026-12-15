@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Three panels side by side: on the left, two capex bars, with TSMC very tall and SMIC only a short stub labeled as a fraction; in the middle, a capacity tank whose contents spill over the rim; on the right, a thick gross-margin line sloping down to the right.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .ttl{font:700 27px "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;fill:var(--ink)}
+    .grp{font:600 20px "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;fill:var(--dim)}
+    .bdy{font:400 16px "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;fill:var(--dim)}
+    .bdk{font:600 16px "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;fill:var(--ink)}
+    .cnc{font:700 22px "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;fill:var(--ink)}
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text class="ttl" x="60" y="60">Capacity is short and margins are falling at once</text>
+  <text class="grp" x="70" y="118">Capex</text>
+  <line x1="70" y1="430" x2="300" y2="430" stroke="var(--line)" stroke-width="2"/>
+  <rect x="90" y="170" width="74" height="260" fill="var(--grey)"/>
+  <rect x="196" y="396" width="74" height="34" fill="var(--accent)"/>
+  <text class="bdy" x="90" y="455">TSMC</text>
+  <text class="bdy" x="196" y="455">SMIC</text>
+  <text class="bdk" x="196" y="382">A fraction</text>
+  <line x1="330" y1="110" x2="330" y2="470" stroke="var(--line)" stroke-width="2"/>
+  <text class="grp" x="370" y="118">Capacity</text>
+  <rect x="392" y="230" width="118" height="200" fill="none" stroke="var(--line)" stroke-width="3"/>
+  <rect x="392" y="196" width="118" height="234" fill="var(--accent)"/>
+  <text class="bdk" x="392" y="180">Overflowing</text>
+  <text class="bdy" x="392" y="455">Wafer demand</text>
+  <line x1="560" y1="110" x2="560" y2="470" stroke="var(--line)" stroke-width="2"/>
+  <text class="grp" x="600" y="118">Gross margin</text>
+  <path d="M610 210 L880 390" fill="none" stroke="var(--warn)" stroke-width="5"/>
+  <path d="M880 390 L856 380 L866 358 Z" fill="var(--warn)"/>
+  <line x1="610" y1="430" x2="890" y2="430" stroke="var(--line)" stroke-width="2"/>
+  <text class="bdy" x="610" y="455">Down quarter after quarter</text>
+  <text class="cnc" x="60" y="520">Output forced out on terrible economics</text>
+</svg>
