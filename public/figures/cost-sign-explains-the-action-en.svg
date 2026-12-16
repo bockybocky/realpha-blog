@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Around a zero-cost line, the bar reaching left is marked done and the bar reaching right is marked not done.">
+  <rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:19px; font-weight:600; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .s { font-size:15px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+  </style>
+  <text class="t" x="60" y="58">What it does follows the sign of the cost</text>
+
+  <path d="M480 108 L480 430" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+  <text class="s" x="480" y="96" text-anchor="middle">Cost 0</text>
+  <text class="s" x="240" y="140" text-anchor="middle">Cost negative</text>
+  <text class="s" x="720" y="140" text-anchor="middle">Cost positive</text>
+
+  <rect x="200" y="166" width="280" height="96" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/>
+  <text class="g" x="340" y="206" text-anchor="middle">Buying 400 less crude per day</text>
+  <text class="s" x="340" y="234" text-anchor="middle">Saves a lot of money</text>
+  <text class="g" x="500" y="220" fill="var(--accent)">Done</text>
+
+  <rect x="480" y="306" width="320" height="124" fill="var(--warn)" fill-opacity="0.16" stroke="var(--warn)"/>
+  <text class="g" x="640" y="342" text-anchor="middle">Product exports</text>
+  <text class="s" x="640" y="370" text-anchor="middle">Upsets buyers; pollution stays home</text>
+  <text class="s" x="640" y="396" text-anchor="middle">Energy security takes a hit</text>
+  <text class="g" x="460" y="372" text-anchor="end" fill="var(--warn)">Not done</text>
+
+  <text class="c" x="60" y="494">Ask about cost first, ability second</text>
+</svg>
