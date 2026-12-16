@@ -1,0 +1,90 @@
+---
+title: "Notes on Caibaogou: during the three weeks Taiwan got breached, the defenders could not even buy the model"
+description: "Notes on episode 587 of Caibaogou (13 December 2026), with Wu Yi-nan, president of Acer Cyber Security: his firm took in 40 digital-forensics requests in two to three weeks, against fewer than 10 in all of last year; on an internal range seeded with more than 200 vulnerabilities, an AI agent found 40 to 50 of them in three to four hours while human testers found 30 in 25 hours. He also states the limits: the attack surface has not changed, only the frequency, and security services are contracted first and recognised later, with Taiwanese vendors still targeting double-digit growth. Educational notes only — no investment advice, no price targets, no stock recommendations, and my reading may be wrong."
+slug: "caibaogou-2026-12-13-587-ft"
+lang: "en"
+pubDate: 2026-12-15
+category: "investing"
+kind: "podcast-notes"
+tags: ["Caibaogou", "podcast-notes", "cybersecurity", "Acer Cyber Security", "AI red teaming"]
+ogImage: "/covers/caibaogou-2026-12-13-587-ft-cover.png"
+cover: "/covers/caibaogou-2026-12-13-587-ft-cover.png"
+---
+
+![A security operations centre late at night, a long row of monitors receding down a table into the depth of the frame, the nearest chair empty with a cup still steaming on the desk, and at the end of the aisle a glass wall opening onto a city full of lights](/covers/caibaogou-2026-12-13-587-ft-cover.png)
+
+> King Wen of Wei asked Bian Que: "Of you three brothers, which is the finest physician?" Bian Que said: "My eldest brother is the finest, my second brother next, and I am the least of us." The king asked how that could be. Bian Que said: "My eldest brother sees the illness in the spirit and removes it before it has taken shape, so his name never travels beyond our own house."
+>
+> —— *Heguanzi*, "Shixian" (Warring States period; my own translation)
+
+Episode 587 of Caibaogou, released on 13 December 2026, brought in Wu Yi-nan, president of Acer Cyber Security, to talk about the wave of customer-data breaches at Taiwanese e-commerce platforms. He said his company took in 40 digital-forensics requests in two to three weeks and could not staff them all, against fewer than 10 in the whole of last year. On an internal range seeded with more than 200 vulnerabilities, an AI agent surfaced 40 to 50 of them in three to four hours, while the traditional human approach found 30 in 25 hours. He also drew the boundary around that conclusion: the targets and the entry points have not changed, the frequency and the cycle time have, so defence still comes down to holding the web layer and the firewall and then spotting deviations from a behavioural baseline.
+
+![On the left, a very long timeline carries only ten sparse dots, while on the right a very short timeline is packed into a single column of forty dots, so the difference in density is obvious at a glance.](/figures/forensics-demand-density-en.svg)
+
+## Two years away, and what changed in between
+
+Acer Cyber Security is the first listed security services company in Taiwan, and its work splits three ways: monitoring and consulting beforehand, managed detection and threat-intelligence work during, and forensics and training afterwards. Wu was on the same show two years ago talking about exactly those three stages. This time he said headcount had gone from a bit over 600 to a bit over 700, and that the testing side had grown from penetration testing into red teaming, then into red teaming run with AI, with one more category added on top: red teaming aimed at AI models themselves. The show opens with a plain question — why has one Taiwanese e-commerce platform after another been breached, with Japan going down at the same time?
+
+## The seven things I wrote down
+
+### 1. Finding holes got more than twenty times faster
+
+A red team differs from a penetration test because the client names no target: if there is a door or a window, you find your own way in, so how much you find starts with how widely you can sweep. Once Acer wired AI into that sweep, each exercise covered far more of the ground, and the remediation list the client walks away with is the thing they are paying for. Wu kept returning to that — the point of the exercise is to close the holes.
+
+![A scatter plot with hours spent on the horizontal axis and the number of weaknesses found on the vertical axis, where the AI point sits in the upper left near the range's total ceiling and the manual point sits in the lower right.](/figures/redteam-ai-vs-manual-en.svg)
+
+### 2. Three commands in one second, with the crawl in the middle skipped
+
+He described one forensics case: the attacker came in through a web login, planted a webshell, then issued control commands, all three steps inside a single second, which is how you know no human was typing. The older pattern was to phish a low-privilege account and then spend months moving laterally toward an administrator. Now the key is in hand at the start, whoever walks in looks like a legitimate user, and the breached company feels nothing. What remains detectable is the drift in behaviour — a bank operator whose transactions always sat between morning and eight in the evening suddenly working at three in the morning.
+
+![The top row shows one very long attack path whose middle stage takes up most of its length, while the bottom row shows the same start and end compressed into an extremely short stretch.](/figures/attack-chain-compressed-en.svg)
+
+### 3. Ransom turned into packaging the data and selling it
+
+The old model encrypted your files and asked for payment. The new one packages the data and moves it on, because selling to a buyer is easier than extorting a victim and the goods clear faster. Wu said this black economy has matured and the attackers no longer bother negotiating. That clicked something for me: extortion needs the victim to answer, resale does not, so whether a company cooperates or calls the police makes no difference to the attacker's revenue.
+
+### 4. Material-incident filings nearly doubled, and all of them say "no material impact"
+
+Counting through late October and early November this year, he said filings of major security incidents ran close to double last year's, while the public wording is uniformly that there was no material impact. His own view is that whether an incident is material should be judged by a third party rather than decided inside the breached company. Taiwan does have the law: in the December 2024 to January 2025 round, distribution-sector firms holding five thousand or more personal records with capital above ten million New Taiwan dollars must file an annual security maintenance plan. He has yet to see anyone penalised.
+
+### 5. Attack and defence are asymmetric on cost alone
+
+An attacker writes one tool and aims it at the whole world; a company defends only itself. The tooling makes it worse. Acer applied as a corporate entity for security access to a frontier model and received the defensive tier; the red-team tier was refused, and the national tier is not even in the conversation. The models that compete on price and speed come from across the strait, and geopolitics puts those out of reach. So the choice is to pay heavily to build your own or to be unable to buy at all, and neither road is fair to a single company.
+
+![A three-step staircase where only the bottom step is open while the two steps above it are crossed out and blocked, and beside it a faster shortcut path is cut off by an upright wall.](/figures/model-access-ladder-en.svg)
+
+### 6. Most of the holes live in the supply chain
+
+Many recent forensics cases trace back to software vendors, including sizable ones, with misconfigurations and thin testing. No company has only one software supplier, and when there are thirty, who audits them? Regulators have written requirements around post-quantum cryptography and software bills of materials; implementation is another question. The host then asked the harder one: the person who builds a small service with AI and starts charging for it is the most likely to ship a vulnerable product, and the least likely to buy a security product.
+
+### 7. On the industrial side, "the warranty works beautifully"
+
+Wu said that five or six years ago they found factory-default passwords locked into this class of equipment. His line was that the warranty works beautifully, because the password stays fixed, so once one unit is compromised every identical model worldwide goes with it. Manufacturers generally treat the plant as an internal network where stolen data costs nothing, yet Europe and the United States saw cases in July and September where refrigeration was switched to heating, a water plant's chlorination unit can turn the supply toxic with a little extra dosing, and substations in Ukraine were cut off from power. On the critical-infrastructure contracts he works on, there are still machines running old Windows builds that lost support long ago.
+
+## "Everyone has apologised, my data is already out there, so what is left for me to do?"
+
+The most human stretch of the episode is the host saying he had received three fake shipping notices this year, and Wu replying that he had received thirty. The first layer of consumer loss is harassment; the real damage comes in behind it, and it mostly arrives through password reuse. Many people run the same password on every site, so once one site is opened, the attacker takes that email and password down the list and breaks everything at once. What I do is a password manager with a different password per site, and I share the host's worry about it — every password sits behind one master password, and if that falls everything falls, so I make the master one long, unique, and backed by a second factor.
+
+![On the left, one key's line fans out to five fully open locks; on the right, five different keys each match one lock, and only a single one of them is opened.](/figures/password-reuse-fanout-en.svg)
+
+Wu offered a sharper rule of thumb: when the bank's deposit or charge notification arrives, read it, but do not tap the link inside; log in through your usual route and check there. Listening to that, I thought it is the same as reading a company. You have to know what your normal looks like before an anomaly is visible. That is exactly what Acer does on the client side — draw the behavioural baseline, and when a doorway that sees fewer than a hundred passes a day suddenly sees two hundred, that is a signal, though whether it is an attack or a marketing campaign takes investigation.
+
+## "So is this the turning point for the security names?"
+
+This is the part I cared about most, and the guest's own caveats are more honest than any outside objection. Acer's revenue is service revenue: the contract is signed first and recognised as the one-to-three-year engagement is performed, so when he says signed contract value for the first half grew forty percent over last year, reported revenue does not jump with it. The forensics work clients are asking for right now comes out of existing contracts, with no extra fee. The company's own target is double-digit growth, while overseas peers are guiding to the twenty-to-thirty percent range for next year. Seven or eight years ago he offered endpoint checks at five hundred dollars a year and nobody bought; now he is cutting monitoring that used to start at three hundred thousand a year down to a hundred to a hundred and fifty thousand to reach smaller firms.
+
+So the demand line runs on resilience logic, and his own phrase was "unless it hurts". He added that he has not seen a rush of e-commerce firms coming back to do an inventory of their exposure, that manufacturers still read the plant as an internal network, and that if nobody on the board understands security, management never gets asked and the budget never gets written. What I took from that for my own reading is to separate the order cadence from the recognition cadence. Signed value and contract liabilities belong to the first; revenue belongs to the second, with one to three years of amortisation between them. His suggested order of observation also has two layers: hardware and systems integration move before services, and services run for longer. Whether any of this turns into someone's profit I cannot say, and I am not going to pretend otherwise after one episode.
+
+## Worth reading next
+
+- Caibaogou episode 587, 13 December 2026, with Wu Yi-nan of Acer Cyber Security; the episode he recorded two years ago on the before/during/after split is the background to this one
+- Taiwan's Personal Data Protection Act penalties and the regulators' published enforcement notices, to set against the "law exists, enforcement does not" passage
+- The Financial Supervisory Commission's direction on post-quantum cryptography and software bills of materials, which is where the "banks should inventory first" passage comes from
+- Material-information filings on the Taiwan Stock Exchange — reading several security-incident filings in a row is an education in wording
+- The login history and password reuse on any e-commerce account you already hold, which is easier to obtain than the four items above
+
+## The one thing to take away
+
+Without a normal, an anomaly is invisible. All the work in monitoring goes into the first half of that sentence, and most people jump straight to the second, which is why things happen and go unrecognised.
+
+Here is something I tried, and it has nothing to do with investing. Tonight pick one number that recurs every month in your household — the electricity bill, a recurring charge on one card, your commute time, how often your mother calls — and write down from memory the range you believe is normal, as a range, with no single figure standing in for it. Then go and pull the actual records and check three months against it. The first time I did this, with my own card's recurring charges, the bottom of my remembered range sat nearly a thousand dollars below reality, and inside it was a subscription I stopped using two years ago.

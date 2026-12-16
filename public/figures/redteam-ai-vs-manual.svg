@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="兩個點的位置對比：AI 在左上、人工在右下，上方有一條靶場總弱點的參考線">
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+  text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+  .ttl { font-size:27px; fill:var(--ink); font-weight:700; }
+  .grp { font-size:20px; fill:var(--ink); font-weight:700; }
+  .lbl { font-size:16px; fill:var(--dim); }
+  .end { font-size:22px; fill:var(--ink); font-weight:700; }
+</style>
+<rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+<text class="ttl" x="60" y="62">同一座靶場，兩種掃法</text>
+<rect x="150" y="96" width="750" height="304" rx="10" fill="var(--card)"/>
+<line x1="150" y1="400" x2="900" y2="400" stroke="var(--line)" stroke-width="4"/>
+<line x1="150" y1="96" x2="150" y2="400" stroke="var(--line)" stroke-width="4"/>
+<line x1="150" y1="120" x2="900" y2="120" stroke="var(--grey)" stroke-width="2" stroke-dasharray="8 8"/>
+<text class="lbl" x="700" y="112">靶場埋了 200 多個</text>
+<circle cx="236" cy="208" r="14" fill="var(--accent)"/>
+<line x1="236" y1="208" x2="236" y2="400" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 6"/>
+<line x1="150" y1="208" x2="236" y2="208" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 6"/>
+<text class="grp" x="258" y="202">AI 代理</text>
+<text class="lbl" x="258" y="228">3～4 小時／40～50 個</text>
+<circle cx="796" cy="268" r="14" fill="var(--grey)"/>
+<line x1="796" y1="268" x2="796" y2="400" stroke="var(--grey)" stroke-width="2" stroke-dasharray="6 6"/>
+<line x1="150" y1="268" x2="796" y2="268" stroke="var(--grey)" stroke-width="2" stroke-dasharray="6 6"/>
+<text class="grp" x="610" y="316">傳統人工</text>
+<text class="lbl" x="610" y="342">25 小時／30 個</text>
+<text class="lbl" x="150" y="432">花的時間　→</text>
+<text class="lbl" x="60" y="130">找到的</text>
+<text class="lbl" x="60" y="152">弱點數</text>
+<text class="end" x="60" y="492">買的是那張補洞清單，掃得愈廣清單愈完整</text>
+<text class="lbl" x="60" y="524">左上角的意思：時間少、涵蓋多</text>
+</svg>
