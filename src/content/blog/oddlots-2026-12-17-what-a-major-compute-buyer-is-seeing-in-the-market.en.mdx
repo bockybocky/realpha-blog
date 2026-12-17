@@ -1,0 +1,114 @@
+---
+title: "One of the World's 100 Biggest Compute Buyers Says He Can't Find the Spot Market"
+description: "Notes on Odd Lots (2026-12-17) with Modal CEO Erik Bernhardsson: GPU rental indices are rising, but part of that move is prepayment pressure rather than usage demand. Educational, not investment advice."
+slug: "oddlots-2026-12-17-what-a-major-compute-buyer-is-seeing-in-the-market"
+lang: "en"
+pubDate: 2026-12-17
+category: "investing"
+kind: "podcast-notes"
+tags: ["compute market", "GPU rental", "AI infrastructure", "capital structure", "industry cycles"]
+ogImage: "/covers/oddlots-2026-12-17-what-a-major-compute-buyer-is-seeing-in-the-market-cover.png"
+cover: "/covers/oddlots-2026-12-17-what-a-major-compute-buyer-is-seeing-in-the-market-cover.png"
+---
+
+![An engineer stands at the end of a data center aisle, rack rows receding into depth, bright near the camera and dark at the far end](/covers/oddlots-2026-12-17-what-a-major-compute-buyer-is-seeing-in-the-market-cover.png)
+
+> There is never any variation in intrinsic values, but the impossibility of proportioning the production of merchandise and produce in a State to their consumption causes a daily variation, and a perpetual ebb and flow in Market Prices.
+>
+> — Richard Cantillon, *Essay on the Nature of Commerce in General* (written c. 1730, published 1755)
+
+On the December 17, 2026 episode of *Odd Lots*, Joe Weisenthal and Tracy Alloway talked to Erik Bernhardsson, co-founder and CEO of the compute platform Modal. He reckons he is somewhere in the top 100 compute buyers in the world, and he says he has never encountered the GPU spot market everyone talks about. His numbers: two years ago a three-year deal often required no prepayment, six months ago 30% was standard, and now it runs 40% to 50%, with some five-year deals asking for half up front. So part of what those rising rental indices measure is a cash constraint on the buy side. The caveat is that his deal flow sits mostly outside the hyperscalers.
+
+![Four bars rise from left to right, from zero deposit two years ago up to 40-50% today and half on five-year terms, showing prepayment requirements jumping three steps in two years.](/figures/prepay-ratio-stairs-en.svg)
+
+## What the episode is about
+
+The hosts open with the question they haven't solved either: how real is AI demand. Tracy cites a Citigroup chart where 2027 financing forecasts keep climbing while free cash flow forecasts drop, so the gap is widening. Joe offers his own experience — he wanted to train a simple classifier, asked a coding tool how, got pointed at modal.com, and was running on GPUs fifteen minutes later on a $5 free credit. That doesn't square with the story that every GPU on earth is spoken for.
+
+Erik sits in the middle layer. Modal owns no chips. It rents from hyperscalers and from roughly thirty neoclouds — the mid-sized AI datacenter operators that sprang up over the past few years — and resells that capacity wrapped in a developer experience to customers like Cognition, Suno, Runway and DoorDash. He negotiates with sellers every day.
+
+## A top-100 buyer who can't find the spot market
+
+He puts it plainly: if that market exists, he'd love to find it. Hyperscalers quote on-demand pricing, and it's expensive. Some providers like SpaceX sell on six-month terms with a three-month opt-out. Short-dated capacity exists, but the market for it is thin. So whenever someone publishes a spot price, his first question is what transactions those numbers actually represent.
+
+Worth sitting with. An industry has been debated for two years using a headline price that one of its largest buyers says he has never seen traded.
+
+## Read the direction, ignore the number
+
+Joe showed him the Silicon Data B200 Rental Index and asked how much signal to take. Erik said the direction is broadly right — prices are up over twelve months — but the number itself doesn't match what he sees. His analogy: inferring the residential rental market from hotel room rates. The direction might rhyme; the level is unusable.
+
+That resolves an apparent contradiction. The index climbs while reporting says multi-year B200 contracts fell around 20%. The two numbers measure different trades. He also noted that over the past few weeks a batch of chips has come back onto the market in Southeast Asia, pushing prices down in Malaysia, Thailand and Japan — which he suspects is a moment in time rather than a trend.
+
+![Two lines split from the same point: the spot index runs up to the right while multi-year contract prices run down, showing the two numbers measure different trades.](/figures/index-up-contract-down-en.svg)
+
+## Part of the price increase is prepayment, not usage
+
+This was the part I keep coming back to. Credit markets pulled back from neoclouds, so neoclouds pushed the problem downstream and asked customers to pay up front. But most of those customers are equity-financed startups with finite cash and a high implicit cost of capital. Their math says: rather than lock up half the cash for five years, pay twice the rate for a three- or six-month deal.
+
+![Two panels compared: on the left the long contract has a small rate block but a large cash block, on the right the short contract has a rate block twice the size but a tiny cash block, showing startups would rather pay more on price than hand over cash today.](/figures/cash-now-versus-price-later-en.svg)
+
+The result is short-dated demand that looks hot. Joe drew the conclusion — if a reliable futures curve existed, it would be in backwardation. Erik agreed.
+
+So a chunk of that rising price comes from "I don't want to commit cash today," which is a different statement from "I need more compute." Modal walks the same path: providers send over a quote matrix with term length on one axis and prepayment percentage on the other, and Modal picks short and light, then pays up for it.
+
+![A four-by-four quote matrix shades from dark at top left to light at bottom right, marking rates from expensive to cheap, with the short-term low-prepay cell at top left boxed.](/figures/price-matrix-corner-en.svg)
+
+## One GPU is not interchangeable with another
+
+When your counterparty might be a company you've never heard of, you have to verify that the chips exist and the machines run. Erik says part of the diligence is vibes and part is doing a small deal first — take a handful of chips, run them in production for a few months, and watch what happens when things break, because things always break, hyperscalers included. The question is whether they fix it fast. Modal keeps an internal one-to-five rating of every provider it works with.
+
+Which is why he says GPUs aren't as fungible as people assume. It runs both ways: CoreWeave spends earnings calls emphasizing the creditworthiness of its tenants, and Modal knows it won't get the same price as Anthropic, because the counterparty risk differs.
+
+## Three hundred neoclouds, and a golfing buddy's cousin
+
+Joe said that on a recent trip to San Francisco, people he met at random were starting neoclouds, which surprised him — he thought chips and power were hard to get. Erik's answer: it's not that hard. You need power, real estate, chips and networking, plus liquid cooling for the newest parts. There are about 300 neoclouds today, and the long tail includes a lot of former crypto miners.
+
+On how fragmented it gets: you find yourself added to a WhatsApp group run by someone with an unfamiliar country code. One deal came through because somebody was golfing with a guy whose cousin had GB-series chips to sell. Tracy said it reminded her of freight brokerage — call the broker, state your needs, check the message board — and freight is a famously cyclical business.
+
+Erik's explanation is that NVIDIA is the kingmaker. He thinks the alarm bells about circular financing are overplayed; the subsidies look to him more like selective discounts. NVIDIA wants to charge as much as possible and also wants CUDA to stay central, so it has an interest in keeping the downstream fragmented rather than letting any one cloud or model lab grow large enough to dictate terms. That also explains its enthusiasm for partners without competing in-house silicon.
+
+## Sandboxes went from nobody wanting them to $400M
+
+Modal launched sandboxes in 2023 — a contained environment to run AI-generated code you can't trust. For a year or two, demand was flat. Then models got good enough to generate a whole app, and demand surged. Sandboxes now run at roughly a $400 million annual run rate, over a third of Modal's revenue.
+
+One detail stuck: training coding models with reinforcement learning means running not a dozen sandboxes but millions concurrently, which was close to impossible before. Separately, he said about two-thirds of Modal's technical team is now working on security, and that a lot of the attacks he sees are driven by demand for frontier model tokens to be used for distillation.
+
+## Depreciation: six or seven years, and gravity
+
+Five years ago the industry assumed GPUs depreciate over three or four years. Erik now sees economic lifetimes of six or seven. Then he added the line I liked most: this is hardware, and hardware is like gravity — it always depreciates. Silicon Valley sees a line going up and declares it a hockey stick, but in the two years before this run, GPU prices were falling. Modal signed H100 deals as low as $1.20 an hour; they're back around $2 now. Long run, he thinks prices come down. Short run, he doesn't know.
+
+![Two lines slope down from upper left to lower right, the steep one labeled 3-4 years and the gentle one 6-7 years, with a short upward kink between them showing prices can rise near term while the long path still falls.](/figures/hardware-gravity-depreciation-en.svg)
+
+## The number is rising, so why isn't demand
+
+If you've followed any hot sector, you've met this feeling: every public metric points up, something feels off, and you can't name what.
+
+The method this episode offers: ask whose decision the number is measuring. A GPU rental index looks like it measures how badly people need compute. Erik unpacks it into two other things — banks pulling back from neoclouds, and startups refusing to commit cash. All three push short-term prices up. They mean entirely different things.
+
+![On the left a single bar read as demand; on the right a bar of the same height split into three parts: real demand, neoclouds cut off by banks, and startups unwilling to tie up cash.](/figures/price-decomposed-three-ways-en.svg)
+
+What I do with a rising price now is write down who's on each side of the trade and what their alternative is. The worse the alternative, the less pure the information in the price. A startup's alternative is half the cash locked for five years, so paying double for three months is a financing cost, booked on the compute line.
+
+## The news says shortage, and I rented one in fifteen minutes
+
+Joe's $5 story is valuable because he stated the contradiction instead of explaining it away. Tracy sharpened it: is Modal unusually good at sourcing GPUs, or is there genuinely spare capacity out there?
+
+Those two answers point to different worlds, and the episode doesn't resolve it. I think leaving it unresolved beats forcing a conclusion. Joe himself said the whole thing feels like blind men feeling an elephant, and every extra hand helps.
+
+The portable piece is Tracy's freight brokerage analogy. Chips were once universally described as a cyclical business, and then people stopped saying it. When the barrier to starting a neocloud drops far enough that strangers at a party are doing it, capacity can expand faster than the narrative assumes. The airline positions I hold taught me the same lesson: in businesses where capacity grows back quickly, good years don't extrapolate.
+
+## How to tell whether the demand is real
+
+Joe asked Wall Street's question: are there companies like General Mills, with no tech or AI identity, not spending VC money, buying inference out of revenue and running better because of it?
+
+Erik's pushback is useful. Suno is a service people pay for, so as its user base grows, that compute spend sits downstream of real value; a customer doing pure research is more speculative. His clearest example is AI coding, where the value to the user is visible. As for General Mills, buying compute directly is still early, but its engineering team may well be using Cognition to ship software faster, and its lawyers may be using one of the legal AI tools — both of which are Modal customers.
+
+That gives you a ruler. Instead of asking who's buying compute, follow it one layer down: whose pocket does this money finally come from, and what did that person get. If you can trace it to an end user paying for something, it sits downstream of real value. If the trail ends at another funding round, put it in a different column.
+
+![One compute outlay is traced downward and forks into two paths: one ends with end users paying out of pocket, the other ends in another funding round, each landing in its own column.](/figures/follow-the-money-fork-en.svg)
+
+## One thing to take away
+
+A price contains two different things mixed together: how badly someone needs the thing, and how short of cash the buyer is. That's what this whole episode is about, and I used to treat a price as pure demand.
+
+Here's something I've tried that you might find useful. Pick a price you've been watching that's been rising — it doesn't have to be a stock; rent, airfares, the tuition for a class all work. Draw two columns. On the left, who is buying right now. On the right, why they're buying now rather than later, and what it costs them to wait. Then look at the right column. If most of the reasons are "waiting is worse," then part of that price is measuring their situation.

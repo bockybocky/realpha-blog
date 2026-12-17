@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="One outlay forks into two paths, one leading to users paying and one leading to the next funding round.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif; }
+    .t { fill:var(--ink); font-size:27px; font-weight:700; }
+    .s { fill:var(--dim); font-size:16px; }
+    .g { fill:var(--ink); font-size:20px; font-weight:700; }
+    .n { fill:var(--dim); font-size:15px; }
+    .c { fill:var(--ink); font-size:22px; font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text class="t" x="60" y="62">One layer down: who pays?</text>
+  <text class="s" x="60" y="92">Same spend, two endings</text>
+  <rect x="380" y="130" width="200" height="56" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <text class="g" x="480" y="166" text-anchor="middle">GPU spend</text>
+  <path d="M480 186 L480 230 L250 230 L250 280" fill="none" stroke="var(--accent)" stroke-width="5"/>
+  <path d="M480 186 L480 230 L720 230 L720 280" fill="none" stroke="var(--grey)" stroke-width="5" stroke-dasharray="10 7"/>
+  <rect x="130" y="280" width="240" height="56" rx="8" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="2"/>
+  <text class="g" x="250" y="316" text-anchor="middle">Users pay</text>
+  <path d="M250 336 L250 390" stroke="var(--accent)" stroke-width="5"/>
+  <rect x="130" y="390" width="240" height="70" rx="8" fill="var(--accent)" fill-opacity="0.35"/>
+  <text class="g" x="250" y="424" text-anchor="middle">Real use</text>
+  <text class="n" x="250" y="448" text-anchor="middle">Music, code</text>
+  <rect x="600" y="280" width="240" height="56" rx="8" fill="var(--card)" stroke="var(--grey)" stroke-width="2"/>
+  <text class="g" x="720" y="316" text-anchor="middle">Raise</text>
+  <path d="M720 336 L720 390" stroke="var(--grey)" stroke-width="5" stroke-dasharray="10 7"/>
+  <rect x="600" y="390" width="240" height="70" rx="8" fill="var(--grey)" fill-opacity="0.35"/>
+  <text class="g" x="720" y="424" text-anchor="middle">Other bin</text>
+  <text class="n" x="720" y="448" text-anchor="middle">R&amp;D, bets</text>
+  <text class="c" x="60" y="530">No payer, no demand</text>
+</svg>
