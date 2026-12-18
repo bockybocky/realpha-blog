@@ -1,0 +1,101 @@
+---
+title: "Notes on Caibaogou 588: Lease, Don't Sell — Nvidia Moves Its Customers' Borrowing Problem Onto Its Own Balance Sheet"
+description: "Educational listening notes on episode 588 of the Taiwanese investing podcast Caibaogou, 17 December 2026. Host Weiyu and Caibaogou's investment director Skype work through Nvidia's new move: AI servers going to non-US cloud providers stay under Nvidia's ownership and are leased rather than sold. Skype's on-air estimate is that roughly 10% of compute is affected, which against about US$600 billion of annual data centre revenue implies around US$60 billion of first-year funding need — and he concludes Nvidia can carry it, benchmarked against what it spends on buybacks. It holds only while the Commerce Department's definition of an overseas cloud provider stays narrow, and that definition was not public at recording time. The episode also covers Texas data centres where two thirds have no customer yet, and Oracle's results and financing. All figures are rough on-air estimates. Not investment advice, no stock recommendations, no price targets, my reading may be wrong."
+slug: "caibaogou-2026-12-17-588"
+lang: "en"
+pubDate: 2026-12-18
+category: "investing"
+kind: "podcast-notes"
+tags: ["Caibaogou", "podcast notes", "Nvidia", "AI compute", "data centers"]
+ogImage: "/covers/caibaogou-2026-12-17-588-cover.png"
+cover: "/covers/caibaogou-2026-12-17-588-cover.png"
+---
+
+![A newly finished data centre on flat Texas scrubland at dusk, loading door open, racks still shrink-wrapped on pallets in the near foreground, the same corridor receding in deep perspective toward gas turbine units and a solar array at the edge of the site, not a single vehicle anywhere on the lot](/covers/caibaogou-2026-12-17-588-cover.png)
+
+> What a gentleman reaches for is far off, so he must be willing to wait; what he sets out to accomplish is large, so he must be willing to endure.
+>
+> —— Su Shi, *On Jia Yi* (Northern Song, c. 1060; my translation)
+
+On the 17 December 2026 episode of *Caibaogou* — episode 588 — host Weiyu and the firm's investment director Skype spend most of the hour on one Nvidia move: AI servers sold overseas will stay under Nvidia's ownership and be leased instead of sold. Skype's on-air estimate is that roughly 10% of compute is affected, which against about US$600 billion of annual data centre revenue works out to some US$60 billion of extra first-year funding need — and his conclusion, after running the numbers, is that Nvidia can carry it, with what the company spends on buybacks as the yardstick. The premise is that the Commerce Department's definition of an "overseas cloud provider" doesn't widen further, and at recording time that definition had not been published.
+
+## 1. Why would Nvidia suddenly say AI servers will be leased, not sold?
+
+Short answer: it is absorbing the financing cost of customers who can't borrow cheaply, and closing a smuggling loophole on the way.
+
+This starts after Jensen Huang came under investigation and Nvidia made a run of adjustments in the name of US national security. One of them it proposed itself — servers shipped overseas stay in Nvidia's ownership, with only the right of use passing to the local provider. The reporting calls them regional service providers; the simplest definition on the show is non-US cloud operators, a large slice of which are the newer outfits that buy a pile of cards and rent out the compute.
+
+Skype goes after the execution first. Huang has said in testimony that every chip carries hardware that can report its location, but so what if you find it — his question is blunt: I'm already using it, what are you going to do to me. Weiyu guesses you bar everyone in that resale chain from ever touching the goods again; Skype says you still need something like cutting off access before it has teeth, and the two laugh about the cleanest solution being self-destruct, countdown and explosion as in *The A-Team*, the whole campus gone, see who still dares to smuggle. That's a joke, but the problem under it is real: ownership written into a contract doesn't stop a machine that has already been moved.
+
+The other side matters more than tracking. These newer cloud operators are all stuck on money — Nscale in the UK had financing fall through — and borrowing outside is expensive. Leasing is instalments, spread over many years, and the interest moves off their books onto Nvidia's, whose cost of capital is lower than theirs, so the total financing cost of the same fleet goes down. Two more items from the same week point the same way: Nvidia lets Amazon pay a year later, stretching receivables out, and Broadcom raised its customer guarantee facility from 1.5 billion to 50 billion — as the show frames it, several of the AI winners are all working to take pressure off their customers. Skype reads all of it as Nvidia protecting its own ecosystem, because its business has always been "the thing only the big clouds could do, I'll now do it for you" — buy the full stack from me and you can be a cloud. If the customers don't survive, the business goes with them.
+
+![The tall bar on the left represents the high interest rate paid when a neocloud borrows directly, while the much shorter bar on the right represents NVIDIA’s low cost of capital, with an arrow between them shifting the burden from left to right.](/figures/who-borrows-the-money-en.svg)
+
+## 2. Leasing cuts revenue recognition to a fifth. Can it carry that?
+
+Skype ran the numbers live and came out with yes, and in his words, richer than he'd imagined.
+
+The ugly side first. A box that sold for 100 now books 20 a year over a five-year lease, so recognised revenue drops to a fifth, with the exact ratio depending on the depreciation life. Cash is the more immediate issue: the rack and the optics both have to be bought from someone else, those costs go out in year one, and only the first year's rent comes in. The gap is Nvidia's to fund.
+
+![A tall bar on the left represents collecting 100 at once, while five shorter bars of 20 on the right span five years, with a separate downward cost block beneath the first year showing the shortfall that must be funded.](/figures/revenue-spread-cost-upfront-en.svg)
+
+How big? He frames the scope first. Outside the big US clouds, xAI and CoreWeave, non-US demand is about 20%; Nvidia's share within it is about 60%; the intersection is something in the teens as a percentage of compute that could be forced into leases. Take data centre revenue of about US$600 billion a year, multiply by 10%, and you get US$60 billion. He calls that the ceiling, with US$40–50 billion more likely.
+
+![Three horizontal bars shrink from total compute demand to the roughly 20% outside the United States, then to NVIDIA’s roughly 60% share, leaving about 10% of compute capacity affected.](/figures/how-much-capacity-is-affected-en.svg)
+
+Then he does the thing I found most convincing: he compares that figure to what Nvidia spends buying back its own shares, and the buybacks are larger. A company willing to put more than US$60 billion into repurchasing its own stock can put the same money into funding customers' equipment. Weiyu's reaction was that everyone's instinct says Nvidia couldn't pull this off, and the arithmetic says it can.
+
+One failure condition belongs here. What was calculated is affordability. Revenue spread over five years, cash out the door first, and a large fleet of self-owned machines sitting on the balance sheet all still happen — they just don't sink the company.
+
+![The bar on the left is labeled US$60 billion, while the visibly taller bar on the right is labeled share buybacks, using the height difference to show that NVIDIA can afford it.](/figures/can-nvidia-afford-it-en.svg)
+
+## 3. For the lessee, does renting beat buying?
+
+One test only: how much the gear is worth once it is fully depreciated.
+
+Skype's example is a machine tool. Say a CNC machine is good for ten years and you only use it for five — those last five years would have been free money, because the depreciation is already behind you. High residual value favours buying; uncertain residual value favours leasing.
+
+![A ten-year timeline shows a machine tool on the upper row continuing as a solid line of extra earnings after it is fully depreciated in year five, while an asset with uncertain residual value on the lower row becomes only a dashed line after the same point.](/figures/buy-or-rent-residual-value-en.svg)
+
+Hold that ruler against today's AI silicon and it points at buying: H100 rental rates are still decent, so residuals look sturdy. But this round has an extra condition — plenty of operators simply have no money, and outside interest rates are high enough to make buying expensive, which turns leasing from the worse deal into the doable one. Skype expects a hybrid in the end, part bought and part leased, to pull the blended cost of capital down.
+
+The show then pushes one layer further, which I liked: if US operators sit outside the restrictions and can only buy, and they watch the guy next door lease and shed a chunk of his financial burden, won't they want to lease too? We're all friends here, how about the same deal for me. If that line actually opens up, it turns a compliance workaround into a product Nvidia sells on purpose.
+
+## 4. Where does all of this push the compute?
+
+To America. The show puts it plainly: overseas you either lease or wait for approval, or you don't get through at all, and every route carries an extra gate — while inside the US nothing needs a licence, so it wins on time.
+
+![Four paths lead to coming online: the three overseas paths are each blocked by one or two gates or sealed off entirely, while the path inside the United States has no gates but is held up at its end by power.](/figures/where-the-compute-gets-pushed-en.svg)
+
+Inside the US there is a different bottleneck: power. Skype says a lot of applications have cleared lately, on the order of 300 GW, while Texas state reports read as though the state already considers that too much and wants to tap the brakes; a federal rule just passed may, as the show put it, leave the interconnection costs with the cloud operators themselves. About a third of recent US capacity additions were gas and a third solar, and many data centres can't interconnect at all, so they build their own gas turbines or diesel sets. Someone estimates American electricians and plumbers will clean up, which made me laugh and then stopped sounding like a stretch — bring manufacturing and data centres home together and what's short is people who can do the work on site.
+
+![New power added is split into one-third natural gas, one-third solar and the remainder, while below a path bypasses the grid and runs straight to generating units built on site.](/figures/power-is-the-real-bottleneck-en.svg)
+
+The same Texas survey carries another number: of the data centres under construction, two thirds have no customer yet. It reads alarming, and the response on the show was that having a customer is the strange case. Their reasoning comes from Taiwanese storage and solar: you have to spend first in this business, and some developers like a parcel of land with a grid connection and fence it off so nobody else gets it. The real risk sits further out, in overbuilding into losses; having no customer today is normal.
+
+In Taiwan, Skype says the only thing anyone cares about is where the red line lands. Taiwan accounts for more than 20% of Nvidia's shipment destinations, some of it headed to non-US clouds, and the question is whose those units count as. His analogy is the earlier round of "did it end up in China" — when you're under suspicion it feels as though all of it went to China. A clear line is better for business, because everyone sizes their own diligence to how strictly it's enforced. One Taiwanese server maker came up as the emblem of the ambiguity: a smuggling rumour knocked the stock down first, the company's own denial went unheeded, and broker views diverge absurdly, because how much of its compute is exposed is probably known only to the company itself.
+
+## 5. So what do I do with this episode?
+
+What I took is a reading order: first see whose balance sheet the financing cost moved onto, then whether the definition has landed, and only then look at price.
+
+First layer: when a company starts carrying money for its customers, I ask whether it can carry it. The best move on this episode is Skype holding the buyback figure up against US$60 billion — capability first, and once capability is established, intent is worth discussing. My old mistake was the reverse order, building a tidy story about motive without ever checking the order of magnitude.
+
+Second layer: while the definition is missing, I let myself not have an answer. The show compares this stretch to the weeks after the reciprocal tariffs were announced, when there was nothing to trade on but headlines, and that ran from April to July. My approach is to split the judgement: the structural parts can be settled now — compute pushed back to America is short of power and people — and which company gains how much waits for the document.
+
+Third layer: how to read a market pricing a company for death. Oracle is this episode's live case — revenue up 38%, cloud doubling at 146%, and yet RPO, the contracted work not yet recognised, fell, so the market began worrying about stalled growth. Skype attributes that to non-US customers such as Tencent and ByteDance, with the company saying December brings it back. The part after that matters: following the results its credit default swap pricing came down, meaning the market marked its default risk lower, and it raised another US$20 billion, which steadied the pressure. Skype says two weeks earlier people were trading it as a certain death, yet he has studied bankruptcy and it is hard to call from outside, because you cannot know what financing a company still has available, and off-balance-sheet financing is financing too — the hardest kind to see. He offers a Taiwanese substitute: watch convertible bond quotes, and any strange price is the market shouting default. I find that more useful than watching the share price, because convertible buyers are pricing whether the principal comes back, which is a different question from guessing the stock.
+
+## Further reading
+
+- *Caibaogou*, episode 588, 17 December 2026, with host Weiyu and investment director Skype.
+- To check the US$60 billion yourself: add Nvidia's last four quarters of data centre revenue, take 10%, then find the actual buyback figure in the annual report and compare. The 20% demand share and 60% market share were rough on-air estimates.
+- The Texas survey of data centre power demand and customer status, and the newly passed federal rule on transmission cost allocation, are both public documents — that's where the "two thirds have no customer" figure lives.
+- The Commerce Department's definition and licensing rules for overseas cloud providers are still unpublished; every inference about scope on this episode hangs on that document.
+
+## One thing to take with you
+
+Buy or lease comes down to how honest you are about "for how long." High residual value favours buying, provided you actually use the thing until the day it is fully depreciated; if the number of years in your head runs longer than the number you really get, buying is you paying for your own optimism.
+
+Here's something I've tried, nothing to do with investing. Next time you're about to buy something that costs more than a month's pay, write two numbers on paper: how many years I expect to use it, and how many years I actually used the last comparable thing I bought. Go find evidence for the second one in photos or chat logs rather than trusting memory. The gap between them tells you whether to lease, borrow or buy used instead. I ran it on a camera and a set of camping gear — expected five years, actual eighteen months — and ended up borrowing the gear from a friend, with the saved money going toward something I use every week.
+
+![The upper bar is labeled as a planned five years, while the lower bar is only about one-third as long and labeled as an actual year and a half, with the gap between them framed as the basis for the decision.](/figures/planned-years-vs-actual-years-en.svg)
