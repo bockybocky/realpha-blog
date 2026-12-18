@@ -1,0 +1,120 @@
+---
+title: "The Drives Could Hold It but Could Not Read It Back — Notes on Asianometry on the Gap Between SRAM and HBM"
+description: "Educational listening notes on the 17 December 2026 episode of Asianometry: the host walks from the 1997 hard drive capacity surge and Jim Gray's embarrassment of riches to the SSD that filled that gap, then holds it against the empty slot between SRAM and HBM today. Key numbers: TSMC A14 SRAM at about 47 Mb/mm² against 430-450 for DRAM on the 1B node, roughly ten times, and the 2026 TPU 8i tripling on-chip SRAM. Not investment advice, no price targets, no stock recommendations."
+slug: "asianometry-2026-12-17-the-missing-piece-between-sram-and-hbm"
+lang: "en"
+pubDate: 2026-12-18
+category: "investing"
+kind: "podcast-notes"
+tags: ["Asianometry", "podcast notes", "SRAM", "HBM", "memory hierarchy"]
+ogImage: "/covers/asianometry-2026-12-17-the-missing-piece-between-sram-and-hbm-cover.png"
+cover: "/covers/asianometry-2026-12-17-the-missing-piece-between-sram-and-hbm-cover.png"
+---
+
+![Looking up from the narrow channel at the foot of a spillway, the concrete chute tapering away above the camera toward a vast reservoir filled almost to the crest of the dam, late afternoon light raking across the channel walls](/covers/asianometry-2026-12-17-the-missing-piece-between-sram-and-hbm-cover.png)
+
+> A round mortise and a square tenon — I knew from the start they would grate and never go in.
+>
+> —— Song Yu, *Jiu Bian* (Warring States period, in the *Chu Ci*; my translation)
+
+On the 17 December 2026 episode of *Asianometry*, the host lays out the memory hierarchy from Tier 0 SRAM down to the hard drive, then points at the empty slot between SRAM and HBM that nobody is going to fill soon. His numbers: TSMC's A14 SRAM bitcell shrinks to 0.017 square micrometres, which extrapolates to about 47 Mb per square millimetre, while DRAM on the 1B node — in production since 2022 — sits at 430 to 450 Mb, roughly ten times higher; an HBM4 stack holds about 36 GB at 2 to 3 TB/s, where SRAM runs at 5, 30, even 100+ TB/s. Because the tier above stopped growing, the 2026 TPU 8i triples its on-chip SRAM, and designer Norman Jouppi said in an interview that the chip is "mostly SRAM". The conclusion holds only while the middle slot stays empty — the host's own view is that silicon gain cells do not work commercially, so filling it takes a new material.
+
+## 1997, When Drives Started Holding Too Much
+
+The episode opens with an old story. In 1997 IBM commercialised the GMR spin-valve read head in its hard drives, using the Nobel-winning giant magnetoresistance effect to make the head sensitive enough to read much smaller bits off the platter. Areal density — how many bits fit per unit of area — doubled every year from 1998 to 2002, then slowed to 30 or 40% a year from 2003 to 2009.
+
+Capacity followed. An enterprise drive held about nine gigabytes in 1995 and 150 gigabytes by 2005, with a top-line consumer drive reaching 500 gigabytes. I assumed the next line was going to be good news.
+
+## 2003, When Jim Gray Called It an Embarrassment of Riches
+
+The trouble is that drives grew capacity far faster than they could read that data back, and randomly scattered data is the worst case, because the arm has to move and the platter has to spin into position, and those are mechanical motions that can only go so fast. The host does the arithmetic for you: between 1995 and 2005 capacity rose 10 to 50 times while rotation speed only doubled, so the random I/O operations available per stored byte fell by ten times. On the same drive, reading out everything it holds now takes substantially longer.
+
+![Three bars stand side by side: a tall capacity bar labeled 50 times, a very short rotation-speed bar labeled 2 times, and a third bar extending downward labeled random reads and writes per byte falling tenfold.](/figures/capacity-vs-rpm-1995-2005-en.svg)
+
+Asked about the state of storage in a 2003 interview, the computer scientist Jim Gray said we have an embarrassment of riches in that we are able to store more than we can access, with capacity doubling each year while access times improve ten percent a year, leaving a vastly larger pool of storage behind a relatively narrow pipeline. That image is my favourite thing in the episode, because it turns an engineering ratio into a picture.
+
+![A tall, wide pool sits on the left and only one very thin pipe runs out of it on the right, the two widths wildly mismatched, with capacity doubling每year marked above the pool and access time improving only ten percent a year marked beside the thin pipe.](/figures/jim-gray-pool-and-pipe-en.svg)
+
+The remedy at the time was more DRAM. DRAM responds in nanoseconds and a drive in milliseconds, so you park frequently used random data in DRAM as a cache instead of going back to the platter. But that ratio had run away too: the median PC sold in 1992 paired 120 megabytes of storage with 4 megabytes of RAM, about 30 to 1, and by 1999 it was 13 gigabytes against 128 megabytes, up at 100 to 1, with the year before that above 130 to 1. Once the ratio skews, the crucial data falls back onto the drive, and anything that touches the drive gets slow.
+
+![Two panels sit side by side: in the left one a memory stick next to the disk block is still clearly visible, while in the right one the disk block is far larger and the memory stick is so thin it is almost invisible.](/figures/disk-to-dram-ratio-drift-en.svg)
+
+## 2008, When the SSD Slotted Into the Middle
+
+There were not many options. More DRAM is expensive; or you fill the space with "cooler" files, meaning data that needs fewer random accesses per unit of work, and Gray talked about treating a big drive like magnetic tape and storing snapshots on it; or you find something whose speed lands between DRAM and the drive, such as the smaller, faster drives with smaller platters where buyers used only part of the platter to cut seek times.
+
+Then around the mid-2000s, flash solid state drives got cheap enough to work as a cache between the drive and DRAM, and their specs landed exactly between those two tiers on both read/write speed and cost per gigabyte. By 2008, system vendors like Sun were regularly shipping SSDs in their products, and one 2009 test found random-access latency across 500 gigabytes improving by 40 times.
+
+The moral, as the host puts it, is to look for imbalances between the tiers of the hierarchy. That is where bottlenecks form, where performance dips, and where the opportunity for something new sits.
+
+![Two scales run side by side, the left one read and write speed and the right one cost per GB, with DRAM at one end and disk at the other, and the SSD dot landing right in the middle of both scales, joined by a connecting line.](/figures/ssd-fits-the-middle-en.svg)
+
+## Then HBM Kept Climbing
+
+Fast-forward the tape. HBM exists because AMD needed a new main memory product with massive bandwidth, and that in turn is because of GPUs: these large, massively parallel chips have to be fed, and system DRAM cannot do it. The memory giants have pushed capacity and bandwidth up ever since, and an HBM4 stack now holds about 36 GB at a rated 2 to 3 terabytes per second.
+
+The interesting part is that the ratio of capacity to bandwidth has been steadily declining, and HBM4 did not improve capacity over HBM3e. The host guesses the stacks may be getting too tall, or that the vendors are making room for High Bandwidth Flash — HBF, a TSV-connected flash with lots of capacity and decent bandwidth. Tiers 1 and 2 keep moving. Tier 0 is just SRAM.
+
+![With capacity on the horizontal axis and bandwidth on the vertical, SRAM sits in the top-left corner with tiny capacity and very high bandwidth, HBM sits lower right with large capacity and low bandwidth, and a dashed-outlined empty region lies between them.](/figures/the-empty-cell-between-sram-and-hbm-en.svg)
+
+## Nobody Is Picking Up Tier 0
+
+SRAM is memory embedded on the chip, built from a six-transistor bitcell that holds its charge in a bistable latch. Because it sits right next to the logic, its bandwidth reaches 5, 30, even 100+ terabytes per second; because moving data on and off the chip is where the energy goes, sitting next to the logic saves a lot of power; and it can be made on a CMOS process node alongside the logic, with no extra passes that might damage those delicate transistors. There are other embedded memories — ReRAM, MRAM — and none of them is faster than SRAM while also working as well as SRAM, which is built to be read from or written to every cycle for as long as the chip runs.
+
+So designers would love more SRAM on their chips, and what stops them is density. Just 32 megabits means 33.5 million six-transistor bitcells, a number large enough to start worrying about yield. For TSMC and Samsung, SRAM is the ultimate expression of manufacturing skill, and it is what they reach for when they want to brag about a new node. Yet TSMC's N2, gate-all-around transistors and all, improves SRAM density by only 10%, with a bitcell around 0.021 square micrometres, or 38.1 megabits per square millimetre. The next-generation A14 bitcell shrinks to 0.017, about 47 megabits, a 24% gain. That sounds decent until you hear that DRAM on the 1B node — a fifth-generation 10-nanometre node that ramped back in 2022 — runs 430 to 450 megabits per square millimetre, roughly ten times higher. The saddest part of the A14 news, the host says, is that it is basically a one-time move, with nothing visible further along the scaling road. Moore's Law for SRAM is dead as a doornail.
+
+![Two squares of identical size sit side by side, the dots inside the left one sparse and the dots inside the right one about ten times denser, labeled SRAM and DRAM respectively.](/figures/sram-vs-dram-density-en.svg)
+
+## 2017 to 2026, the TPU Trying It Three Ways
+
+To show how hard the balance is to hold, the host lines up five generations of TPU. The 2017 chip had 16 gibibytes of HBM (a gibibyte counts in powers of two) and a 32 mebibyte SRAM scratchpad, with HBM bandwidth around 700 gigabytes per second. Each later generation took the newest HBM available, raising bandwidth and capacity together.
+
+To pull the ratio back, Google added a rung to the hierarchy with the TPU v4 in 2020: 128 mebibytes of SRAM as an intermediate cache, called Common Memory or CMEM, which together with the vector memory and the rest came to 160 mebibytes on chip. At 2 terabytes per second read and 1 terabyte per second write, that extra SRAM did lift application performance and was perceived to cost less than doubling HBM bandwidth. The price shows up in the floorplan: CMEM eats nearly a third of this big die, just SRAM. The host adds a comparison I will remember — Intel's Itanium 2 "Montecito" in 2006 was literally 92% SRAM by transistor count, so the v4 is not there, yet it is a hefty cost to pay.
+
+Google apparently decided that intermediate rung did not work. The next TPU eliminated CMEM and cut on-chip SRAM back to 128 mebibytes, where it stayed for years while performance came from improved HBM instead. The pattern finally breaks with the 2026 TPU 8i, a dedicated inference chip that triples on-chip SRAM to keep the model's KV cache — think of it as the model's short-term memory and scratchpad — close to the compute units. Designer Norman Jouppi, interviewed by Tae Kim, said the chip is mostly SRAM.
+
+![Three chip blocks sit along a timeline: in the first SRAM takes up only a small corner, in the second SRAM eats nearly a third of the area, and in the third SRAM takes up most of it.](/figures/tpu-sram-three-attempts-en.svg)
+
+## Now: Inference Chips That Are Half SRAM
+
+Inference has been splitting into two phases, where Prefill is compute-constrained and best run on a GPU, and Decode is constrained by memory bandwidth — HBM is fast and SRAM is faster. So a batch of companies started building what the host calls "SRAM accelerators". Groq was "acquired" by Nvidia for about $20 billion (the episode puts that word in quotes and I am keeping it there), and its Language Processing Units are roughly 40 to 50% SRAM; folded into Nvidia's ecosystem, the arrangement has GPUs passing a special vector back and forth with a rack of hundreds of LPUs. Amazon's recently announced Trainium3SR is a Decode-dedicated accelerator that sounds similar, and the host guesses it is also mostly SRAM. And there is Cerebras, a publicly traded $30 billion company, which maximises SRAM by using the whole wafer.
+
+Building a chip that is half SRAM means swallowing SRAM's glaring inadequacies. The Nvidia Groq 3 LPX holds 500 megabytes, and the wafer-sized Cerebras chip only 44 gigabytes of total SRAM; more than that means cutting compute transistors. That does not fit a model, so the weights get sharded across many chips: at Hot Chips 2024, Cerebras talked about using four wafer-scale chips to store the open-source Llama3.1-70B, around 140 gigabytes, and a Groq 3 system runs 256 LPU chips for about 128 gigabytes, reportedly scaling to a thousand or more over the network. Adding another 3-nanometre SRAM wafer costs more than adding another stack of HBM, and sharding has a nasty side effect: you do not fully use the bandwidth you paid for. You can batch users together, but there are limits to that.
+
+![A long horizontal bar at the top stands for the model, below it several small chip blocks must be tiled together to cover that bar, and to the right a far longer model bar runs off the edge of the frame.](/figures/model-does-not-fit-one-chip-en.svg)
+
+Meanwhile the models keep growing. Leading-edge open source models are already touching 2 terabytes (Kimi K3.1 Pro), and long-running agentic jobs push the KV caches up as well. The founder of the AI systems startup D-Matrix, Sid Sheth, recalled on a podcast that their first product was an SRAM accelerator and that they soon recognised it would not scale, saying you cannot out-game model growth just by packing more memory into one chip, and everyone needs external memory eventually.
+
+## Where to Look Next
+
+What the middle ground turns into is left open, with a few paths in motion. One is advanced packaging, fusing DRAM or something like it on top of the SRAM chips, and packaging is the reason HBM exists at all. But stacking has limits: SRAM on SRAM means more stacks and more distance, and past some point you may as well go to HBM where the cheap capacity is; stack DRAM instead and you get thermal problems, because when DRAM gets hot the refresh rate goes up and bandwidth comes down, whereas SRAM weathers it far better.
+
+Another path is gain cells, 1T 1T DRAMs with no dedicated capacitor storage node, where the node is the gate of one of the transistors. In October 2026 two Georgia Tech professors, Suman Datta and Shimeng Yu, emerged from stealth with a startup called Nagare Labs working on stackable gain cell memory aimed at exactly this niche between SRAM and HBM. The host does not think silicon gain cells work commercially, so it has to be some new material, and whenever he hears new materials he hears inefficient supply chains. He also jokes that this is the third time he has talked about gain cells and that nobody is sponsoring him, purely coincidence. Ferroelectric and photonic SRAMs and the other weird stuff he says he cannot evaluate yet.
+
+## "A Company Says How Much SRAM It Packed In — What Do I Read?"
+
+Listening to this sent me back over how I used to read these launches. Back then I grabbed the bandwidth figure, biggest TB/s wins, and the episode gives me three columns to read together. First, how much capacity that bandwidth is attached to: the Groq 3 LPX pairs 500 megabytes with enormous bandwidth, and that ratio alone decides which phase of the work it can serve. Second, how many chips it takes to hold one model — four wafers for a 70B open source model is clearer than any adjective. Third, whether the bandwidth stays used once the model is sharded.
+
+Hooked onto the chokepoint framework, what I care about is who swallows the cost of SRAM not scaling. If SRAM stays put, buying that speed means paying in die area, in compute transistors, or in extra chips, and somebody pays that bill, so I ask whether a company sells that area or has to eat it.
+
+## "Could the Gap Get Filled Out of Nowhere?"
+
+My first reaction to a new memory startup is usually excitement first, questions later, and the 1995-to-2008 arc gives me a ruler. The SSD filled its gap because its specs landed in the middle of both tiers on speed and on cost per gigabyte, and because it was already in volume production cheaply enough. Hold that ruler against today's slot and the thing has to carry more capacity than SRAM and more bandwidth than HBM, and if something does both, the buyers are lined up.
+
+So I follow the materials and the supply chain, not the startup press release. The episode states its own failure condition: silicon gain cells do not work, a new material is required, and a new material means rebuilding a supply chain. If someone announces volume production on existing silicon in existing packaging houses, this whole read needs rewriting, because the barrier would be far lower than the host estimates.
+
+## Worth reading further
+
+- The 17 December 2026 episode of *Asianometry*, plus the earlier episode on High Bandwidth Flash (HBF) from the same channel.
+- Jim Gray's 2003 interview, where the reservoir-and-pipeline line comes from, is worth reading in the original.
+- TSMC's published N2 and A14 SRAM bitcell dimensions, and the density figures for each DRAM node, let you check the episode's arithmetic yourself.
+- The Cerebras presentation at Hot Chips 2024, which has the detail on four wafers holding Llama3.1-70B.
+- Tae Kim's interview with Norman Jouppi, the source of the TPU 8i "mostly SRAM" line.
+
+## The one thing to take away
+
+An imbalance shows up first as something you can afford but cannot fully use, and that spot is where the next thing goes.
+
+Here is something I tried that has nothing to do with investing. Find the one thing in your life you accumulate faster than you consume — 200 articles in a read-later list, a shelf of unopened books, three years of unsorted photos all count. Then measure two numbers: how many come in per week, and how many go out. My read-later list takes in 23 a week and lets out 4, close to 6 to 1, and I had been telling myself I was just busy lately. Once I had the numbers I did not push myself to read more; I changed the middle step instead, adding a rule that anything arriving gets its first three paragraphs read before it earns a place. A week later the list stopped growing.
+
+![A long dense row of ticks on top stands for the articles coming in each week, while only a few sparse ticks on the bottom row stand for the ones going out, the two rows clearly different in length.](/figures/reading-list-in-vs-out-en.svg)

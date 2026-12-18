@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="進來的刻度排成長長一條，出去的只有短短幾格">
+<rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+<defs><style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+text{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+.h{font-size:27px;fill:var(--ink)}
+.g{font-size:20px;fill:var(--ink)}
+.b{font-size:16px;fill:var(--dim)}
+.c{font-size:22px;fill:var(--ink)}
+</style></defs>
+<pattern id="tick" width="36" height="80" patternUnits="userSpaceOnUse"><rect x="4" y="0" width="26" height="80" fill="var(--accent)"/></pattern>
+<pattern id="tick2" width="36" height="80" patternUnits="userSpaceOnUse"><rect x="4" y="0" width="26" height="80" fill="var(--warn)"/></pattern>
+<text class="h" x="60" y="66">一週進幾件　一週出幾件</text>
+<text class="g" x="60" y="140">進</text>
+<rect x="60" y="160" width="828" height="80" fill="url(#tick)"/>
+<text class="b" x="60" y="268">23 篇</text>
+<text class="g" x="60" y="330">出</text>
+<rect x="60" y="350" width="144" height="80" fill="url(#tick2)"/>
+<text class="b" x="60" y="458">4 篇</text>
+<text class="c" x="300" y="398">清單只會變長</text>
+</svg>

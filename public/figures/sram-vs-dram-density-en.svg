@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="In two squares of the same size, the dot density on the right is about ten times that on the left.">
+<rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+<defs><style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+text{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+.h{font-size:27px;fill:var(--ink)}
+.g{font-size:20px;fill:var(--ink)}
+.b{font-size:16px;fill:var(--dim)}
+.c{font-size:22px;fill:var(--ink)}
+</style></defs>
+<pattern id="sparse" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="22" cy="22" r="6" fill="var(--grey)"/></pattern>
+<pattern id="dense" width="13.9" height="13.9" patternUnits="userSpaceOnUse"><circle cx="6.95" cy="6.95" r="1.9" fill="var(--accent)"/></pattern>
+<text class="h" x="60" y="66">Same area</text>
+<rect x="90" y="110" width="310" height="310" fill="url(#sparse)" stroke="var(--line)"/>
+<text class="g" x="90" y="458">SRAM</text>
+<text class="b" x="90" y="486">A14  47</text>
+<rect x="560" y="110" width="310" height="310" fill="url(#dense)" stroke="var(--line)"/>
+<text class="g" x="560" y="458">DRAM</text>
+<text class="b" x="560" y="486">1B node  430–450</text>
+<text class="c" x="416" y="276">10×</text>
+</svg>
