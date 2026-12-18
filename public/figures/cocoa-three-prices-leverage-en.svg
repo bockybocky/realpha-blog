@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Cocoa has three prices: beans are ground into mass, which forks into butter and powder, and both are priced as a ratio to the bean price, forming the lever that pushes makers to reformulate.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:19px; font-weight:700; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+  </style>
+  <rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+  <text class="t" x="60" y="62">One bean, 3 px</text>
+
+  <rect x="60" y="100" width="520" height="330" fill="var(--card)" stroke="var(--line)"/>
+
+  <rect x="230" y="134" width="170" height="56" fill="var(--accent)"/>
+  <text class="g" x="315" y="170" text-anchor="middle" fill="var(--page)">B</text>
+  <text class="b" x="412" y="170">Futures px</text>
+
+  <line x1="315" y1="190" x2="315" y2="236" stroke="var(--grey)" stroke-width="3"/>
+  <text class="b" x="328" y="220">G</text>
+  <rect x="245" y="236" width="140" height="46" fill="var(--grey)" opacity="0.35" stroke="var(--line)"/>
+  <text class="g" x="315" y="266" text-anchor="middle">Mass</text>
+
+  <path d="M315 282 L315 310 L170 310 L170 342" fill="none" stroke="var(--accent)" stroke-width="3"/>
+  <path d="M315 282 L315 310 L460 310 L460 342" fill="none" stroke="var(--accent)" stroke-width="3"/>
+  <text class="b" x="328" y="302">P</text>
+
+  <rect x="100" y="342" width="140" height="52" fill="var(--warn)" opacity="0.85"/>
+  <text class="g" x="170" y="375" text-anchor="middle">Fat</text>
+  <rect x="390" y="342" width="140" height="52" fill="var(--warn)" opacity="0.6"/>
+  <text class="g" x="460" y="375" text-anchor="middle">Powder</text>
+  <text class="b" x="170" y="418" text-anchor="middle">Bean ratio</text>
+  <text class="b" x="460" y="418" text-anchor="middle">Ratio to bean px</text>
+
+  <circle cx="700" cy="330" r="11" fill="var(--grey)"/>
+  <line x1="610" y1="250" x2="860" y2="382" stroke="var(--warn)" stroke-width="6"/>
+  <text class="g" x="596" y="232" fill="var(--warn)">Bean +1%</text>
+  <text class="g" x="880" y="412" text-anchor="end">New recipe</text>
+  <text class="b" x="880" y="438" text-anchor="end">1t fat = a car</text>
+
+  <text class="c" x="60" y="500">Power is in fat &amp; powder</text>
+</svg>
