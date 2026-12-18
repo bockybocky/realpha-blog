@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="兩條全年負載曲線：灰色那條夏天的駝峰最高，藍色那條冬天兩端的駝峰反而比夏天還高，最高點從夏天換到冬天">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); font-weight:700; }
+    .g { font-size:19px; fill:var(--ink); font-weight:700; }
+    .b { font-size:16px; fill:var(--dim); }
+    .s { font-size:15px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+  <text class="t" x="60" y="62">最高的那一刻，從夏天搬到冬天</text>
+
+  <line x1="100" y1="420" x2="900" y2="420" stroke="var(--line)" stroke-width="2"/>
+  <text class="s" x="110" y="448">冬</text>
+  <text class="s" x="490" y="448" text-anchor="middle">夏</text>
+  <text class="s" x="870" y="448" text-anchor="end">冬</text>
+
+  <polyline points="110,300 179,295 248,330 317,370 386,330 455,240 524,190 593,195 663,250 732,350 801,320 870,300" fill="none" stroke="var(--grey)" stroke-width="3"/>
+  <polyline points="110,160 179,170 248,290 317,360 386,325 455,240 524,195 593,200 663,250 732,330 801,250 870,165" fill="none" stroke="var(--accent)" stroke-width="3"/>
+
+  <circle cx="524" cy="190" r="7" fill="var(--grey)"/>
+  <text class="b" x="524" y="168" text-anchor="middle">現在的尖峰</text>
+  <circle cx="110" cy="160" r="7" fill="var(--accent)"/>
+  <text class="b" x="140" y="138" fill="var(--accent)">之後的尖峰</text>
+
+  <text class="g" x="100" y="492" fill="var(--dim)">現在</text>
+  <text class="g" x="200" y="492" fill="var(--accent)">暖氣電氣化之後</text>
+  <text class="c" x="520" y="492">看總用電量看不到這件事</text>
+</svg>

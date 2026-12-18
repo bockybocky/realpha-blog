@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="A small square on the left is covered entirely by a diagonal cold front, while a much larger square on the right is touched by the same front only at one bottom corner; the small one loses twenty percent of its load, the large one absorbs it.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); font-weight:700; }
+    .g { font-size:19px; fill:var(--ink); font-weight:700; }
+    .b { font-size:16px; fill:var(--dim); }
+    .s { font-size:15px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text class="t" x="60" y="62">One front: buries small, grazes big</text>
+
+  <rect x="70" y="150" width="230" height="230" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <rect x="70" y="150" width="230" height="230" rx="10" fill="var(--warn)" opacity="0.45"/>
+  <text class="g" x="185" y="412" text-anchor="middle">Small</text>
+  <text class="b" x="185" y="440" text-anchor="middle" fill="var(--warn)">Lose 20%</text>
+  <text class="s" x="185" y="466" text-anchor="middle">No help</text>
+
+  <rect x="420" y="120" width="470" height="330" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <path d="M420 350 H890 V440 A10 10 0 0 1 880 450 H430 A10 10 0 0 1 420 440 Z" fill="var(--warn)" opacity="0.45"/>
+  <text class="g" x="655" y="250" text-anchor="middle">Big</text>
+  <text class="b" x="655" y="284" text-anchor="middle">Absorbs</text>
+  <text class="s" x="655" y="490" text-anchor="middle">Only this band</text>
+
+  <text class="c" x="60" y="532">Weather ≠ collapse</text>
+</svg>

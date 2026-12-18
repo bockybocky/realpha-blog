@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="A large box representing peak capacity is only forty percent filled by actual electricity use, with three arrows above pushing the filled share up and one arrow below pulling it down.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); font-weight:700; }
+    .g { font-size:19px; fill:var(--ink); font-weight:700; }
+    .b { font-size:16px; fill:var(--dim); }
+    .s { font-size:15px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text class="t" x="60" y="62">Built, 40% used</text>
+  <text class="b" x="60" y="92">Yearly use ÷ peak</text>
+
+  <rect x="80" y="140" width="420" height="300" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <rect x="80" y="320" width="420" height="120" rx="10" fill="var(--accent)"/>
+  <text class="g" x="290" y="392" text-anchor="middle" fill="var(--ink)">Used</text>
+  <text class="g" x="290" y="230" text-anchor="middle" fill="var(--dim)">Idle</text>
+  <text class="s" x="80" y="470">Built for the box</text>
+
+  <text class="g" x="580" y="170">Up</text>
+  <text class="b" x="610" y="208">Flat DC load</text>
+  <text class="b" x="610" y="240">Batteries</text>
+  <text class="b" x="610" y="272">EV charging</text>
+  <path d="M588 258 L588 196" stroke="var(--accent)" stroke-width="3"/>
+  <polygon points="588,186 580,202 596,202" fill="var(--accent)"/>
+
+  <text class="g" x="580" y="350">Down</text>
+  <text class="b" x="610" y="388">Heating</text>
+  <path d="M588 344 L588 396" stroke="var(--warn)" stroke-width="3"/>
+  <polygon points="588,406 580,390 596,390" fill="var(--warn)"/>
+
+  <text class="c" x="60" y="528">Same cost, more kWh</text>
+</svg>
