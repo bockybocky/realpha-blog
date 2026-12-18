@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="一條共同的線走過過去兩年後分岔成兩條：往上的是蓋出來的東西開始收錢，往下的是資本支出的流量，往右越離越遠">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .title { font-size:27px; fill:var(--ink); font-weight:700; }
+    .grp { font-size:20px; fill:var(--ink); }
+    .body { font-size:16px; fill:var(--dim); }
+    .concl { font-size:22px; fill:var(--ink); font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <text class="t title" x="80" y="66">一樣漲起來的兩種盈餘，接下來會分開</text>
+
+  <line x1="480" y1="110" x2="480" y2="420" stroke="var(--line)" stroke-width="2" stroke-dasharray="7 6"/>
+  <text class="t body" x="340" y="448">過去兩年</text>
+  <text class="t body" x="700" y="448">接下來兩年</text>
+
+  <path d="M110 280 L480 268" fill="none" stroke="var(--dim)" stroke-width="5"/>
+  <path d="M480 268 Q660 250 880 170" fill="none" stroke="var(--accent)" stroke-width="5"/>
+  <path d="M480 268 Q660 300 880 376" fill="none" stroke="var(--warn)" stroke-width="5"/>
+
+  <text class="t grp" x="620" y="156" fill="var(--accent)">蓋出來的東西開始收錢</text>
+  <text class="t body" x="620" y="182" fill="var(--dim)">還沒被計價</text>
+  <text class="t grp" x="620" y="412" fill="var(--warn)">資本支出的流量</text>
+  <text class="t body" x="620" y="438" fill="var(--dim)">已經被計價</text>
+
+  <circle cx="480" cy="268" r="8" fill="var(--ink)"/>
+  <text class="t concl" x="80" y="500">先問你的盈餘站在哪一條上</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="一個標示大盤指數的大框裡有兩個方塊，花錢的一邊與收錢的一邊以一來一回兩條箭頭相連，形成一個封閉迴圈">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .title { font-size:27px; fill:var(--ink); font-weight:700; }
+    .grp { font-size:20px; fill:var(--ink); }
+    .body { font-size:16px; fill:var(--dim); }
+    .concl { font-size:22px; fill:var(--ink); font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <defs>
+    <marker id="ar" markerWidth="11" markerHeight="11" refX="9" refY="4" orient="auto">
+      <path d="M0 0 L9 4 L0 8 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <text class="t title" x="80" y="66">同一個口袋的兩邊</text>
+
+  <rect x="80" y="110" width="800" height="300" rx="16" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+  <text class="t grp" x="104" y="146" fill="var(--accent)">我持有的大盤指數</text>
+
+  <rect x="140" y="200" width="250" height="140" rx="10" fill="var(--page)" stroke="var(--line)" stroke-width="2"/>
+  <text class="t grp" x="164" y="258">花錢的那一邊</text>
+  <text class="t body" x="164" y="288">超大型業者</text>
+  <text class="t body" x="164" y="312">自由現金流轉負</text>
+
+  <rect x="570" y="200" width="250" height="140" rx="10" fill="var(--page)" stroke="var(--line)" stroke-width="2"/>
+  <text class="t grp" x="594" y="258">收錢的那一邊</text>
+  <text class="t body" x="594" y="288">設備與晶片</text>
+  <text class="t body" x="594" y="312">盈餘成長</text>
+
+  <path d="M395 240 L562 240" stroke="var(--accent)" stroke-width="3" marker-end="url(#ar)"/>
+  <text class="t body" x="420" y="228" fill="var(--accent)">資本支出</text>
+  <path d="M565 306 L398 306" stroke="var(--accent)" stroke-width="3" marker-end="url(#ar)"/>
+  <text class="t body" x="420" y="332" fill="var(--accent)">它的營收</text>
+
+  <text class="t concl" x="80" y="470">少花的那筆錢，同時也是少賺的那筆錢</text>
+</svg>

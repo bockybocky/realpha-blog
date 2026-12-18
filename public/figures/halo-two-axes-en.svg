@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="A four-quadrant chart whose horizontal axis runs from asset-heavy to asset-light and whose vertical axis runs from low to high productivity upside; the top-right cell of asset-light, high-upside work is also the one most easily disrupted, while the bottom-left cell of asset-heavy, low-upside work is the one most certain to still be here in a few years.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .title { font-size:27px; fill:var(--ink); font-weight:700; }
+    .grp { font-size:20px; fill:var(--ink); }
+    .body { font-size:16px; fill:var(--dim); }
+    .concl { font-size:22px; fill:var(--ink); font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="600" fill="var(--page)"/>
+  <text class="t title" x="80" y="62">Biggest gains and first replaced: same description</text>
+
+  <rect x="200" y="100" width="640" height="380" fill="var(--card)" stroke="var(--line)"/>
+  <line x1="520" y1="100" x2="520" y2="480" stroke="var(--line)" stroke-width="2"/>
+  <line x1="200" y1="290" x2="840" y2="290" stroke="var(--line)" stroke-width="2"/>
+
+  <text class="t body" x="84" y="140">Productivity</text>
+  <text class="t body" x="84" y="164">headroom</text>
+  <text class="t grp" x="140" y="200">High</text>
+  <text class="t grp" x="140" y="420">Low</text>
+  <text class="t grp" x="300" y="516">Asset-heavy</text>
+  <text class="t grp" x="700" y="516">Asset-light</text>
+  <text class="t body" x="300" y="546">Plant, F2F</text>
+
+  <rect x="536" y="116" width="288" height="158" rx="10" fill="var(--warn)"/>
+  <text class="t grp" x="560" y="186" fill="var(--page)">Best AI fit</text>
+  <text class="t grp" x="560" y="222" fill="var(--page)">Riskiest</text>
+
+  <rect x="216" y="306" width="288" height="158" rx="10" fill="var(--accent)"/>
+  <text class="t grp" x="240" y="376" fill="var(--page)">Low upside</text>
+  <text class="t grp" x="240" y="412" fill="var(--page)">Still around</text>
+
+  <text class="t concl" x="80" y="580">Paying up for survival</text>
+</svg>

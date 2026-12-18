@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="The bar for 2026 S&P 500 earnings growth is cut into three segments, with the left half made up of NVIDIA and other AI capital spending; take that away and only the right half is left, leaving a gap.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .title { font-size:27px; fill:var(--ink); font-weight:700; }
+    .grp { font-size:20px; fill:var(--ink); }
+    .body { font-size:16px; fill:var(--dim); }
+    .concl { font-size:22px; fill:var(--ink); font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <text class="t title" x="80" y="68">Where 2026 S&amp;P 500 earnings growth comes from</text>
+
+  <text class="t grp" x="80" y="140">All of it</text>
+  <rect x="80" y="160" width="200" height="86" fill="var(--accent)"/>
+  <rect x="280" y="160" width="200" height="86" fill="var(--accent)" opacity="0.55"/>
+  <rect x="480" y="160" width="400" height="86" fill="var(--card)" stroke="var(--line)"/>
+  <text class="t body" x="96" y="212" fill="var(--page)">NVIDIA</text>
+  <text class="t body" x="96" y="234" fill="var(--page)">About 1/4</text>
+  <text class="t body" x="296" y="212" fill="var(--ink)">Other AI capital spending</text>
+  <text class="t body" x="560" y="212" fill="var(--dim)">Rest of market  about half</text>
+
+  <line x1="80" y1="268" x2="480" y2="268" stroke="var(--accent)" stroke-width="3"/>
+  <text class="t grp" x="80" y="296" fill="var(--accent)">AI-related  roughly half</text>
+
+  <text class="t grp" x="80" y="366">Take this push away</text>
+  <rect x="80" y="386" width="400" height="86" fill="var(--card)" stroke="var(--line)" stroke-dasharray="7 6"/>
+  <rect x="480" y="386" width="400" height="86" fill="var(--card)" stroke="var(--line)"/>
+  <text class="t body" x="206" y="436" fill="var(--warn)">The gap</text>
+  <text class="t body" x="560" y="436" fill="var(--dim)">Rest of market</text>
+  <text class="t concl" x="80" y="504">Someone has to fill the missing half</text>
+</svg>

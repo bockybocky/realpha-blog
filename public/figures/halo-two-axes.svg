@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="四象限圖，橫軸資產由重到輕、縱軸生產力提升空間由低到高；右上角輕資產高提升同時是最容易被顛覆的一格，左下角重資產低提升是比較確定幾年後還在的一格">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .title { font-size:27px; fill:var(--ink); font-weight:700; }
+    .grp { font-size:20px; fill:var(--ink); }
+    .body { font-size:16px; fill:var(--dim); }
+    .concl { font-size:22px; fill:var(--ink); font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="600" fill="var(--page)"/>
+  <text class="t title" x="80" y="62">同一個描述，既是最會進步的也是最會被換掉的</text>
+
+  <rect x="200" y="100" width="640" height="380" fill="var(--card)" stroke="var(--line)"/>
+  <line x1="520" y1="100" x2="520" y2="480" stroke="var(--line)" stroke-width="2"/>
+  <line x1="200" y1="290" x2="840" y2="290" stroke="var(--line)" stroke-width="2"/>
+
+  <text class="t body" x="84" y="140">生產力</text>
+  <text class="t body" x="84" y="164">提升空間</text>
+  <text class="t grp" x="140" y="200">高</text>
+  <text class="t grp" x="140" y="420">低</text>
+  <text class="t grp" x="300" y="516">重資產</text>
+  <text class="t grp" x="700" y="516">輕資產、勞力密集</text>
+  <text class="t body" x="300" y="546">廠房、設備、面對面</text>
+
+  <rect x="536" y="116" width="288" height="158" rx="10" fill="var(--warn)"/>
+  <text class="t grp" x="560" y="186" fill="var(--page)">最適合導入 AI</text>
+  <text class="t grp" x="560" y="222" fill="var(--page)">也最可能被顛覆</text>
+
+  <rect x="216" y="306" width="288" height="158" rx="10" fill="var(--accent)"/>
+  <text class="t grp" x="240" y="376" fill="var(--page)">上檔不大</text>
+  <text class="t grp" x="240" y="412" fill="var(--page)">但幾年後還在</text>
+
+  <text class="t concl" x="80" y="580">買的是存續，付的是上檔</text>
+</svg>

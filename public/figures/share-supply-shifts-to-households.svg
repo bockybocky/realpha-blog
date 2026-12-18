@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="過去二十年股票供給每年淨縮二到三個百分點；2027 年買回與發行相抵成水平線，美國家庭從下方頂住需求，上面掛著勞動市場與殖利率兩個條件">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .title { font-size:27px; fill:var(--ink); font-weight:700; }
+    .grp { font-size:20px; fill:var(--ink); }
+    .body { font-size:16px; fill:var(--dim); }
+    .concl { font-size:22px; fill:var(--ink); font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <defs>
+    <marker id="ar2" markerWidth="11" markerHeight="11" refX="9" refY="4" orient="auto">
+      <path d="M0 0 L9 4 L0 8 z" fill="var(--accent)"/>
+    </marker>
+    <marker id="ar3" markerWidth="11" markerHeight="11" refX="9" refY="4" orient="auto">
+      <path d="M0 0 L9 4 L0 8 z" fill="var(--dim)"/>
+    </marker>
+  </defs>
+  <text class="t title" x="80" y="66">誰在買這些股票</text>
+
+  <text class="t grp" x="80" y="128">過去二十年</text>
+  <rect x="300" y="104" width="520" height="34" fill="var(--card)" stroke="var(--line)"/>
+  <path d="M560 148 L560 190" stroke="var(--dim)" stroke-width="3" marker-end="url(#ar3)"/>
+  <text class="t body" x="580" y="178">企業每年買回 2–3%　供給淨縮</text>
+
+  <text class="t grp" x="80" y="272">2027 推估</text>
+  <path d="M300 250 L500 250" stroke="var(--dim)" stroke-width="3"/>
+  <path d="M520 250 L720 250" stroke="var(--dim)" stroke-width="3"/>
+  <text class="t body" x="300" y="232">買回</text>
+  <text class="t body" x="640" y="232">發行紀錄年</text>
+  <line x1="300" y1="282" x2="820" y2="282" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 5"/>
+  <text class="t body" x="300" y="306">兩邊大致相抵</text>
+
+  <path d="M560 420 L560 330" stroke="var(--accent)" stroke-width="4" marker-end="url(#ar2)"/>
+  <rect x="380" y="424" width="360" height="56" rx="10" fill="var(--accent)"/>
+  <text class="t grp" x="440" y="460" fill="var(--page)">美國家庭接手需求</text>
+
+  <text class="t body" x="80" y="452" fill="var(--warn)">條件一　勞動市場</text>
+  <text class="t body" x="770" y="452" fill="var(--warn)">條件二　殖利率</text>
+  <text class="t concl" x="80" y="530">需求的腳換人站，兩個條件都通向聯準會</text>
+</svg>
