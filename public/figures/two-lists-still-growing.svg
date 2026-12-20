@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="三條走勢並置，兩條藍線分別上升與持平代表客戶名單與股東面孔，一條橙線從高處墜落到接近底部代表估值倍數">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <g font-family='"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif'>
+    <text x="60" y="58" font-size="27" fill="var(--ink)">崩掉的是哪一層</text>
+    <line x1="140" y1="460" x2="900" y2="460" stroke="var(--line)" stroke-width="2"/>
+    <polyline points="160,420 340,380 520,330 700,286 880,250" fill="none" stroke="var(--accent)" stroke-width="5"/>
+    <text x="700" y="238" font-size="19" fill="var(--accent)">客戶名單</text>
+    <polyline points="160,200 340,196 520,202 700,198 880,200" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="10 8"/>
+    <text x="692" y="182" font-size="19" fill="var(--accent)">股東會熟面孔</text>
+    <polyline points="160,130 260,300 360,372 520,400 700,406 880,404" fill="none" stroke="var(--warn)" stroke-width="5"/>
+    <text x="176" y="118" font-size="19" fill="var(--warn)">估值倍數</text>
+    <text x="640" y="440" font-size="16" fill="var(--warn)">PSR 24 倍落地</text>
+    <text x="140" y="516" font-size="22" fill="var(--ink)">兩張名單在長，掉的是倍數</text>
+  </g>
+</svg>
