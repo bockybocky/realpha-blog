@@ -1,0 +1,66 @@
+---
+title: "Notes on Caibaogou 589: NAND's Pressure Burns Through Consumer First, Enterprise SSD Back to Balance in H2 2027"
+description: "Notes after listening to the Statementdog podcast episode 589, recorded 2026-12-20, where host Weiyu and analyst Xiaozhen take apart NAND Flash. Xiaozhen's read is that YMTC faces no yield brake in NAND, so its 50% to 60% bit supply growth in 2027 lands intact, drives consumer prices down, and pushes the big four to shift capacity into enterprise SSD, bringing that market back to balance in the second half. Educational listening notes, no investment advice, no price targets, personal readings can be wrong."
+slug: "caibaogou-2026-12-20-589-nand-2027-ssd"
+lang: "en"
+pubDate: 2026-12-21
+category: "investing"
+kind: "podcast-notes"
+tags: ["NAND Flash", "Enterprise SSD", "YMTC", "Memory Cycle", "Industry Analysis"]
+ogImage: "/covers/caibaogou-2026-12-20-589-nand-2027-ssd-cover.png"
+cover: "/covers/caibaogou-2026-12-20-589-nand-2027-ssd-cover.png"
+---
+
+![Terraced fields at dusk, the lower paddies already flooded to the top of their banks and holding the last of the light, the view running deep toward the upper terraces that are still dry while the water climbs the channel toward them](/covers/caibaogou-2026-12-20-589-nand-2027-ssd-cover.png)
+
+> If you season water with water, who will eat it? If a zither sounds one note alone, who will listen to it?
+>
+> — *Zuo Zhuan*, twentieth year of Duke Zhao (Spring and Autumn period, words of Yan Ying; translation mine)
+
+In Statementdog episode 589, recorded on 20 December 2026, host Weiyu and analyst Xiaozhen put NAND Flash next to the DRAM discussion from 6 December. Xiaozhen's read is that oversupply in consumer NAND becomes clearer through the first half of 2027, while enterprise SSD turns back to supply-demand balance in the second half, a round earlier than DRAM. The number holding that up is YMTC's 2027 bit supply growth of 50% to 60%, from a company that already takes 16% of global shipments. The conclusion rests on Samsung, SK hynix, Micron and Kioxia moving consumer capacity into enterprise SSD, and Xiaozhen expects that move by the first half of 2027 at the latest.
+
+## YMTC Comes Without the Yield Brake This Time
+
+When spot prices fall day after day, the first thought is that the memory cycle has run its course. Listening to this episode, I wanted to understand something else: the same Chinese capacity build, and Xiaozhen tells people to calm down about DRAM while telling them to watch NAND closely.
+
+The answer sits with lithography. In the DRAM episode he argued that CXMT's expansion is milder than the market fears, because it has no EUV, so advanced nodes still shrink in two dimensions and lean on multi-patterning, and pushing harder costs yield. Part of every wafer CXMT starts gets eaten by yield, which leaves a discount between announced capacity and bits that actually reach the market.
+
+NAND carries no such discount. YMTC stacks vertically, adding layers while line width stays where it is, and Xiaozhen says China has built real capability in high-aspect-ratio etch and in stacking, so DUV is enough to keep climbing. With process progress unobstructed, the planned volume lands.
+
+The numbers can therefore be read straight. Xiaozhen puts YMTC's 2027 bit supply growth at 50% to 60%, roughly half of it from wafer output rising 30% to 35% and half from process advance of 15% or more, the two compounding into that range. Step back and it means a company holding 16% of global shipments adds more than half again to its own output in one year, which shows up as a visible block of industry supply.
+
+Where that block lands depends on who YMTC can sell to today. Xiaozhen says its controller and firmware fall short of enterprise SSD requirements, and even once they clear the bar, qualification into data centres takes another year or two, so for now the volume goes into the consumer market. The spot market agrees with that reasoning: NAND spot has fallen harder and faster than DRAM spot, and spot reflects consumer demand in the first place.
+
+## The Fuse from Consumer to Enterprise SSD
+
+Once the consumer market breaks, Samsung, SK hynix, Micron and Kioxia will respond. All four still carry consumer NAND revenue, and with YMTC pressing prices down there, they will move capacity toward whatever still carries a spread, which leaves enterprise SSD. Xiaozhen's timing is the first half of 2027 at the latest for the shift, with enterprise SSD supply rising between mid-year and the second half, taking that market from shortage back to balance, and leaving 2028 to face oversupply risk. His view in that episode was a narrower but still open gap through 2027, with 2028 as the riskier year. By my own arithmetic across the two episodes, NAND runs six to twelve months ahead.
+
+Demand points the same way. US controls on China and permitting delays for domestic US data centres press on both DRAM and NAND, with different force. Xiaozhen says the supply chain shows Chinese cloud operators cutting orders on both, and cutting enterprise SSD harder than server DRAM.
+
+He gave two reasons, and the first one is the interesting one. Enterprise SSD splits into two kinds of demand: the local SSD a server cannot be assembled without, which ranks alongside GPU, CPU and DRAM as a required part, and external shared storage, a rack of SSDs attached over the network, which is an add-on. The memory hierarchy runs SRAM, HBM, DRAM, then local SSD, and the shared tier sits below that. Weiyu first placed it between local SSD and HBM, and Xiaozhen corrected him: it sits beneath local SSD, because going over the network adds latency, so physically it drops a step. It exists because DRAM and HBM capacity cannot keep up, which pushes colder key-value cache down onto SSD during inference. So when Chinese cloud operators cannot get GPUs and cannot assemble a server at all, they cancel the add-on first and keep the local drive.
+
+The second reason is that purchasing is itself a bet. A buyer expecting shortage next year holds the order, and a buyer expecting surplus cuts it now. Carrying the supply conclusion across, China's expansion hits NAND harder than DRAM, so a 2027 server buyer reading the same supply table trims NAND first and sits still on DRAM. Supply and demand arrive at one answer: NAND loosens before DRAM.
+
+Three turning points would break this reasoning. First, YMTC's controller and firmware clear qualification early, which skips consumer and lands the pressure straight on enterprise SSD, pulling the whole timetable forward. Second, and this one I am adding myself, the four majors choose to defend price, cut output and leave capacity where it is, so enterprise SSD supply holds flat through mid-year and the balance point slides later. The third turning point matters most, and the first half of the episode spends a long time on it: why consumer demand is weakening.
+
+Falling consumer demand reads two ways. One reading has the macro economy turning down, consumption stalling first and the weakness passing up into servers and industrial enterprise applications, which makes a consumer slowdown an early warning for AI demand. The other reading runs the opposite way: AI has pulled memory prices past what consumer products can absorb, crowding out phone and PC purchases, which makes a consumer slowdown a symptom of AI's strength. Xiaozhen reads late 2026 as the second case, with money and budget pulled out of phones and PCs and reallocated to AI while spending power itself holds. Weiyu used himself as the example, saying nothing about this year's phones makes him want to upgrade, yet a new AI service launching gets him reaching for a subscription; he then called his own analogy terrible, and I found it clearer than any demand curve.
+
+Telling the two readings apart changes what a holder does. Under the first, falling spot prices are a notice worth taking seriously. Under the second, reasoning from consumer price declines to weaker server demand has a broken step in the middle. Xiaozhen's method is to separate spot supply-demand from contract supply-demand: spot is under 5% of total volume, while data centres, branded PC makers and handset makers all buy on contract, and HBM never passes through retail at all. The two once tracked each other closely enough that spot worked as a leading indicator for consumer demand, and with the industry's centre of gravity now in AI data centres, that link has loosened. To judge whether AI demand is weakening, go to AI's own orders and capital spending, because consumer demand used as a proxy will mislead.
+
+## A Few Other Things Worth Keeping
+
+- The US political move presses from both sides: controls restrict data centre builds abroad, while polling across US states runs negative on data centres and permitting stalls at home. With only the overseas restriction, demand would move rather than shrink; with both ends pressed, a given quarter sees demand contract, which some people call deferral.
+- Key-value cache offload puts SSD into the cache hierarchy for the first time. Xiaozhen says that in traditional PC and server design, cache never reached SSD and shortfalls were met by adding DRAM; with DRAM short, colder cache now goes to SSD, and the gain in inference output is established.
+- US controls on China take out demand along two paths: compute rented in South East Asia, and chips reaching China through smuggling and imports. Both drag on DRAM and NAND demand at once, and this episode and the DRAM one both count them into the 2027 demand picture.
+
+## Further reading
+
+- Statementdog podcast episode 589, 20 December 2026, on NAND industry supply and demand into 2027.
+- Episode 585 of the same series, 6 December 2026, on DRAM, the comparison case here, where the CXMT yield reasoning comes from.
+- NVIDIA's external shared storage offering, mentioned in the episode to illustrate the tier that key-value cache offloads to.
+
+## One thing to take with you
+
+Whether an expansion plan delivers the number it announces is decided by its tightest constraint. CXMT and YMTC both announced large expansions, one held by the absence of EUV where shrinking costs yield, the other climbing vertically where DUV suffices, and the same expansion figure produced two different outcomes in two markets. When a large number appears, finding where the constraint sits beats multiplying the number out.
+
+Something I have tried: take one thing you are pushing on, maybe fitness, a language, or savings, and write down the single step that actually holds it back, whether that is the venue, the hour, or the nerve to speak first. Then spend a week working on that step alone and leave everything else as it is. Check the progress after the week, and you will know whether you found the right constraint.

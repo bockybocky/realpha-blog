@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="一道往右下退的階梯，由 SRAM、HBM、DRAM 排到本機 SSD，最底下隔著一段網路延遲才是外部共享儲存；右邊劃掉的虛線框標出原本猜錯的位置，箭頭指向更下面那一階。">
+  <rect x="0" y="0" width="960" height="600" fill="var(--page)"/>
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); }
+    .g { font-size:19px; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); }
+  </style>
+  <text class="t" x="80" y="68">走網路那一階，退在本機 SSD 下面</text>
+
+  <rect x="80" y="130" width="400" height="44" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <text class="g" x="98" y="159">SRAM</text>
+  <rect x="120" y="186" width="400" height="44" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <text class="g" x="138" y="215">HBM</text>
+  <rect x="160" y="242" width="400" height="44" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <text class="g" x="178" y="271">DRAM</text>
+  <rect x="200" y="298" width="400" height="44" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"/>
+  <text class="g" x="218" y="327" fill="var(--page)">本機 SSD　必備件</text>
+
+  <line x1="240" y1="342" x2="240" y2="398" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect x="240" y="398" width="400" height="44" fill="var(--warn)" stroke="var(--warn)" stroke-width="2"/>
+  <text class="g" x="258" y="427" fill="var(--page)">外部共享儲存　加分件</text>
+  <text class="b" x="660" y="427">走網路，多一段延遲</text>
+
+  <rect x="650" y="208" width="220" height="44" fill="none" stroke="var(--grey)" stroke-width="2" stroke-dasharray="6 6"/>
+  <text class="b" x="760" y="237" text-anchor="middle">以為夾在這裡</text>
+  <line x1="650" y1="252" x2="870" y2="208" stroke="var(--grey)" stroke-width="2"/>
+  <path d="M 760 258 L 760 372" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M 752 364 L 760 378 L 768 364" fill="none" stroke="var(--ink)" stroke-width="3"/>
+  <text class="b" x="780" y="320">實際在更下層</text>
+
+  <text class="c" x="80" y="556">排得越下面，砍單時越先被砍</text>
+</svg>

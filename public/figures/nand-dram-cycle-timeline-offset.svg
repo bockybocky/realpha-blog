@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="兩條平行的時間軸切成三段，NAND 那條在 2027 下半年就換成供需平衡，DRAM 那條整個 2027 年都還短缺，兩條的轉折錯開一格。">
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); }
+    .g { font-size:19px; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); }
+    .o { font-size:16px; fill:var(--page); }
+  </style>
+  <text class="t" x="40" y="68">NAND 的鐘比 DRAM 早一輪</text>
+
+  <text class="b" x="270" y="140" text-anchor="middle">2027 上半年</text>
+  <text class="b" x="530" y="140" text-anchor="middle">2027 下半年</text>
+  <text class="b" x="790" y="140" text-anchor="middle">2028 年</text>
+
+  <text class="g" x="40" y="238">NAND</text>
+  <rect x="140" y="190" width="258" height="80" fill="var(--warn)"/>
+  <rect x="402" y="190" width="256" height="80" fill="var(--accent)"/>
+  <rect x="662" y="190" width="258" height="80" fill="var(--warn)" opacity="0.5"/>
+  <text class="o" x="269" y="236" text-anchor="middle">供過於求</text>
+  <text class="o" x="530" y="236" text-anchor="middle">走回平衡</text>
+  <text class="b" x="791" y="236" text-anchor="middle" fill="var(--ink)">過剩風險</text>
+
+  <text class="g" x="40" y="378">DRAM</text>
+  <rect x="140" y="330" width="518" height="80" fill="var(--accent)"/>
+  <rect x="662" y="330" width="258" height="80" fill="var(--warn)"/>
+  <text class="o" x="399" y="376" text-anchor="middle">缺口縮小，仍然短缺</text>
+  <text class="o" x="791" y="376" text-anchor="middle">風險較大</text>
+
+  <line x1="400" y1="170" x2="400" y2="450" stroke="var(--line)" stroke-width="2" stroke-dasharray="7 6"/>
+  <line x1="660" y1="170" x2="660" y2="450" stroke="var(--line)" stroke-width="2" stroke-dasharray="7 6"/>
+  <path d="M 400 450 L 660 450" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M 400 442 L 400 458 M 660 442 L 660 458" stroke="var(--ink)" stroke-width="3"/>
+  <text class="b" x="530" y="482" text-anchor="middle">早半年到一年</text>
+
+  <text class="c" x="40" y="528">同一張供需表，兩個市場的時間不一樣</text>
+</svg>
