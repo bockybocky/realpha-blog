@@ -54,7 +54,6 @@
       { id: 'farmonth', host: 'farmonth',        name: '遠月大單地圖', desc: '' },
       { id: 'outlook',  host: 'outlook',         name: '美股情境圖',   desc: '' },
       { id: 'ec',       host: 'ec',              name: '台股法說', desc: '' },
-      { id: 'asset',  host: 'asset',         name: '資產彙總', desc: '' },
       { id: 'kline',  host: 'kline',         name: 'K 線台', desc: '' },
       { id: 'cycle',  host: 'cycle',         name: '營運週期', desc: '' },
       { id: 'zhangtianping', host: 'zhangtianping', name: '掌天瓶', desc: '' },
