@@ -128,10 +128,8 @@ const footerNav = [
 		{enPath && <link rel="alternate" hreflang="en" href={absoluteUrl(enPath)} />}
 		{zhPath && <link rel="alternate" hreflang="x-default" href={absoluteUrl(zhPath)} />}
 		<link rel="alternate" type="application/rss+xml" title={`${site.name} ${meta.rssLabel}`} href={withLocale(locale, '/rss.xml')} />
-		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="icon" type="image/png" href="/favicon.png" />
 		<!-- PWA：可安裝的網頁 app（2026-09-15） -->
 		<link rel="manifest" href="/manifest.webmanifest" />
 		<meta name="theme-color" content="#f6f5f1" />
@@ -139,7 +137,7 @@ const footerNav = [
 		<meta name="mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
-		<meta name="apple-mobile-web-app-title" content="Realpha" />
+		<meta name="apple-mobile-web-app-title" content="部落格" />
 		<script is:inline>
 			if ('serviceWorker' in navigator && window.isSecureContext) {
 				window.addEventListener('load', function () {
