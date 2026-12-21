@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="三個候選由左進入，通過第一道閘後在第二道閘前收窄，只有部分落進右邊的真瓶頸格">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:20px; font-weight:700; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--grey)"/>
+    </marker>
+    <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <text class="t" x="60" y="62">這一輪的那一噸鋼</text>
+
+  <g>
+    <rect x="60" y="130" width="196" height="50" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+    <text class="b" x="158" y="162" text-anchor="middle">電力併網</text>
+    <rect x="60" y="222" width="196" height="50" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+    <text class="b" x="158" y="254" text-anchor="middle">先進封裝</text>
+    <rect x="60" y="314" width="196" height="50" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+    <text class="b" x="158" y="346" text-anchor="middle">高頻寬記憶體</text>
+  </g>
+
+  <g stroke="var(--grey)" stroke-width="3" fill="none">
+    <path d="M 262 155 L 376 230" marker-end="url(#a3)"/>
+    <path d="M 262 247 L 376 247" marker-end="url(#a3)"/>
+    <path d="M 262 339 L 376 264" marker-end="url(#a3)"/>
+  </g>
+
+  <rect x="392" y="196" width="150" height="100" rx="8" fill="var(--card)" stroke="var(--grey)" stroke-width="3"/>
+  <text class="g" x="467" y="240" text-anchor="middle">缺貨</text>
+  <text class="b" x="467" y="272" text-anchor="middle">只說明需求</text>
+
+  <path d="M 548 246 L 648 246" stroke="var(--grey)" stroke-width="3" marker-end="url(#a3)" fill="none"/>
+
+  <rect x="660" y="180" width="200" height="132" rx="8" fill="var(--card)" stroke="var(--accent)" stroke-width="4"/>
+  <text class="g" x="760" y="224" text-anchor="middle">毛利與長約</text>
+  <text class="b" x="760" y="256" text-anchor="middle">收得到租金</text>
+  <text class="b" x="760" y="288" text-anchor="middle">才有定價權</text>
+
+  <path d="M 760 320 L 760 396" stroke="var(--accent)" stroke-width="7" marker-end="url(#a4)" fill="none"/>
+  <rect x="660" y="402" width="200" height="56" rx="8" fill="var(--accent)"/>
+  <text x="760" y="438" text-anchor="middle" font-size="20px" font-weight="700" fill="var(--page)">真瓶頸</text>
+
+  <line x1="60" y1="490" x2="900" y2="490" stroke="var(--line)" stroke-width="2"/>
+  <text class="c" x="60" y="534">兩道閘都過，才算那一噸鋼</text>
+</svg>

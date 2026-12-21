@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Three conditions are compared across two columns: all three are checked on the left, almost all are crossed out on the right, and a threshold line below shows that the analogy fails.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:20px; font-weight:700; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+    .mk { font-size:30px; font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text class="t" x="60" y="62">Three conditions for it to happen</text>
+
+  <text class="g" x="520" y="124" text-anchor="middle">1930s</text>
+  <text class="g" x="760" y="124" text-anchor="middle">Today</text>
+
+  <g>
+    <text class="b" x="60" y="182">Total-war veterans</text>
+    <rect x="440" y="152" width="160" height="44" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+    <text class="mk" x="520" y="186" text-anchor="middle" fill="var(--accent)">✓</text>
+    <rect x="680" y="152" width="160" height="44" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+    <text class="mk" x="760" y="186" text-anchor="middle" fill="var(--grey)">✕</text>
+  </g>
+  <g>
+    <text class="b" x="60" y="256">Real revolution</text>
+    <rect x="440" y="226" width="160" height="44" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+    <text class="mk" x="520" y="260" text-anchor="middle" fill="var(--accent)">✓</text>
+    <rect x="680" y="226" width="160" height="44" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+    <text class="mk" x="760" y="260" text-anchor="middle" fill="var(--grey)">✕</text>
+  </g>
+  <g>
+    <text class="b" x="60" y="330">Hyperinflation plus 30% deflation</text>
+    <rect x="440" y="300" width="160" height="44" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+    <text class="mk" x="520" y="334" text-anchor="middle" fill="var(--accent)">✓</text>
+    <rect x="680" y="300" width="160" height="44" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+    <text class="mk" x="760" y="334" text-anchor="middle" fill="var(--grey)">✕</text>
+  </g>
+
+  <rect x="440" y="378" width="160" height="40" rx="6" fill="var(--accent)"/>
+  <text x="520" y="406" text-anchor="middle" font-size="19px" font-weight="700" fill="var(--page)">All three</text>
+  <rect x="680" y="378" width="160" height="40" rx="6" fill="var(--card)" stroke="var(--grey)" stroke-width="2"/>
+  <text class="g" x="760" y="406" text-anchor="middle">At most one</text>
+
+  <line x1="60" y1="452" x2="900" y2="452" stroke="var(--warn)" stroke-width="3" stroke-dasharray="10 8"/>
+  <text class="b" x="60" y="444">Threshold: at least two conditions enter the analysis</text>
+  <text class="c" x="60" y="506">An analogy below the threshold remains noise</text>
+</svg>

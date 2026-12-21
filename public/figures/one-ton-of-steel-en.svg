@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="A small block of steel in the center is pulled by four production lines below, while a thick line above connects it to a single decision point.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:20px; font-weight:700; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+  </style>
+  <rect x="0" y="0" width="960" height="580" fill="var(--page)"/>
+  <defs>
+    <marker id="au" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+    </marker>
+    <marker id="ag2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--grey)"/>
+    </marker>
+  </defs>
+  <text class="t" x="60" y="62">Where does one ton of steel go?</text>
+
+  <rect x="352" y="104" width="256" height="66" rx="8" fill="var(--card)" stroke="var(--accent)" stroke-width="3"/>
+  <text class="g" x="480" y="146" text-anchor="middle">Führer's office</text>
+  <text class="b" x="624" y="146">Needed tomorrow</text>
+
+  <path d="M 480 268 L 480 178" stroke="var(--accent)" stroke-width="8" marker-end="url(#au)"/>
+  <text class="b" x="500" y="228">Quota decision</text>
+
+  <rect x="412" y="272" width="136" height="60" rx="6" fill="var(--accent)"/>
+  <text x="480" y="310" text-anchor="middle" font-size="20px" font-weight="700" fill="var(--page)">One ton of steel</text>
+
+  <g stroke="var(--grey)" stroke-width="4" fill="none">
+    <path d="M 150 452 L 420 340" marker-end="url(#ag2)"/>
+    <path d="M 370 468 L 455 340" marker-end="url(#ag2)"/>
+    <path d="M 590 468 L 505 340" marker-end="url(#ag2)"/>
+    <path d="M 810 452 L 540 340" marker-end="url(#ag2)"/>
+  </g>
+  <text class="b" x="86" y="486">Munitions</text>
+  <text class="b" x="340" y="500">Tanks</text>
+  <text class="b" x="566" y="500">Ships</text>
+  <text class="b" x="786" y="486">Rail</text>
+
+  <line x1="60" y1="520" x2="900" y2="520" stroke="var(--line)" stroke-width="2"/>
+  <text class="c" x="60" y="560">Scarce and wanted by all, its allocator shapes the war</text>
+</svg>
