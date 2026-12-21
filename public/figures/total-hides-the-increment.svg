@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="上排總量柱子一根比一根高看不出變化，下排每月增量柱子卻一根比一根矮">
+  <rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); }
+    .g { font-size:20px; fill:var(--dim); }
+    .s { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); }
+  </style>
+
+  <text class="t" x="60" y="58">看總量看不出來，看增量才看得出來</text>
+
+  <rect x="60" y="88" width="840" height="176" rx="10" fill="var(--card)"/>
+  <text class="g" x="84" y="118">總量</text>
+  <line x1="230" y1="244" x2="880" y2="244" stroke="var(--line)" stroke-width="2"/>
+  <rect x="260" y="188" width="90" height="56" fill="var(--grey)"/>
+  <rect x="420" y="160" width="90" height="84" fill="var(--grey)"/>
+  <rect x="580" y="142" width="90" height="102" fill="var(--grey)"/>
+  <rect x="740" y="134" width="90" height="110" fill="var(--grey)"/>
+  <text class="s" x="84" y="146">一根比一根高</text>
+
+  <rect x="60" y="288" width="840" height="176" rx="10" fill="var(--card)"/>
+  <text class="g" x="84" y="318">這個月比上個月多多少</text>
+  <line x1="230" y1="444" x2="880" y2="444" stroke="var(--line)" stroke-width="2"/>
+  <rect x="260" y="356" width="90" height="88" fill="var(--accent)"/>
+  <rect x="420" y="388" width="90" height="56" fill="var(--accent)"/>
+  <rect x="580" y="416" width="90" height="28" fill="var(--accent)"/>
+  <rect x="740" y="434" width="90" height="10" fill="var(--warn)"/>
+  <text class="s" x="84" y="346">一根比一根矮</text>
+
+  <text class="c" x="60" y="512">還在長但愈長愈慢，總量上看起來一模一樣</text>
+</svg>

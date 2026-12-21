@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="左邊三支由粗變細的進水箭頭代表流速正在變小，右邊水槽裡的水位仍比上個月高，顯示流速先變、水位後到">
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); }
+    .g { font-size:20px; fill:var(--dim); }
+    .s { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); }
+  </style>
+
+  <text class="t" x="60" y="58">流速先變，水位後到</text>
+
+  <rect x="60" y="92" width="840" height="340" rx="10" fill="var(--card)"/>
+
+  <text class="g" x="90" y="134">流速：調查與價格</text>
+  <rect x="90" y="176" width="300" height="34" fill="var(--warn)"/>
+  <polygon points="390,164 446,193 390,222" fill="var(--warn)"/>
+  <rect x="90" y="256" width="300" height="20" fill="var(--warn)"/>
+  <polygon points="390,248 440,266 390,284" fill="var(--warn)"/>
+  <rect x="90" y="318" width="300" height="8" fill="var(--warn)"/>
+  <polygon points="390,314 428,322 390,330" fill="var(--warn)"/>
+  <text class="s" x="90" y="372">愈進愈少</text>
+
+  <text class="g" x="560" y="134">水位：硬數據</text>
+  <rect x="560" y="156" width="300" height="244" rx="8" fill="none" stroke="var(--line)" stroke-width="3"/>
+  <rect x="563" y="254" width="294" height="143" fill="var(--accent)" opacity="0.28"/>
+  <line x1="563" y1="254" x2="857" y2="254" stroke="var(--accent)" stroke-width="4"/>
+  <text class="s" x="580" y="244">現在</text>
+  <line x1="563" y1="300" x2="857" y2="300" stroke="var(--grey)" stroke-width="2" stroke-dasharray="7 7"/>
+  <text class="s" x="580" y="292">上個月</text>
+  <text class="s" x="580" y="340">還在變高</text>
+
+  <text class="c" x="60" y="498">兩個都對，只是不在同一個時間軸上</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="一條上升的漲價主幹在中間分岔，上半支繼續往上標著 AI 需求帶動，下半支往下彎標著產能排擠的間接受惠">
+  <rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); }
+    .g { font-size:20px; fill:var(--dim); }
+    .s { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); }
+  </style>
+
+  <text class="t" x="60" y="58">同一波漲價，兩條路分岔</text>
+
+  <rect x="60" y="88" width="840" height="340" rx="10" fill="var(--card)"/>
+  <text class="g" x="84" y="120">售價</text>
+
+  <polyline points="120,360 230,318 340,282 440,258" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linejoin="round"/>
+  <text class="s" x="140" y="392">今年 一起漲</text>
+
+  <polyline points="440,258 560,228 680,204 860,188" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linejoin="round"/>
+  <text class="g" x="690" y="168">AI 需求帶動</text>
+  <text class="s" x="690" y="196">還撐著</text>
+
+  <polyline points="440,258 560,286 680,330 860,382" fill="none" stroke="var(--warn)" stroke-width="5" stroke-linejoin="round"/>
+  <text class="g" x="632" y="366">產能排擠</text>
+  <text class="s" x="632" y="394">傳統規格 由漲轉跌</text>
+
+  <circle cx="440" cy="258" r="8" fill="var(--ink)"/>
+  <text class="s" x="412" y="238" text-anchor="end">分岔</text>
+
+  <text class="c" x="60" y="498">先反轉的是沒搭到 AI、只是被排擠的那條</text>
+</svg>

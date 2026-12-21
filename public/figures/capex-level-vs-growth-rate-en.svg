@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="Two stacked curves: the upper total-spending curve keeps rising but flattens as it goes, while the lower growth-rate curve peaks first and then bends downward, with a vertical dashed line marking the turning point where the market moves before the spending does.">
+  <rect x="0" y="0" width="960" height="580" fill="var(--page)"/>
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); }
+    .g { font-size:20px; fill:var(--dim); }
+    .s { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); }
+  </style>
+
+  <text class="t" x="60" y="58">Spending still grows, growth rate turns first</text>
+
+  <rect x="60" y="88" width="840" height="196" rx="10" fill="var(--card)"/>
+  <text class="g" x="84" y="118">Total</text>
+  <line x1="130" y1="266" x2="884" y2="266" stroke="var(--line)" stroke-width="2"/>
+  <polyline points="140,254 260,214 380,183 500,160 620,145 740,137 860,134"
+            fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/>
+  <text class="s" x="762" y="170">Flatter</text>
+
+  <rect x="60" y="306" width="840" height="196" rx="10" fill="var(--card)"/>
+  <text class="g" x="84" y="336">Growth rate</text>
+  <line x1="130" y1="484" x2="884" y2="484" stroke="var(--line)" stroke-width="2"/>
+  <polyline points="140,470 260,422 380,382 500,364 620,396 740,438 860,474"
+            fill="none" stroke="var(--warn)" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="500" cy="364" r="7" fill="var(--warn)"/>
+  <text class="s" x="524" y="358">Turn</text>
+
+  <line x1="500" y1="96" x2="500" y2="500" stroke="var(--warn)" stroke-width="2" stroke-dasharray="7 7"/>
+  <text class="s" x="372" y="300" text-anchor="end">Market first</text>
+
+  <text class="c" x="60" y="552">Price tracks acceleration, not the level</text>
+</svg>
