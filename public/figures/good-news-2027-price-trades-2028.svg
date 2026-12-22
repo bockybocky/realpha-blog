@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 545" width="960" height="545" role="img" aria-label="一條時間軸，2027 那格填滿、2028 那格是虛線空框，上方兩支箭分別指向不同的年份">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    svg { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; } /* 字型 */
+    .t { font-size:27px; fill:var(--ink); font-weight:700; }
+    .g { font-size:19px; fill:var(--ink); font-weight:700; }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="545" fill="var(--page)"/>
+  <text class="t" x="40" y="62">財報講的年，和價格吵的年</text>
+  <rect x="60" y="300" width="200" height="90" fill="var(--accent)"/>
+  <text class="g" x="85" y="355">2026</text>
+  <rect x="270" y="300" width="300" height="90" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <rect x="270" y="300" width="240" height="90" fill="var(--accent)"/>
+  <text class="g" x="295" y="355">2027</text>
+  <text class="b" x="295" y="420">鎖住八成</text>
+  <rect x="580" y="300" width="320" height="90" fill="none" stroke="var(--grey)" stroke-width="2" stroke-dasharray="7 6"/>
+  <text class="g" x="605" y="355">2028</text>
+  <text class="b" x="605" y="420">產能</text>
+  <text class="b" x="690" y="420">電力</text>
+  <text class="b" x="775" y="420">效率</text>
+  <text class="g" x="290" y="170">財報的好消息</text>
+  <line x1="350" y1="190" x2="350" y2="275" stroke="var(--ink)" stroke-width="4"/>
+  <polygon points="332,275 368,275 350,300" fill="var(--ink)"/>
+  <text class="g" x="640" y="170">價格在交易</text>
+  <line x1="700" y1="190" x2="700" y2="275" stroke="var(--warn)" stroke-width="4"/>
+  <polygon points="682,275 718,275 700,300" fill="var(--warn)"/>
+  <text class="c" x="40" y="520">兩支箭指的不是同一年</text>
+</svg>
