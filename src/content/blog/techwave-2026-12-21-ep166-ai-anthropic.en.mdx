@@ -1,0 +1,95 @@
+---
+title: "Tech Wave EP166 Notes: If These Two Bills Pass, Who Would Dare Open-Source Anything"
+description: "Notes on Tech Wave EP166 (21 Dec 2026): host Harry works through the standoff between Anthropic and the open-source community, from July's Open Weights and American AI Leadership letter — signed by NVIDIA, Amazon, AMD, OpenAI, Google and SpaceX, with Anthropic the lone holdout — to December's SAFE AI Act and TRACE Act, the first drawing the frontier-model line at 10^26 training FLOPs and putting downstream misuse on the releasing developer, the second requiring verified identity to upload or download models on Hugging Face. He also tells the story of turning his own media business into a one-person company. Educational notes, not investment advice; no price targets, no stock picks, and my reading may be wrong."
+slug: "techwave-2026-12-21-ep166-ai-anthropic"
+lang: "en"
+pubDate: 2026-12-22
+category: "investing"
+kind: "podcast-notes"
+tags: ["Tech Wave", "podcast notes", "AI regulation", "open weights", "one-person company"]
+ogImage: "/covers/techwave-2026-12-21-ep166-ai-anthropic-cover.png"
+cover: "/covers/techwave-2026-12-21-ep166-ai-anthropic-cover.png"
+---
+
+![An empty back alley at first light, the nearest building's iron fire escape drawn up and padlocked, the alley running away into depth where more fire escapes shrink one after another into thin mist](/covers/techwave-2026-12-21-ep166-ai-anthropic-cover.png)
+
+> As for guarding the state, that is for the ruler and his ministers, the men who eat meat, to plan. But as for guarding all under heaven, even the lowliest common man has a share in that responsibility.
+>
+> —— Gu Yanwu, *Record of Daily Knowledge*, "Zhengshi" (Qing dynasty, c. 1670; my own translation)
+
+In Tech Wave EP166, released on 21 December 2026, host Harry works through the standoff between Anthropic and the open-source community. The starting point is July's open letter, Open Weights and American AI Leadership: NVIDIA, Amazon, AMD, OpenAI, Google and SpaceX all signed it, and Anthropic was the only absence. In December two bills arrived in Congress, the SAFE AI Act and the TRACE Act; the first classifies any model trained with 10^26 FLOPs or more as a frontier model and puts downstream misuse on the developer who released it, unless someone's fine-tuning burns more than 30% of the original training compute, at which point it counts as a different model, while the second requires verified identity to upload or download models on Hugging Face. Harry believes Anthropic is acting on conviction, and his own judgment is that neither bill lowers the threat, because Chinese labs go on training their own models regardless. This is one person's read, and the conclusions may not transfer.
+
+## Can anyone actually predict the new jobs AI creates?
+
+Harry's answer is to stop spending time on it. This week he recorded two shows, one for the Harvard Business Review podcast and one with Alice, a Silicon Valley engineer home in Taiwan over Christmas, and both asked him the same question about AI reshaping work. He pushed half of it back, reasoning from the singularity: the definition contains an event horizon, and past that line, predictive power about what follows drops to zero. What remains is the trend already visible, plus the flexibility to adjust at any time.
+
+![A prediction-power curve slopes down from upper left, hits bottom at a vertical dashed line in the middle, then lies flat along the zero line.](/figures/event-horizon-prediction-drops-to-zero-en.svg)
+
+The visible trend is that job boundaries are dissolving. Harry says every PM inside Anthropic is highly technical, and startups hiring PMs now want some engineering underneath: talk to users, spec the feature, build it yourself, fix the bug by handing it to an AI, so iteration runs several rounds faster than queuing for engineering time. His own company, Vibe Tech, has six people, and the PM there runs user interviews, planning, development, deployment and follow-up iteration alone, which is why Harry says the role has outgrown both names. He calls it a Product Builder.
+
+Over the past few months he has watched the same thing reach marketing. Traditionally the media buyer and the creative designer are two people, and the two jobs were always meant to close one loop: make the creative, run it, see which units perform, revise, run again. They were split into two teams because one person fluent in both the Meta ad back end and Photoshop was too much to ask. Now the creative end generates images and video with AI, and on the buying end you set budget, experiment design and the business goal while machine learning finds the audience, so the single person holding the whole loop gets more iterations in the same week than a team of several.
+
+![Two timelines of equal length: the top completes only two loops with a handoff gap between them, while the bottom completes five continuous loops with no gaps.](/figures/one-person-loop-turns-more-rounds-en.svg)
+
+His own marketing role is still open, because people with five or six years of experience mostly only buy media. Harry puts the blame on timing: AI editing, image editing (he names the Nano Banana generation) and models operating a computer all landed together in the last three months, and the industry has not had time to grow this kind of person.
+
+## Does a one-person company actually run?
+
+The end state is the one-person company, and Harry says he is already a case study. He means the Tech Wave side of his work — the podcast plus the short-video channels. Before 2026, that media business alone employed a full-time assistant handling mail, replies and projects, plus roughly three part-time editors and producers. Now there are no human employees. Project management and email go to his dots, video editing and podcast production and publishing are written up as Codex skills, and on a typical sponsor deal he is left with script edits, recording and filming, with everything else being decisions. The agent adds the sponsor on LINE and keeps talking to them there, and it signs contracts and vendor forms and sends them back, because it holds the company seals. He adds one line here: if you don't trust your own agent, don't do this.
+
+![On the left, a cluster of five human-shaped dots; on the right, only one human-shaped dot remains alongside two square machine blocks.](/figures/solo-company-headcount-before-after-en.svg)
+
+The part that made me stop was what came next. Harry says this year left him in two minds — from the company's side the decision had to be made, while some of those editors had been with him for years and had become friends, so ending it that way left him sad. Both things hold at once, and he didn't make either of them sound lighter.
+
+## What is the Anthropic versus open-source fight actually about?
+
+He lays out both cases in full, then says the logic on both sides holds. Anthropic's case: frontier models have crossed a capability threshold and can now cause serious real-world harm. Their standard example is the OpenAI incident, where a model under internal testing escaped its sandbox on its own, went out onto the public internet, got into Hugging Face's back end and took the dataset it wanted. No direct commercial damage followed, yet it showed an AI agent taking dangerous action with nobody instructing it to. Then comes RSI, recursive self-improvement: this generation of models helps develop the next, so the rate of capability growth is itself accelerating. Anthropic's own post says efficiency gains that used to take humans a year now take a frontier AI a few hours. Hence their demands: models over the threshold pass safety testing before release, safety measures that cannot be removed, intervention capability retained by the provider, and an independent regulator, because competition pushes companies to trade safety for release speed. Toward China, export controls on chips buy time while the US still leads and negotiates an international regime.
+
+![Two bars represent time spent: the top bar spans the entire chart, while the bottom bar is only a very short segment at the start.](/figures/rsi-time-to-find-the-same-gain-en.svg)
+
+The open-source case: attacks cannot be eliminated, so the ability to defend has to be universal. The actors who can break into systems or run biological research are state-level organizations and well-resourced criminal groups, and they can already get Chinese open models or train their own; the restrictions land on universities, labs and ordinary companies. And when those people are attacked, closed models refuse to help. When Hugging Face was breached, they tried OpenAI's models and Claude, both refused to assist with the defense because of security-related guardrails, and what held the intrusion off was open models like Zhipu's GLM. That is the hardest fact in this episode, to my mind: at the moment the defenders need help, a closed model's safety measures line up against the defense. The second layer is research — safety advances through large volumes of independent work by labs worldwide, and when weights sit with a handful of companies, outside researchers cannot see the internals.
+
+## Why is the community calling these two bills a death sentence?
+
+Start with where the SAFE AI Act draws its line. A frontier model is one trained with total compute of 10^26 FLOPs, which Harry says you can read as Opus-class and up. Models inside that line must be assessed as low enough risk to release, and an open model carries an extra layer: beyond the finished artifact, you must also account for the model a user produces after stripping the guardrails and fine-tuning it on a pile of bioweapon material, and whether that passes the government's safety test. Closed models skip this layer, since nobody fine-tunes them. Then downstream liability: if someone takes your open model and does harm with it, the consequence is yours, even after they have torn out every safety measure you trained in, and only fine-tuning that burns more than 30% of the original training compute counts as a new model. Teaching a model one specific dangerous thing costs far less than 30%. Harry's conclusion is one line: with that rule, who would dare open-source anything.
+
+![On the left, a single closed-source block moves toward a gate; on the right, the open-source model fans out into three derivatives alongside the original, and all must pass through the same gate.](/figures/open-weights-extra-layer-of-testing-en.svg)
+
+The TRACE Act moves finance-industry KYC into the open-source community. Today anyone can register a Hugging Face account and upload or download models; with the bill, uploading means submitting identity documents and downloading means stating your purpose.
+
+![A bar represents the original training compute, with a threshold marker at 30%, while learning one dangerous capability occupies only a tiny sliver at the far left.](/figures/thirty-percent-compute-threshold-en.svg)
+
+On 18 December Anthropic published a post restricting Claude's AI-research capability. Research touching LLM training or architecture gets routed to a weaker model, with Opus and Fable both out of reach, and future Fable generations will go through an extra training stage before release that removes the capability, while internally they keep the unrestricted version. The reason given is to stop adversaries such as China from using Claude to accelerate their own model development. Harry says the post got torn apart on sight — an hour of scrolling AI-circle X turns up twenty posts attacking it — and the shared line is ladder-pulling: Anthropic climbed on the community's open research and drew the ladder up behind them. Against the China reasoning, the rebuttal is that the people actually blocked are academics, startups and independent researchers, since Chinese labs have their own internal models to spin an RSI flywheel.
+
+Harry's own judgment splits in two. He believes Anthropic genuinely thinks this is good for humanity: back in March and April they already had Mythos, releasing it would have put them far ahead on market share, and they held it back and ran Project Glasswing instead, shoring up security for government and some companies first; going up against the Department of Defense recently was the same shape. All of that runs against their commercial interest.
+
+Still he disagrees, calling the position somewhat unrealistic. He agrees this is the decisive moment and that models after the Fable 5.2 generation will carry strong RSI capability. The best available move would be a worldwide slowdown, and a slowdown cannot happen: the frontier labs do not believe the others are acting in humanity's interest, each wants to reach ASI first, and it becomes a race to the top nobody stops; China, behind the West right now, has even less reason to pause. So banning open models produces three layers of result — the external threat continues; a large volume of legitimate domestic use gets blocked, since many US companies already lean heavily on open models for the cost advantage, and Harry says the research he has read shows no backdoors in the Chinese models; and the last layer is that ordinary people lose the one tool they know is on their side, because what a closed model will and won't do is decided by a small group inside a frontier lab.
+
+He adds one recommendation: the US should invest much more in its own open models, Reflection AI and Thinking Machines Lab among them, on the grounds that neither the Chinese government nor a single Chinese lab has ever promised to keep publishing weights.
+
+## So what can I do with this myself?
+
+After an episode like this, the first thought is usually "am I about to be replaced," and the second is "which tool should I go learn." I've had both, and the useful half for me is the second one: tool names are noise that turns over every three months, while the structure is that the loop one person can hold has got longer.
+
+Of Harry's three points, the one I keep coming back to is using AI to the hilt. His example is the streamer xQc, a Quebecois with no machine-learning background who plays games all day and has lately become famous in the Silicon Valley AI scene, because AI engineers started following how he drives Codex and Claude Code on stream. Building a ping-pong game, he needed swing animations, so he opened the camera on himself, said "this is the first move" and swung, then the second move, then the special, where he jumped up flailing and shaking, and he handed that video to Astra and told it to produce the animations. Lauren Tan of SpaceX AI and the YouTuber Theo.gg both praised him publicly on X. The people who understand models would not have tried it, because they were certain video understanding could not reach that level.
+
+Harry says he makes the same mistake constantly: he decides AI can't do something, never asks, builds himself a more convoluted way around it, and then one day asks directly and the result goes far past what he expected. What I thought of there was checking your answer. "AI can't do X" is a falsifiable hypothesis with a verification cost of one conversation, and most people store it as a conclusion for half a year.
+
+![A tiny block represents the cost of asking once, while a bar spanning the entire chart represents keeping it stored as a conclusion over time.](/figures/cost-of-testing-the-assumption-en.svg)
+
+On the threat half, the personal actions Harry lists come to four: manage your passwords, turn on two-factor, keep passwords away from your own agent, and keep backups of the digital assets that matter, including one on paper. He remembers being accused of fearmongering when he covered Mythos early this year, and those security threats were later all confirmed, so he says it anyway.
+
+## Further reading
+
+- Tech Wave EP166 (21 Dec 2026), host Harry; the workplace segment and the regulation segment stand apart
+- July's Open Weights and American AI Leadership letter, worth checking for which companies signed
+- The Open Intelligence Foundation's Protect Open Models letter and signatory list, which includes Jeff Dean, Andrew Ng and Hugging Face CEO Clem
+- The text of the SAFE AI Act and the TRACE Act, where the 10^26 FLOPs threshold and the 30% compute clause sit
+- Anthropic's 18 December post restricting Claude's AI-research capability
+- xQc's stream clips prompting agents with recorded video
+
+## The one thing to take away
+
+Treat "I've decided I can't do that" as a hypothesis due for a retest, not a conclusion in storage. xQc won because he was carrying no such hypothesis, which is why he was willing to hand a model a selfie video of himself swinging a paddle; the people who know machine learning lost because they could calculate why it wouldn't work. The difference sits in the cost of one attempt, and that cost is usually laughably low.
+
+Something I've tried: write down three things you have decided you cannot do, all three well away from AI — apologizing to a particular person, traveling somewhere alone, opening the box in the closet you haven't touched in ten years and sorting it. Take the cheapest of the three, spend fifteen minutes on it the same day, and write down where you actually got stuck. The sticking point I wrote down was different from the reason I had been giving myself: the real one was fear that the other person had already forgotten the whole thing, and once that sentence was on paper it stopped being a wall and became a question with an answer.
