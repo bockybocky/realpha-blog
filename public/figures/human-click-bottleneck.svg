@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="大量風險點從左側湧入，在中間被一個只容一點通過的人工確認閘口擋住，閘前積壓成堆，右側只流出細細一股">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text class="t" x="60" y="62" font-size="27" font-weight="700" fill="var(--ink)">風險以小時計湧進，閘口還是一次一個人點</text>
+
+  <rect x="60" y="100" width="840" height="340" rx="14" fill="var(--card)"/>
+
+  <g fill="var(--accent)">
+    <circle cx="110" cy="150" r="7"/><circle cx="145" cy="178" r="7"/><circle cx="100" cy="205" r="7"/>
+    <circle cx="160" cy="232" r="7"/><circle cx="118" cy="258" r="7"/><circle cx="152" cy="288" r="7"/>
+    <circle cx="104" cy="314" r="7"/><circle cx="148" cy="342" r="7"/><circle cx="116" cy="372" r="7"/>
+    <circle cx="200" cy="162" r="7"/><circle cx="232" cy="196" r="7"/><circle cx="196" cy="226" r="7"/>
+    <circle cx="238" cy="256" r="7"/><circle cx="204" cy="286" r="7"/><circle cx="236" cy="318" r="7"/>
+    <circle cx="198" cy="350" r="7"/><circle cx="240" cy="378" r="7"/><circle cx="268" cy="212" r="7"/>
+    <circle cx="276" cy="272" r="7"/><circle cx="270" cy="336" r="7"/>
+  </g>
+  <text class="t" x="100" y="128" font-size="19" font-weight="700" fill="var(--ink)">湧入的風險</text>
+
+  <polygon points="330,140 470,250 470,290 330,400" fill="var(--line)"/>
+  <rect x="470" y="248" width="26" height="44" rx="4" fill="var(--warn)"/>
+  <text class="t" x="483" y="228" font-size="19" font-weight="700" fill="var(--warn)" text-anchor="middle">人點確認</text>
+  <text class="t" x="483" y="328" font-size="16" fill="var(--dim)" text-anchor="middle">一次一件</text>
+
+  <line x1="520" y1="270" x2="840" y2="270" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="860,270 838,260 838,280" fill="var(--accent)"/>
+  <text class="t" x="690" y="248" font-size="16" fill="var(--dim)" text-anchor="middle">實際處理掉的</text>
+
+  <text class="t" x="480" y="508" font-size="22" font-weight="700" fill="var(--ink)" text-anchor="middle">機器跑得比較快，所以會輸</text>
+</svg>

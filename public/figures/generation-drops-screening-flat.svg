@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="生成成本的線持續下降，評選辨識力的線保持水平，兩線在右端拉開落差，下方一支指針因此從最好的產品滑向最好的提案">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+  </style>
+  <rect x="0" y="0" width="960" height="600" fill="var(--page)"/>
+  <text class="t" x="60" y="62" font-size="27" font-weight="700" fill="var(--ink)">一邊掉、一邊不動，落差決定權重往哪滑</text>
+
+  <rect x="60" y="100" width="840" height="250" rx="14" fill="var(--card)"/>
+  <polyline points="110,160 420,215 730,300" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+  <polyline points="110,165 730,165" fill="none" stroke="var(--grey)" stroke-width="5" stroke-linecap="round"/>
+  <text class="t" x="118" y="195" font-size="19" font-weight="700" fill="var(--accent)">生成成本</text>
+  <text class="t" x="118" y="146" font-size="19" font-weight="700" fill="var(--dim)">評選辨識力</text>
+  <line x1="760" y1="165" x2="760" y2="300" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 5"/>
+  <text class="t" x="776" y="240" font-size="16" fill="var(--ink)">落差</text>
+
+  <line x1="200" y1="450" x2="760" y2="450" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="620" cy="450" r="15" fill="var(--accent)"/>
+  <polyline points="430,415 600,415" fill="none" stroke="var(--accent)" stroke-width="3"/>
+  <polygon points="612,415 596,408 596,422" fill="var(--accent)"/>
+  <text class="t" x="200" y="496" font-size="19" fill="var(--dim)">最好的產品</text>
+  <text class="t" x="760" y="496" font-size="19" font-weight="700" fill="var(--ink)" text-anchor="end">最好的提案</text>
+
+  <text class="t" x="480" y="560" font-size="22" font-weight="700" fill="var(--ink)" text-anchor="middle">紙面難分高下，權重就換人</text>
+</svg>
