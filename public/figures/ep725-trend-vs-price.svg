@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="一條緩緩上升的粗線，旁邊一條劇烈起伏的線先衝到頂再跌到粗線下方，最後又回到粗線附近">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); }
+    .g { font-size:19px; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <text class="t" x="60" y="62">產業每天墊零點幾，股價繞著那條線跑</text>
+  <line x1="100" y1="440" x2="880" y2="440" stroke="var(--line)" stroke-width="2"/>
+  <path d="M 100 400 L 880 300" stroke="var(--grey)" stroke-width="5" fill="none"/>
+  <text class="g" x="700" y="348" fill="var(--dim)">產業</text>
+  <path d="M 100 398 L 200 376 L 280 300 L 360 160 L 440 250 L 520 396 L 600 418 L 680 352 L 780 326 L 880 294" stroke="var(--accent)" stroke-width="4" fill="none"/>
+  <text class="g" x="372" y="134" fill="var(--accent)">股價</text>
+  <line x1="360" y1="160" x2="360" y2="400" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 6"/>
+  <text class="b" x="378" y="198" fill="var(--accent)">先噴一倍</text>
+  <circle cx="520" cy="396" r="7" fill="var(--warn)"/>
+  <text class="b" x="504" y="430" fill="var(--warn)" text-anchor="end">跌破</text>
+  <text class="b" x="100" y="482" fill="var(--dim)">起點終點同高</text>
+</svg>

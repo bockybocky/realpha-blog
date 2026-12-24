@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="An upward price line runs above a rising trailing-stop staircase, then the final diagonal line gaps across five steps and falls to the bottom.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); }
+    .g { font-size:19px; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <text class="t" x="60" y="62">The stop climbs step by step; a gap skips several steps at once</text>
+  <g stroke="var(--grey)" stroke-width="3" fill="none">
+    <path d="M 140 400 H 260"/>
+    <path d="M 260 350 H 380"/>
+    <path d="M 380 300 H 500"/>
+    <path d="M 500 250 H 620"/>
+    <path d="M 620 210 H 740"/>
+  </g>
+  <g stroke="var(--grey)" stroke-width="2" stroke-dasharray="5 5">
+    <line x1="260" y1="400" x2="260" y2="350"/>
+    <line x1="380" y1="350" x2="380" y2="300"/>
+    <line x1="500" y1="300" x2="500" y2="250"/>
+    <line x1="620" y1="250" x2="620" y2="210"/>
+  </g>
+  <text class="g" x="140" y="438" fill="var(--dim)">Trailing stop</text>
+  <path d="M 140 360 L 240 320 L 320 280 L 420 240 L 520 200 L 620 160" stroke="var(--accent)" stroke-width="4" fill="none"/>
+  <text class="g" x="152" y="326" fill="var(--accent)">Execution price</text>
+  <circle cx="620" cy="160" r="7" fill="var(--accent)"/>
+  <circle cx="700" cy="430" r="7" fill="var(--warn)"/>
+  <path d="M 630 166 L 692 424" stroke="var(--warn)" stroke-width="4" stroke-dasharray="10 7" fill="none"/>
+  <text class="c" x="716" y="402" fill="var(--warn)">Gap</text>
+  <text class="b" x="716" y="440" fill="var(--warn)">Crosses five steps at once</text>
+</svg>
