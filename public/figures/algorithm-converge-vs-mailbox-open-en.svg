@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="On the left many lines converge to one point, and on the right an envelope emits diverging lines, contrasting reverse-engineered preference with the unknown.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); font-weight:700; }
+    .g { font-size:20px; fill:var(--ink); font-weight:700; }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); font-weight:700; }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <text class="t" x="60" y="58">Converge vs. diverge</text>
+
+  <rect x="56" y="92" width="400" height="310" rx="14" fill="var(--card)" stroke="var(--line)"/>
+  <text class="g" x="80" y="128">Reverse-engineer past likes</text>
+  <g stroke="var(--grey)" stroke-width="3" fill="none">
+    <path d="M96 180 L336 268"/>
+    <path d="M96 222 L336 268"/>
+    <path d="M96 268 L336 268"/>
+    <path d="M96 314 L336 268"/>
+    <path d="M96 356 L336 268"/>
+  </g>
+  <circle cx="348" cy="268" r="26" fill="none" stroke="var(--grey)" stroke-width="3"/>
+  <circle cx="348" cy="268" r="11" fill="var(--grey)"/>
+  <text class="b" x="80" y="382">A point already known</text>
+
+  <rect x="504" y="92" width="400" height="310" rx="14" fill="var(--card)" stroke="var(--line)"/>
+  <text class="g" x="528" y="128">Open the mailbox</text>
+  <g fill="none" stroke="var(--accent)" stroke-width="3">
+    <path d="M544 240 L544 320 L648 320 L648 240 Z"/>
+    <path d="M544 240 L596 288 L648 240"/>
+  </g>
+  <g stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M660 280 L870 176"/>
+    <path d="M660 288 L878 232"/>
+    <path d="M660 296 L880 296"/>
+    <path d="M660 304 L878 356"/>
+    <path d="M660 312 L856 396"/>
+  </g>
+  <text class="b" x="528" y="382">7,000 words, oranges included</text>
+
+  <text class="c" x="60" y="462">Surprise needs no converging first</text>
+</svg>
