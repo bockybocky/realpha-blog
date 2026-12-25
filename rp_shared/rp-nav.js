@@ -68,7 +68,7 @@
       { id: 'zhengyi', host: 'zhengyi',      name: '正義', desc: '' },
     ]},
     { id: 'learn', label: '學習', sites: [
-      { id: 'learn',  host: 'learn',         name: '學習站', desc: '' },
+      { id: 'learn',  host: 'learn',         name: '山崖書院', desc: '' },
       { id: 'piano',  host: 'piano',         name: 'Piano Quest', desc: '' }
     ]},
     { id: 'life', label: '生活', sites: [
