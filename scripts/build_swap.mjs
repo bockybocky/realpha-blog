@@ -55,6 +55,17 @@ async function main() {
 	const target = otherDistName(serving);
 	console.log(`[build_swap] 線上服務中＝${serving}／這次建到＝${target}`);
 
+	// 文筆總閘（2026-12-25）：手動發的文章也要過；不合格就不建置，線上維持上一版。
+	const gate = spawnSync(
+		'python',
+		['C:/Users/Charles/scripts/blog_auto/wenbi_gate.py', '--site', join(REPO_ROOT, 'src', 'content', 'blog')],
+		{ stdio: 'inherit', env: { ...process.env, PYTHONUTF8: '1' } },
+	);
+	if (gate.status !== 0) {
+		console.error(`[build_swap] 文筆總閘沒過（${gate.error?.message ?? `exit ${gate.status}`}）；指標檔不動，線上仍是 ${serving}/`);
+		process.exit(1);
+	}
+
 	const env = { ...process.env, BLOG_BUILD_DIR: target };
 	for (const step of steps(target)) {
 		const code = run(step, env);
