@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="兩條水平線之間張開一道很寬的縫：上面是市場利率，下面是存款實付的收益，縫裡標著差額">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t    { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .h1   { font-size:27px; font-weight:700; fill:var(--ink); }
+    .cap  { font-size:19px; font-weight:700; fill:var(--dim); }
+    .capA { font-size:19px; font-weight:700; fill:var(--accent); }
+    .big  { font-size:34px; font-weight:700; fill:var(--ink); }
+    .bigA { font-size:34px; font-weight:700; fill:var(--accent); }
+    .unit { font-size:16px; fill:var(--dim); }
+    .hint { font-size:16px; font-weight:700; fill:var(--dim); }
+    .hintA{ font-size:16px; font-weight:700; fill:var(--accent); }
+    .pct  { font-size:16px; font-weight:700; fill:var(--page); }
+    .kick { font-size:22px; font-weight:700; fill:var(--ink); }
+    .quote{ font-size:16px; fill:var(--dim); }
+  </style>
+  <rect x="0" y="0" width="960" height="580" fill="var(--page)"/>
+  <g class="t">
+    <text x="480" y="46" class="h1" text-anchor="middle">美國銀行的獲利，藏在兩條線之間</text>
+    <line x1="140" y1="170" x2="860" y2="170" stroke="var(--ink)" stroke-width="2"/>
+    <rect x="140" y="170" width="720" height="250" fill="var(--accent)" fill-opacity="0.14"/>
+    <line x1="140" y1="420" x2="860" y2="420" stroke="var(--accent)" stroke-width="2"/>
+    <text x="140" y="152" class="cap">市場利率　4.5%–5%</text>
+    <text x="140" y="446" class="capA">零售存款實付　0.4%</text>
+    <line x1="500" y1="178" x2="500" y2="412" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="5 5"/>
+    <text x="520" y="288" class="bigA">6,000 億美元</text>
+    <text x="520" y="318" class="unit">十五兆美元存款 × 這道縫</text>
+    <text x="520" y="340" class="unit">拿去養那些分行</text>
+    <text x="480" y="548" class="kick" text-anchor="middle">慣性有價錢，付錢的是存款的人</text>
+  </g>
+</svg>

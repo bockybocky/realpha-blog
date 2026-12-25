@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="左邊一個小方塊代表成本比率，中間一束放射狀的線往右散開，右邊長成一根高柱代表帳戶數">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t    { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .h1   { font-size:27px; font-weight:700; fill:var(--ink); }
+    .cap  { font-size:19px; font-weight:700; fill:var(--dim); }
+    .capA { font-size:19px; font-weight:700; fill:var(--accent); }
+    .big  { font-size:34px; font-weight:700; fill:var(--ink); }
+    .bigA { font-size:34px; font-weight:700; fill:var(--accent); }
+    .unit { font-size:16px; fill:var(--dim); }
+    .hint { font-size:16px; font-weight:700; fill:var(--dim); }
+    .hintA{ font-size:16px; font-weight:700; fill:var(--accent); }
+    .pct  { font-size:16px; font-weight:700; fill:var(--page); }
+    .kick { font-size:22px; font-weight:700; fill:var(--ink); }
+    .quote{ font-size:16px; fill:var(--dim); }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <g class="t">
+    <text x="480" y="46" class="h1" text-anchor="middle">比率要走過什麼，才會變成帳戶</text>
+    <rect x="96" y="290" width="56" height="56" rx="4" fill="var(--accent)"/>
+    <text x="124" y="274" class="capA" text-anchor="middle">成本 3%</text>
+    <text x="124" y="378" class="unit" text-anchor="middle">一個比率</text>
+    <line x1="170" y1="318" x2="560" y2="150" stroke="var(--accent)" stroke-width="1.2"/>
+    <line x1="170" y1="318" x2="560" y2="200" stroke="var(--accent)" stroke-width="1.2"/>
+    <line x1="170" y1="318" x2="560" y2="250" stroke="var(--accent)" stroke-width="1.2"/>
+    <line x1="170" y1="318" x2="560" y2="300" stroke="var(--accent)" stroke-width="1.2"/>
+    <line x1="170" y1="318" x2="560" y2="350" stroke="var(--accent)" stroke-width="1.2"/>
+    <line x1="170" y1="318" x2="560" y2="400" stroke="var(--accent)" stroke-width="1.2"/>
+    <line x1="170" y1="318" x2="560" y2="450" stroke="var(--accent)" stroke-width="1.2"/>
+    <text x="360" y="120" class="cap" text-anchor="middle">每天 1,500 萬次推播</text>
+    <text x="250" y="486" class="unit" text-anchor="middle">別家 15%／日</text>
+    <text x="470" y="486" class="unit" text-anchor="middle">10% → 5%</text>
+    <rect x="640" y="150" width="190" height="310" rx="3" fill="var(--accent)"/>
+    <text x="735" y="128" class="capA" text-anchor="middle">主要帳戶</text>
+    <line x1="80" y1="460" x2="880" y2="460" stroke="var(--ink)" stroke-width="1.5"/>
+    <text x="480" y="536" class="kick" text-anchor="middle">沒有人每天去搬，比率就只是比率</text>
+  </g>
+</svg>
