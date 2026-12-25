@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="左右兩格，同一條高高的固定成本虛線不動，左格的客流柱子超過它、右格的客流柱子掉到它下面">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+  </style>
+  <rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+  <text x="60" y="62" font-size="27" fill="var(--ink)">同一組固定成本，景氣兩邊意思相反</text>
+
+  <rect x="60" y="100" width="390" height="330" rx="10" fill="var(--card)"/>
+  <rect x="510" y="100" width="390" height="330" rx="10" fill="var(--card)"/>
+
+  <rect x="150" y="190" width="120" height="200" fill="var(--accent)"/>
+  <rect x="600" y="330" width="120" height="60" fill="var(--grey)"/>
+
+  <line x1="90" y1="230" x2="420" y2="230" stroke="var(--ink)" stroke-width="3" stroke-dasharray="10 8"/>
+  <line x1="540" y1="230" x2="870" y2="230" stroke="var(--ink)" stroke-width="3" stroke-dasharray="10 8"/>
+  <line x1="90" y1="390" x2="420" y2="390" stroke="var(--line)" stroke-width="3"/>
+  <line x1="540" y1="390" x2="870" y2="390" stroke="var(--line)" stroke-width="3"/>
+
+  <text x="90" y="220" font-size="16" fill="var(--dim)">固定成本：283 座位・兩層樓・兩間廚房</text>
+  <text x="540" y="220" font-size="16" fill="var(--dim)">固定成本：一模一樣，不會縮</text>
+  <text x="150" y="420" font-size="19" fill="var(--ink)">繁榮期的客流</text>
+  <text x="600" y="420" font-size="19" fill="var(--ink)">衰退期的客流</text>
+  <text x="285" y="175" font-size="20" fill="var(--accent)">產能</text>
+  <text x="735" y="355" font-size="20" fill="var(--warn)">帳單</text>
+
+  <text x="60" y="495" font-size="22" fill="var(--ink)">跨過那條線叫產能，跌到線下就只剩帳單</text>
+</svg>
