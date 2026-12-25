@@ -9,6 +9,7 @@ import rehypeInArticleAds from './src/lib/rehype-in-article-ads.mjs';
 import { blogSlugOfPath } from './src/lib/indexing.mjs';
 import { noindexSlugsFromDisk } from './scripts/notes_index.mjs';
 import { buildDistName } from './scripts/dist_dir.mjs';
+import { linkAudio } from './scripts/link_audio.mjs';
 
 const notesSlugs = noindexSlugsFromDisk();
 
@@ -90,6 +91,8 @@ export default defineConfig({
 	// 離線頁是 service worker 的備用頁，不給搜尋引擎（2026-09-15 PWA）
 	// 節目心得頁不進 sitemap-index／sitemap-0（2026-09-22 索引範圍）；判定讀 frontmatter kind／tags，規則在 src/lib/indexing.mjs
 	integrations: [
+		// 2026-12-25 音檔用硬連結放進輸出資料夾，不再每次多複製 8.5GB
+		linkAudio(),
 		mdx(),
 		sitemap({
 			filter: (page) => {
