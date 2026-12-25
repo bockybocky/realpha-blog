@@ -96,8 +96,6 @@ const popular = readPopular()
 			</p>
 		</section>
 
-		<HomeVideos locale={locale} />
-
 		<section class="home-latest" aria-labelledby="latest-title">
 			<div class="home-topic-head">
 				<h2 id="latest-title">{t.latest}</h2>
@@ -107,6 +105,8 @@ const popular = readPopular()
 			</div>
 			<p class="home-more"><a href={withLocale(locale, '/blog/')}>{t.more}</a></p>
 		</section>
+
+		<HomeVideos locale={locale} />
 
 		<AdSlot slot="display" locale={locale} />
 
@@ -215,6 +215,9 @@ const popular = readPopular()
 	}
 
 	.home-latest { padding: 1.5rem 0 clamp(2rem, 5vw, 3rem); }
+	/* 2026-12-26 Charles「最新的文章先放出來、要吸引人來看」：最新一篇放大當頭條 */
+	@media (min-width: 720px) { .home-latest .home-grid > :first-child { grid-column: span 2; } }
+	.home-latest .home-grid > :first-child :is(h2, h3) { font-size: 1.35em; }
 
 	.home-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
 	.home-more { margin: 1.25rem 0 0; text-align: right; }
