@@ -8,7 +8,6 @@ import AdSlot from './AdSlot.astro';
 import HomeVideos from './HomeVideos.astro';
 import PostCard from './PostCard.astro';
 import { getCatalog, type Post } from '../lib/catalog';
-import { isNotesKind } from '../lib/indexing.mjs';
 import { readPopular, viewsOf } from '../lib/popular';
 import { withLocale, type Locale } from '../lib/site';
 import { existsSync, readFileSync } from 'node:fs';
@@ -66,7 +65,8 @@ const taglineAudio = zh && existsSync(join(process.cwd(), 'public', 'brand', 'ta
 
 // 2026-09-15 Charles「首頁這不就重複了」：分類分頁籤與導覽列三類重複，拿掉；首頁只列最新 12 篇
 // 2026-09-23 AdSense 審核：首頁只放原創文與週報，節目心得（kind: podcast-notes）不上首頁，仍在文章列表與分類頁
-const own = cat.posts.filter((p) => !isNotesKind(p.data.kind));
+// 2026-12-26 Charles「我不要申請GOOGLE廣告了」：首頁放全部最新文章（含節目心得）；廣告總開關 src/data/ads.json 已關
+const own = cat.posts;
 const latest = own.slice(0, 12);
 
 const bySlug = new Map(own.map((p) => [p.data.slug, p]));
