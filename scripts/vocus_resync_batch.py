@@ -43,6 +43,9 @@ def main():
         meta = ids.get(slug)
         if not meta:
             result = 'skip:沒有方格子編號'
+        elif meta.get('no_sync'):
+            # 對照表標「不同步」的（例如刻意寫成短版引流文），整篇覆蓋會毀掉它，一律不碰
+            result = 'skip:對照表標不同步'
         else:
             try:
                 st = status_of(meta['articleId'], tok)
