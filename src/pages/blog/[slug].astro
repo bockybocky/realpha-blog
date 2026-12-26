@@ -6,6 +6,7 @@ import AudioPlayer from '../../components/AudioPlayer.astro';
 import { resolveAudio } from '../../lib/audio';
 import Comments from '../../components/Comments.astro';
 import RelatedPosts from '../../components/RelatedPosts.astro';
+import NextPost from '../../components/NextPost.astro';
 import VocusLink from '../../components/VocusLink.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { coverAlt, readingMinutes, relatedPosts } from '../../lib/article-extras';
@@ -146,6 +147,7 @@ const views = viewsOf('zh-TW', post.data.slug);
 		</article>
 		<VocusLink slug={post.data.slug} />
 		{showAds && <AdSlot slot="multiplex" locale={locale} />}
+		<NextPost post={post} posts={posts} locale={locale} />
 		<RelatedPosts posts={related} locale={locale} />
 		<Comments path={path} locale={locale} />
 		{showAds && <AdPush />}

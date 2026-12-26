@@ -31,7 +31,7 @@ const t = zh
 			sub: '用 AI 做投資研究的實作筆記：工具、驗證、做錯的地方都攤開來。每篇文章最後，都留一件你今天就能帶走的小事。',
 			latest: '最新文章',
 			more: '看更多 →',
-			popular: '熱門文章',
+			popular: '近 30 天最多人看',
 			posts: '文章總數',
 			today: '今日瀏覽',
 			total: '總瀏覽',
@@ -43,7 +43,7 @@ const t = zh
 			sub: 'Hands-on notes on investment research with AI: the tools, the checks and the misses, all shown. Every post ends with one small thing you can take with you today.',
 			latest: 'Latest posts',
 			more: 'See more →',
-			popular: 'Popular',
+			popular: 'Most read (30 days)',
 			posts: 'Posts',
 			today: 'Today',
 			total: 'Total views',
@@ -106,10 +106,6 @@ const popular = readPopular()
 			<p class="home-more"><a href={withLocale(locale, '/blog/')}>{t.more}</a></p>
 		</section>
 
-		<HomeVideos locale={locale} />
-
-		<AdSlot slot="display" locale={locale} />
-
 		{popular.length > 0 && (
 			<section class="home-topic" aria-labelledby="popular-title">
 				<div class="home-topic-head">
@@ -120,6 +116,10 @@ const popular = readPopular()
 				</div>
 			</section>
 		)}
+
+		<HomeVideos locale={locale} />
+
+		<AdSlot slot="display" locale={locale} />
 
 		<AdSlot slot="multiplex" locale={locale} />
 		<AdPush />

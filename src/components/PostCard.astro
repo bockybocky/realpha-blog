@@ -28,6 +28,7 @@ const viewsText = views && views > 0 ? (locale === 'zh-TW' ? `瀏覽 ${views.toL
 	)}
 	<div class="meta">
 		<time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate, locale)}</time>
+		<span class="new-badge" data-new-since={data.pubDate.toISOString()} hidden>{locale === 'zh-TW' ? '新' : 'New'}</span>
 		{hasAudio && <span class="audio-badge" title={locale === 'zh-TW' ? '可收聽' : 'Audio available'}>🎧</span>}
 		{label && <span>{label}</span>}
 		{viewsText && <span class="views">{viewsText}</span>}
@@ -36,7 +37,18 @@ const viewsText = views && views > 0 ? (locale === 'zh-TW' ? `瀏覽 ${views.toL
 	<p class="post-card-desc">{data.description}</p>
 </a>
 
+<script>
+	// 「新」標籤（2026-12-26 Charles）：在讀者瀏覽器用當下時間判斷，發布 3 天內才顯示，不會因網站久沒重建而一直掛著
+	const NEW_MS = 3 * 24 * 3600 * 1000;
+	for (const el of document.querySelectorAll<HTMLElement>('[data-new-since]')) {
+		const t = Date.parse(el.dataset.newSince || '');
+		if (Number.isFinite(t) && Date.now() - t < NEW_MS) el.hidden = false;
+	}
+</script>
+
 <style>
+	.new-badge { background: #d6336c; color: #fff; font-weight: 700; font-size: 0.75em; padding: 0.05em 0.5em; border-radius: 999px; }
+	.new-badge[hidden] { display: none; }
 	.entry.has-cover { padding-top: 0; }
 	.entry-cover {
 		margin: 0 -1.25rem 0.25rem;

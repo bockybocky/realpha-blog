@@ -1,0 +1,51 @@
+---
+// 讀完接下一篇（2026-12-26 Charles「要吸引人來看」第 5 項）：同語言文章依發布日排，給「較新一篇」與「較早一篇」兩張卡。
+import { formatDate, type Locale } from '../lib/site';
+
+type P = { data: { slug: string; title: string; description: string; pubDate: Date; cover?: string } };
+interface Props {
+	post: P;
+	posts: P[];
+	locale: Locale;
+}
+
+const { post, posts, locale } = Astro.props;
+const zh = locale !== 'en';
+const prefix = zh ? '' : '/en';
+const sorted = [...posts].sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const i = sorted.findIndex((p) => p.data.slug === post.data.slug);
+const newer = i > 0 ? sorted[i - 1] : null;
+const older = i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : null;
+const items = [
+	newer && { p: newer, tag: zh ? '下一篇（較新）' : 'Next (newer)' },
+	older && { p: older, tag: zh ? '上一篇（較早）' : 'Previous (older)' },
+].filter(Boolean) as { p: P; tag: string }[];
+---
+
+{items.length > 0 && (
+	<nav class="next-post" aria-label={zh ? '接著讀' : 'Read next'} data-pagefind-ignore>
+		{items.map(({ p, tag }) => (
+			<a class="entry" href={`${prefix}/blog/${p.data.slug}/`}>
+				<div class="meta"><span class="next-tag">{tag}</span><time datetime={p.data.pubDate.toISOString()}>{formatDate(p.data.pubDate, locale)}</time></div>
+				<h3>{p.data.title}</h3>
+				<p>{p.data.description}</p>
+			</a>
+		))}
+	</nav>
+)}
+
+<style>
+	.next-post {
+		display: grid;
+		gap: 1rem;
+		margin-top: 2.5rem;
+	}
+	@media (min-width: 720px) { .next-post { grid-template-columns: 1fr 1fr; } }
+	.next-post .entry p {
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	.next-tag { font-weight: 700; color: var(--accent, currentColor); }
+</style>

@@ -6,6 +6,7 @@ import AudioPlayer from '../../../components/AudioPlayer.astro';
 import { resolveAudio } from '../../../lib/audio';
 import Comments from '../../../components/Comments.astro';
 import RelatedPosts from '../../../components/RelatedPosts.astro';
+import NextPost from '../../../components/NextPost.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import SubstackLink from '../../../components/SubstackLink.astro';
 import { coverAlt, readingMinutes, relatedPosts } from '../../../lib/article-extras';
@@ -142,6 +143,7 @@ const views = viewsOf('en', post.data.slug);
 		</article>
 		<SubstackLink slug={post.data.slug} />
 		{showAds && <AdSlot slot="multiplex" locale={locale} />}
+		<NextPost post={post} posts={posts} locale={locale} />
 		<RelatedPosts posts={related} locale={locale} />
 		<Comments path={path} locale={locale} />
 		{showAds && <AdPush />}
