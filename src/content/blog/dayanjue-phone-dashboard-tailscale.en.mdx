@@ -92,4 +92,18 @@ The code and all three patch releases are on GitHub at bockybocky/dayanjue, and 
 
 **After you fix something, walk through it again the way it's really used.** A fix is designed around the situation you imagined, and real use is often different.
 
-This week, pick one thing you've "fixed" lately, whether it's code, a setting at home or a revised form, and run through it the way it's normally used: open it on a phone, sign in with a different account, or ask someone at home to use it the way they usually would. Check whether it really behaves the way you think it does.
+Looking back at the Sima Qian line from the opening, let's read it piece by piece.
+
+**"智者千慮"** (the wise think a thousand times): even a clever person who thinks something over again and again. "慮" means to consider or plan; "a thousand" doesn't mean exactly a thousand, just very many times.
+
+**"必有一失"** (there is bound to be one miss): something will still slip through. "失" means a slip or an oversight.
+
+**"愚者千慮"** (the foolish think a thousand times): an ordinary person thinks it over many times too.
+
+**"必有一得"** (there is bound to be one gain): somewhere in there, one thing turns out right. "得" means a gain, something that hits the mark.
+
+The line comes from the *Records of the Grand Historian* by Sima Qian, written in the Western Han dynasty, in the biography of Han Xin. After Han Xin defeated the state of Zhao, he captured Zhao's strategist Li Zuoche. Instead of executing him, Han Xin treated him as a teacher and asked how to deal with Yan and Qi next. Li first declined, saying a defeated general has no standing to talk about courage, and then opened with this line: even the wise miss something after all their thinking, and a fool like me, thinking it over many times, might land on one useful point. Only then did he give his advice.
+
+Brought back to this article, both halves of the line came true. The afternoon the features were done, I asked another AI to act as a red team, and it found three real holes: another site could send messages under my identity, the stop button could kill the wrong program, and the startup message printed the passcode into the log. I fixed all three, the tests went from 54 to 60 and all passed, and a little after 4 p.m. I pushed the new version to both computers and considered it finished. That was the wise man's thousand thoughts. Then the very first sentence I typed on my iPhone was blocked, three tries in a row, because the no-referrer setting I'd added earlier made the browser send the origin as null, even for requests back to my own site. That was the one miss. What caught it wasn't a smarter script but me pressing send once on a real phone, the plainest, least clever thing to do, and that was the one gain. Scripts fill in the origin by themselves, so no matter how carefully I'd thought, they could only test the cases I had already imagined.
+
+Putting this article's insight to work: take the claim "after you fix something, walk through it again the way it's really used," hold it up against your own work, and say the first connection that comes to mind. For most people it's "test the code again after changing it." Once you've said it, ban it, and push yourself to find four different connections, marking each one "strong" or "weak." For example: read the report you wrote for your manager on the phone they usually check email with; have a new colleague follow the revised leave-request process exactly as written; connect to the home network you reconfigured from a guest's phone; run the Excel formula you fixed on last month's real data. Then switch to a single keyword, "origin." Your first reaction is probably "where the data came from," so ban that too and push for a second reaction, the way the Referer header did for me, and see whether it turns up a spot you hadn't noticed that could quietly lock you out of your own work.

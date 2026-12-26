@@ -111,4 +111,18 @@ Xiaotian closes with a principle I agree with. Software used to lag hardware, so
 
 When your computer is slow at AI, find out which part is slow before deciding whether to replace the machine.
 
-Something I have tried myself: tonight, run the AI job you use most, write the seconds and the model's parameter count on a sticky note, and put it on the edge of your screen. Next time you are about to click the cart, look at the note first and write down how many seconds you think the new machine would take. After you buy, measure again. Put the two numbers side by side and you will know exactly what the money bought.
+Let's go back to the Du Fu lines from the opening and read them piece by piece.
+
+**"隨風"** (following the wind): the rain doesn't force its way in; it arrives riding the wind.
+
+**"潛入夜"** (slipping into the night): 潛 means to enter quietly, unnoticed. The rain comes down under cover of night, and no one sees it.
+
+**"潤物"** (moistening all things): 潤 means to soak, to nourish. The rain soaks everything on the ground through.
+
+**"細無聲"** (fine and soundless): it falls fine and steady, without a sound. The work gets done, and nobody hears it being done.
+
+These lines come from Du Fu's "Joyful Rain on a Spring Night," a Tang dynasty poem written around 761. The two lines before them are "好雨知時節，當春乃發生": good rain knows its season, and it comes when spring arrives. The whole poem is about a spring rain that comes at just the right time, and the "joyful" in the title is the poet's delight at seeing it.
+
+Where these lines meet this article is in how the ANE works. Xiaotian's entry-level Mac mini didn't get a single new part. He just quietly handed part of the computation to a chip most people never look at when buying a computer, and indexing a four-minute video dropped from 127 seconds to 70. The second demo fits "slipping into the night" even better: the GPU was busy with something else, the GPU-reliant setups slowed down, and setup D, which gave the ANE the most work, was unaffected and came out ahead. It didn't fight anyone for resources. The CPU and GPU were freed up for other work, and all you notice is that the computer feels smoother. Good rain also picks its season: the ANE-related pull requests Xiaotian counted went from 134 in March to 421 in August, so this chip is only now meeting its spring. The flip side: on my Windows machine, a base-size model finishes a four-minute video in under ten seconds, so for me that rain isn't essential yet. The day I switch to a big model for better accuracy, it becomes the price of entry.
+
+Putting this article's insight to work: take the article's keyword, "ANE," grab three nouns at random, say "rice cooker," "mail carrier," and "subway," and describe it only in terms of "how it's like this, how it's not." It's like a rice cooker because you press the button and it finishes quietly in the corner without anyone watching; it's unlike one because a rice cooker cooks any rice, while the ANE only takes specific steps, and the model has to be rearranged into the shape it handles well. It's like a mail carrier because it follows its own route no matter how jammed the GPU road is; it's unlike one because a mail carrier delivers any parcel, while the ANE slows down when you give it too much, the way Xiaotian's D ran slower than C. It's like a subway because it has its own track, so it stays on time while everyone else is stuck in traffic; it's unlike one because once a subway is built everyone rides it, while the ANE only gets used when someone writes software for it, which is why the NPU in most Windows machines sits idle. Once you have all three pairs, put the spec sheet away, read the six sentences to a friend who doesn't know computers, and see whether they can tell you how the ANE differs from a GPU.

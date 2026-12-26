@@ -107,4 +107,18 @@ Three: add one new thing at a time. I added shot cutting, frame pinning, interpo
 
 **Add only one new thing at a time, so when something breaks you know which one it was.**
 
-That's also what the film is about: Mio practices a little more each day. She never rebuilds her whole routine in one go. The same works off-screen. If you want to tweak a dish you cook often, change just one seasoning. If you want to adjust your morning, get up only ten minutes earlier. Jot down one line, "what I changed and what happened," and after a week you'll know exactly which change made the difference.
+Looking back at the Luo Dajing quote from the opening, let's read it one line at a time.
+
+**"一日一錢"** (one coin a day): one coin taken each day. A *qian* was the smallest copper coin of the time, so small that hardly anyone would notice it missing.
+
+**"千日千錢"** (a thousand days, a thousand coins): after a thousand days, it adds up to a thousand coins. The daily amount never changes. Only the count of days keeps growing.
+
+**"繩鋸木斷"** (a rope saws through wood): pull a rope back and forth long enough and the wood will snap. A rope is soft and was never meant to be a saw.
+
+**"水滴石穿"** (dripping water bores through stone): drop after drop on the same spot will wear a hole through rock.
+
+These lines come from *Helin Yulu* (Jade Dew from Crane Forest), a book of notes by Luo Dajing of the Southern Song dynasty. The passage tells a story about Zhang Guaiya (Zhang Yong) of the Northern Song, from when he was magistrate of Chongyang county. A minor clerk took a single coin from the treasury, and Zhang had him flogged. The clerk protested that one coin was nothing, so Zhang wrote these lines as his verdict. The original point was that a small theft repeated every day grows into a serious crime, so even one coin can't be let go.
+
+Where the quote meets this experiment is in how small things pile up. On the good side, Mio never rebuilt her whole routine. She just practiced a little more each day, and on day 30 her turn finally held steady. On the bad side, I added four things at once: multiple shots in one clip, pinned keyframes, frame interpolation, and a swapped text model. None of them looked big alone, but stacked together I couldn't tell which one was at fault. In the second run I wired the pinned photos into the wrong stage and burned 3.09 compute units, and the old fallback rule pinned the blame on the community text model, which had done nothing wrong. The four runs cost 13.20 compute units in total, and three of them failed. One coin or one new component looks harmless alone. You only see the cost once enough of them have piled up.
+
+Putting this article's insight to work: draw three columns on a sheet of paper and label them "one change at a time," "my work," and "my family." For the next half hour, every thought that comes to mind has to go into one of the columns, with a short note on why it belongs there. Say you think, "This month we changed three things in the reporting process at once, and now the month-end numbers don't match." That goes under work, because it has the same shape as my four changes at once with no way to tell what to blame. Or you think, "My kid switched tutoring centers and bedtimes at the same time, and their grades changed but nobody can say why." That goes under family, for the same reason: too much changed together. Any thought that doesn't fit a column goes off to the side, and once three thoughts are sitting there, you stop. Over that half hour, notice how fast you start spotting the "changed too much at once, can't find the culprit" shape in other parts of your life.

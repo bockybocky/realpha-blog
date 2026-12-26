@@ -111,4 +111,18 @@ You don't need to be a programmer. The questions don't require reading code, onl
 
 What I took from this: when AI tells me something, it should come with a source, and I only really know the parts I can check.
 
-Next time you're about to install a small tool you don't know, you could try what I did. Paste its link into an AI and ask one question: "Which external addresses does it connect to? Is each one on by default? Give the file name and line number for each." Copy the addresses it lists onto a sticky note, pick one, open the source and check it yourself, and write "right" or "wrong" next to it. Pasting the link counts as done; checking an answer is a bonus. The same question works on your phone: next time an app asks for a permission, ask what it wants that permission for.
+Looking back at the opening line, let's read it one piece at a time.
+
+**「視其所以」** (Look at what he does): 視 means "to look," and 所以 is what a person uses or does. First, look at what someone actually does.
+
+**「觀其所由」** (Observe the path he takes): 觀 is a closer kind of looking than 視, and 由 is the road something passes along. Next, watch how they do it and which route they take.
+
+**「察其所安」** (Examine where he rests content): 察 goes deeper still, and 安 is where the heart settles. Finally, see what state they settle into once it's done, where they feel at ease.
+
+**「人焉廋哉？人焉廋哉？」** (How can a person hide? How can a person hide?): 焉 means "where" or "how," and 廋 means "to conceal." Look at someone this way, and where could they possibly hide?
+
+The line comes from the Analects, in the chapter "Wei Zheng" (On Governance). These are words of Confucius from the late Spring and Autumn period, written down by his disciples and their students. The full passage opens with "The Master said," and it's about seeing a person clearly: listening to what they say isn't enough; you watch what they do, how they do it, and where they come to rest.
+
+Put owldrop under that lens and all three layers fit. "What it does": it receives files, sends files, and reports usage data, with `Telemetry: true` written right in `main.go`. "The path it takes": the documentation says LAN mode is open only to your tailnet, but the code binds to `0.0.0.0` and listens on every network card. "Where it rests": by default it listens only on `127.0.0.1`, and with the version left as `dev`, auto-update never starts. Confucius was looking at people; I was looking at 41 Go files, about 280KB of source. The AI read it all in five minutes, but nothing was truly unable to hide until I picked three claims and checked them myself by file name and line number. Those two old Linux binaries sitting unused in the project, one 21.6MB and one 14.8MB, only came to light because I asked question six.
+
+Putting this article's insight to work: pick an animal for each of this article's four key ideas and say what makes them alike. "File name and line number" could be a honeybee's waggle dance: it doesn't just say "there are flowers over there," it gives direction and distance, so the others can fly out and find them. "Telemetry on by default" could be a migrating bird with a band on its leg, logged at every station it passes without ever noticing. "Binding to 0.0.0.0" could be a dog lying at a café door, wagging its tail at anyone who walks up. "Building it yourself" could be a hen that only sits on eggs she watched herself lay. Once all four are written, pick one and ask: does this animal have some habit that owldrop might share, one I didn't think to ask about this time?

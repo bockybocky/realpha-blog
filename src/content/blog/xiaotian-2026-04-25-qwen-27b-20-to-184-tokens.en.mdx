@@ -137,4 +137,18 @@ Xiaotian says he treats his card as an asset, and that the 4090 he bought last y
 
 **When something is slow, find the stage where it's stuck before you spend money.** His card was slow at moving data, mine was slow because the model didn't fit. Both called "slow," with fixes more than ten times apart.
 
-Something to try today: pick one everyday thing that feels too slow, like getting out the door in the morning, cooking dinner or answering a hard email. Break it into three to five stages and estimate the minutes for each. Look at the longest one and ask whether you're doing something or waiting. If it's waiting, find a way to remove the wait before you think about buying a faster tool.
+Looking back at the opening quote, let's read it one phrase at a time.
+
+**"其用戰也勝"** (when you go to war, what you want is victory): once troops are actually committed, the point is to win. "用戰" means putting an army to use in battle.
+
+**"久則鈍兵挫銳"** (drag it out and the weapons dull, the edge is blunted): a long campaign wears down the blades and the troops' fighting spirit. "鈍" is a dull edge, "挫" is to be worn down, and "銳" is that sharp drive.
+
+**"故兵貴勝"** (so in war, what is prized is winning): "貴" here means to value or prize.
+
+**"不貴久"** (not lasting long): a drawn-out war isn't worth it, however well it's fought.
+
+These lines come from the "Waging War" chapter of *The Art of War*, traditionally attributed to Sun Tzu of the Spring and Autumn period. The chapter is about what war costs: an army in the field burns "a thousand pieces of gold" a day, and the lines around this one warn that a long siege exhausts your strength and a long campaign empties the treasury. Better to be quick than to drag it out.
+
+Put back into this article, "the weapons dull, the edge is blunted" is exactly the scene Xiaotian described: the model puts out 20 tokens a second, you ask it to write code, and by the time it has typed the function name you've lost patience and decided to write it yourself. Wait long enough and the will to use it wears away. Sun Tzu wanted speed, but his speed meant knowing where the money goes, not throwing in more troops. Xiaotian did the same. He didn't buy a second card first. He went stage by stage: quantization fixed data movement, 20 to 48; MTP filled the GPU's idle time, up to 108; DFlash fixed wasted guesses, averaging 141 and peaking at 184. The second card came in last, and a single request only reached 114.5 on it. Its real value was running many requests at once. My 8GB card makes the point even more plainly: switching to 35B-A3B took me from 1.8 to 23 without spending anything. Speed comes from finding the stuck stage, and spending money comes last.
+
+Putting this article's insight to work: using the two words "bottleneck" and "doesn't fit," write a newspaper headline of no more than twelve words for the story of my old 8GB card. It should carry information (a reader can tell it's about speed), pull people in (a number or a contrast) and leave a little suspense (so they want to know what was actually changed). Then take the words "moving data" and "sitting idle" and write another for the first two cuts on Xiaotian's 4090, from 20 to 108 tokens a second. Put the two side by side. If a headline makes you think "well, of course, that's how it should be," you got it right.

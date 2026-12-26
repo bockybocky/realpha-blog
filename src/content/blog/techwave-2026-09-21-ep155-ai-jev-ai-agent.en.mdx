@@ -130,6 +130,18 @@ When I hear about something new, I ask three things. Which existing road does it
 
 A judgment needs a confidence level attached before you can check it later. Jev's 47% reminded me that when I make a call, I usually just say "yes" or "no," so looking back later, I can't tell whether I got lucky or read it right.
 
-One thing I tried: each day, pick three small things that will be settled soon, and write a percentage for each. For example, "this meeting ends on time, 60%," "it rains tonight, 30%," "they reply to that email today, 80%." Check the answers the next day. After two weeks, pull out every entry you marked 80% and see whether eight out of ten came true. The first time I counted, my 80% calls had come true only half the time. Now my hand pauses every time I'm about to write a number.
+Let's go back to the opening quote and read it one phrase at a time.
+
+**"方以類聚"** (Affairs gather by kind): 方 is usually read as "matters" or "directions," and 類 means "of the same sort." Things cluster with their own kind.
+
+**"物以群分"** (Things divide by group): 群 is a group, 分 is to separate. All things sort themselves into groups.
+
+**"吉凶生矣"** (and so good and bad fortune arise): 吉凶 is good and bad outcomes, 生 is "to arise," and 矣 is a sentence-final particle, a bit like "and there you have it." Once things are sorted, good and bad outcomes follow.
+
+The line comes from the first chapter of the *Xici* commentary, Part One, in the *Book of Changes* (pre-Qin China). Just before it comes "Heaven is high, Earth is low, and so Qian and Kun are fixed," and the passage works through high and low, motion and stillness, firm and yielding, describing a world that already has its order and distinctions. Right after it comes "In heaven they form images, on earth they form shapes, and change becomes visible."
+
+Where this line meets the episode is that Jev is basically a machine for "things divide by group." A customer writes "I'd like to know where my package is," and it lands in the logistics bin at 92%. Five thousand résumés get cut to two hundred before a big model reads any of them closely. Sort correctly and everyone downstream saves effort. Sort wrong and "good and bad fortune arise" becomes literal: that payment reminder one day past its deadline goes into the not-urgent bin and the grace window is gone, or it goes into the most-urgent bin and there's still a chance. Jev wouldn't call that email 100%. It said 47%, which amounts to admitting this category doesn't cluster neatly. Sorting decides outcomes, so it has to come with a confidence level.
 
 ![Two rows of ten dots each: the top row shows how many should come true when you write 80%, with eight filled and two hollow; the bottom row shows how many actually came true, with only five filled, three fewer than the top row.](/figures/eighty-percent-calibration-check-en.svg)
+
+Putting this article's insight to work: take five keywords from this piece, "one pass," "47%," "zero hallucination," "model routing," and "calibrated decision," pair them two at a time, and ask the same question of every pair: can A make B more appealing? Take "47% × model routing." If the router sees only 47%, it hands that payment email to the big model. If it sees 92%, it handles the email itself. Routing stops being about how hard a task is and becomes about how sure the router is, which already sounds more trustworthy than the auto-picker OpenAI got yelled at for. Then try "one pass × calibrated decision." Being 200 times faster doesn't keep Qwen 4B out on its own, but "200 times faster and honest about its confidence" is the part rivals find hard to copy. Work through all ten pairs, give each a one-line reason, and circle the pair that adds the most. Then ask whether TypeSafe's launch post would have landed harder leading with that one pair instead of listing zero hallucination, 200× and 400× side by side.

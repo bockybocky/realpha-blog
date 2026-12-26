@@ -152,4 +152,18 @@ These days, before I hook up any new cloud model, I ask three things: does it tr
 
 The biggest thing I took away from all this: a cloud provider's "0-day retention" is a promise, and promises have expiry dates.
 
-Here's what I do. Tonight, open your AI assistant's config file and, next to the model line, write down three things: the provider, how many days it keeps your data, and the date that promise runs until. If you can't find one, write "docs don't say." On the 1st of next month, open it again and compare; if a date has changed, look it up again. If you want to try it, the first pass takes about five minutes.
+Let's go back to the opening quote and read it one line at a time.
+
+**"君不密則失臣"** (If the ruler is not discreet, he loses his ministers): 密 means keeping things close, not letting words leak. A ruler who can't hold his tongue exposes the people advising him, and he loses them.
+
+**"臣不密則失身"** (If the minister is not discreet, he loses himself): a minister who can't keep a confidence pays with his own position, even his life. 身 means one's own person.
+
+**"幾事不密則害成"** (If delicate matters are not kept secret, what could have succeeded is harmed): 幾 is the faint first stage of something, while it is still taking shape. If a plan leaks while it's still a seed, a plan that would have worked gets ruined.
+
+**"是以君子慎密而不出也"** (Therefore the cultivated person is careful and discreet, and does not let things out): a wise person guards their words and keeps inside what belongs inside.
+
+The passage comes from the *Xici* commentary (Part I) of the *Book of Changes*. In it Confucius explains the first line of the Jie (Limitation) hexagram, "不出戶庭，無咎": not going out past the courtyard gate, there is no blame. He reads it as advice about speech. Just before this passage he says "亂之所生也，則言語以為階": disorder is born, and words are the steps it climbs.
+
+"Not going out past the courtyard gate" is exactly where I ended up. I started by asking which provider was safer. Then I found the asterisk next to DeepSeek's four "0 days" rows: the agreement only ran to October 31, which left 28 days counting from October 3. On OpenRouter, 31 providers sell the same V4.1 Flash and 25 of them carry the zero-retention tag, but DeepSeek's own endpoint isn't one of them, and its own policy doesn't say how long API content is kept. However clean the promise reads, once I hit send, the data has already left the courtyard. So company documents go only to Qwen running on the Black Apple at home, inside the gate, and only everyday work goes to the cloud. In today's terms, Confucius's "careful and does not let things out" means deciding first which words never leave the house, and only then asking whether the people outside can keep them.
+
+Putting this article's insight to work: pick five key terms from this piece: "0-day retention," "expiry date," "zero-retention list," "cache reads," and "secrets stay home." Then look for one that can fit inside another as a part, so that once it's installed the second one does something new. The combination I tried was putting "expiry date" into "zero-retention list." OpenRouter's list has one column, zero retention or not. I added a second column for the date each promise runs until, filled it in for all 25 providers, and wrote "docs don't say" wherever I couldn't find one. With that column, the `"zdr": true` setting in a request stops being a simple switch and becomes a list that expires and needs checking again. You could try another pair, such as putting "cache reads" into "secrets stay home." A typical request is 99% cache reads, which means the whole conversation gets resent every turn, so what needs to stay local isn't just the one secret sentence but every conversation that contains it. Five terms make ten possible pairs. Pick one that fits and gives you a new use once it's in place, and write it down as a one-line rule you'll actually follow.

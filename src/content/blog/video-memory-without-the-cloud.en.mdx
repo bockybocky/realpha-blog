@@ -81,6 +81,20 @@ This little project is one data point: the same feature, in a version where noth
 
 What stayed with me was the moment I opened the source: the local-mode client was already written, waiting for a server. That's what got me to stop abandoning a tool the moment I hit a design I dislike — what makes me want to leave is usually one part, and there's often a socket right next to it.
 
-A small thing you could try today: next time you're about to hit "cancel subscription" or delete an app, first write one sentence on paper naming exactly which part you resent — something like "it insists on storing my history in its cloud." Then spend five minutes in its settings or help page looking for a switch, an export, or a local option for that one part. Found or not found, note it beside the sentence.
+Let's go back to the Xin Qiji line from the opening and read it piece by piece.
 
-The first time I did it was with a note-taking app. Writing the sentence made me realize my gripe was only the sync, and turning sync off was the third item on the settings page. In three months, look back over those lines and count how many times you didn't actually need to walk away.
+**"眾裡"** (in the crowd): among a great throng of people.
+
+**"尋他千百度"** (I searched for them a thousand, a hundred times): "度" means times or rounds, so a thousand searches over.
+
+**"驀然回首"** (suddenly turning my head): "驀然" means all at once, without meaning to.
+
+**"那人卻在"** (and there that person was): the very one I'd been looking for.
+
+**"燈火闌珊處"** (where the lantern light grows sparse): "闌珊" means thinning out, fading, so a dim, quiet corner away from the bright crowd.
+
+The line comes from Xin Qiji's ci poem "Green Jade Table: Lantern Festival Night" (〈青玉案・元夕〉), from the Southern Song dynasty. "元夕" is the night of the fifteenth of the first lunar month, the Lantern Festival. The earlier lines describe a city full of lanterns, fireworks, and people out celebrating. Only at the end does the poem turn to this one image of finding someone in a quiet corner.
+
+When I read it, I think of the branch I found in the plugin's source. I'd assumed there were only two ways forward: wait for the author to ship a local version, or give up. I kept circling the most visible part, "the data goes to Alibaba Cloud," while the answer sat quietly in a corner nobody looked at: a complete local mode, eight clean HTTP endpoints, ready the moment you type a local address into the settings. The server I filled in that night is the person "where the lantern light grows sparse." It wasn't in the busy cloud and it wasn't on the author's to-do list. It had been waiting in the code all along, and nobody had turned around to look.
+
+Putting this article's insight to work: ask a friend to call out nouns, or flip open any book, and take one noun at a time. For each one, ask whether it links strongly or weakly to "what makes me want to leave is one part, and there's a socket right next to it." It only counts as strong if it works the same way underneath: most of the whole is already built, one piece is missing, and the spot for that piece has been left open. That's what happened with the plugin: the client was written, the interface was defined, and only the server was missing. Say you land on "umbrella." One snapped rib and the whole thing goes in the bin, which looks similar, but an umbrella has no socket for swapping in a new rib, so that link is weak. Then you land on "old bicycle." Only the tire is flat, and the quick-release on the frame exists precisely so you can swap the wheel. That's a strong link, so stop there. Once you've stopped, go back and say why each weak one was weak: did it only look like "one part broke," or was there never a reserved slot to begin with? It's like my second pitfall that night, when 64-dimension and 768-dimension data went into the same database. On the surface they were both vectors, but they could never plug into each other.

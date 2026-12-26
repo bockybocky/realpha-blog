@@ -119,4 +119,16 @@ So I use it like a compass. It gets the direction right: sour, grind finer; bitt
 
 ## One thing to take with you
 
-Once you've made something, write down how it could be wrong, then write a check that would catch that. My machine holds together because every redraw has code counting how many pipes are left unconnected; my own eyes miss plenty. Today, pick something you made, whether it's a budget sheet, a trip plan or a bit of code. Write one concrete example of what it would look like if it were wrong, then actually check for it once and see whether you find it.
+Looking back at that opening line from George E. P. Box, let's take it apart one piece at a time.
+
+**"All models"**: anything that describes the real world with simplified rules counts, whether it's a formula, a drawing or a plan.
+
+**"are wrong"**: a model always leaves details out, so it can never match reality exactly. That comes with being a model. It doesn't mean someone did a bad job.
+
+**"but some are useful"**: the real question is whether it's wrong by little enough to help us make a better decision, not whether it's right.
+
+The line comes from *Empirical Model-Building and Response Surfaces*, a statistics book Box co-wrote with Norman R. Draper and published in 1987. The whole book is about building approximate empirical models from experimental data and using them to find the best operating conditions. In a book like that, the line reminds the reader not to ask whether a model is right, but how wrong it can be and still be useful.
+
+Back to the espresso machine, and the echo is concrete. The four formulas know exactly where they're wrong: they don't know your beans, they don't know the dial on your grinder, and they squeeze channeling down to a single score between 0 and 1. Yet they still get the direction right. Raise the pressure from 9 bar to 11 and flow goes up by less than 8%, while extraction actually drops from 20.2% to 19.7%. Move the grind from 300 to 270 µm and extraction climbs to 22.6%. As a forecast of your next cup the model is wrong. As a guide to "too sour, grind finer first, touch pressure last" it's useful. The same goes for the drawing. The projected picture of 110 parts is a model too, which is why every redraw runs that 7.8-second audit so the code can count where it went wrong.
+
+Putting this article's insight to work: pick five keywords from this piece, say "grind size", "extraction yield", "channeling", "audit" and "cache". First find the most obvious pair: grind finer and extraction climbs, from 20.2% to 22.6% going from 300 to 270 µm, a link that hardly needs thinking. Then find the most isolated one, probably "cache": at 5:47 p.m. the machine didn't respond to clicks because the browser was still running code from four hours earlier, which seems to have nothing to do with coffee or formulas. Finally, try to get past the obvious pair and find one thread that ties "cache" back to the other four, and write it as a single sentence. For example, it and "audit" turn out to be two sides of one thing: the audit catches a model that was drawn wrong, while the cache problem was a model that never got swapped in. See which thread you found, then think about how much of that evening's troubleshooting a check for "is the new version actually loaded?" would have saved.

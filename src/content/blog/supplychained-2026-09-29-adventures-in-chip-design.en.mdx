@@ -84,4 +84,18 @@ Third, the one I use most. This episode puts the weight of success somewhere els
 
 Whether a person or a tool is actually ready shows up in whether they can tell you where the thing will break — not in how fast they produce.
 
-Something I've tried: before you hand off a task you know well — to a colleague, to a family member, to an AI — write down three places it's most likely to go wrong, fold the paper, and don't show them. When they're done, take it out and compare. The ones they avoided on their own are where you can let go; the ones they never saw coming are the part of you that can't be swapped out yet.
+Let's go back to the opening line and read it one phrase at a time.
+
+**「物固莫不有長，莫不有短」** (All things inherently have strengths and weaknesses): 「固」 means "by nature." Everything in the world has something it's good at and something it isn't; nothing does it all.
+
+**「人亦然」** (People are the same): this holds for people too.
+
+**「故善學者」** (So those who learn well): the people who really know how to learn.
+
+**「假人之長以補其短」** (borrow others' strengths to make up for their own shortcomings): 「假」 means "to borrow." You take what someone else does well and use it to cover what you lack.
+
+The line comes from the chapter "Yong Zhong" (Using the Many) in the *Lüshi Chunqiu*. The book was compiled in the late Warring States period by scholars gathered around Lü Buwei, chancellor of the state of Qin. The chapter is about drawing on the strength of many people. It also has a well-known line, 「天下無粹白之狐，而有粹白之裘，取之眾白也」: there is no fox in the world that is pure white, yet there are pure-white fox-fur coats, because they're pieced together from the white patches of many foxes.
+
+In this episode, the strengths and weaknesses are easy to tell apart. The model's strength is output: with no special training, it can write small blocks of RTL correctly on the first try. Its weakness is the one John names: it "doesn't know where things can go wrong." The designer with thirty years of experience and many tape-outs is the reverse. One glance and they know where it'll break, but they can't produce tokens at that volume. What John describes is the fur coat being pieced together: people like Richard Ho, who have taped out many chips, lead the team and set direction, while AI tools churn out output underneath. Neither one replaces the other; each borrows the other's strength. His year-and-a-half caveat matters here too. Today's weakness may be gone in eighteen months, so who's strong at what needs to be checked again from time to time.
+
+Putting this article's insight to work: take a sheet of paper and write the episode's five key terms as five scattered points: "model writes RTL," "verification (knowing where it breaks)," "veteran tape-out experience," "how long evidence stays valid (eighteen months)," and "HBM and wafer allocation." Then go through each pair and ask whether one affects the other. If it does, draw an arrow and mark it plus or minus. "Veteran tape-out experience" pointing to "verification" is a plus. "How long evidence stays valid" pointing to how people judge "model writes RTL" may be a minus, since the failures of models from eighteen months ago can make people underrate today's models. Draw the distant effects too: could "HBM and wafer allocation" skip the other four points and decide on its own whether a startup ever gets the chance to finish verification? When you're done, count which point sends out the most arrows and which only receives them. Then compare that with John's claim that allocation matters far more than AI tools, and see whether your web agrees with him.

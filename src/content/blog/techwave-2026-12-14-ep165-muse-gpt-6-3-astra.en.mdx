@@ -87,4 +87,20 @@ Harry revised his own position. Two weeks ago in EP163 he put the odds of the Lo
 
 When something gets slower while getting better, that slowness is a map of where it spends its effort. The number carrying the most information in this episode is 50 tokens per second falling to 40 — read by common sense it is a regression, and read inside the hypothesis it marks which layer the extra compute landed in. Metrics that carry a built-in direction are the ones that flip a judgment the wrong way: read correctly they are evidence, read backwards they are decline.
 
-Something I've tried: take one thing you have recently been called slow at — answering messages, making decisions, taking an hour over one dish. Cut it into three stages, write down how long each takes, and add a line under each saying what that slowness bought. I did this with answering messages and found the slow stage was rereading what the other person was actually asking, which buys something real, while the stage spent rewording the reply bought nothing and could go.
+Let's go back to the Su Shi line from the opening and read it piece by piece.
+
+**"舊書"** (old books): books you have already read and know well.
+
+**"不厭百回讀"** (never tire of reading them a hundred times): 厭 means to grow weary of something. Even on the hundredth reading, it doesn't get old.
+
+**"熟讀深思"** (read until it is familiar, then think deeply): know the text inside out, then push your thinking further down.
+
+**"子自知"** (you will come to know it yourself): 子 is a respectful way of saying "you". The meaning will come to you on its own, without anyone having to explain it.
+
+The two lines come from Su Shi's poem "Seeing Off Scholar An Dun, Who Failed the Exam and Is Heading Home West", written in the Northern Song dynasty. The title tells you the occasion: An Dun had failed the examination and was heading west to go home, and Su Shi wrote him a poem as he left. These lines were written to a friend who had just failed.
+
+Where the line fits this episode best is in what Harry does with the drop from 50 tokens per second to 40. Everyone has seen that number, and on a first reading it is just a regression. Harry reads the same number a second time inside the deeper-loop hypothesis, and it turns into the third trace, sitting alongside no-thinking reasoning jumping from 36.3% to 70% and token use falling by 20% to 40%. The number stays the same. What changes is how deeply it gets read. He is rereading his own view too: two weeks ago, in EP163, he gave Looped Transformer a 30% chance, and after looking at Zhipu's GLM and the Model 7 chart he raised it to 50% in this episode. An old number only shows what it is on the second reading, and that is what "read until it is familiar, then think deeply, and you will come to know it yourself" means.
+
+![A timeline bar cut into three stages, each labeled with what it bought; the longest middle stage is labeled "bought understanding" and the last stage "bought nothing"](/figures/where-the-slowness-buys-something.svg)
+
+Putting this article's insight to work: pick six things from this piece. Looped Transformer letting weights loop a few more times before emitting a token. 6.3 adding the post-training that 6.2 was missing. The Threads algorithm pushing negative posts further and further. The Secure Credentials Store letting the model touch only encrypted tokens. Stripe giving Muse nothing but a payment credential. Harry's three-stage trust flywheel, built over two months. Set aside how different they look (one is a model architecture, one is a social platform, one is payments) and ask only "how does this actually work inside?" Group the ones that work the same way, and give each group a name for the mechanism, like "a feedback loop that grows with each turn" or "the one handling it never touches the real thing." Then say which one fooled you with its surface at first and landed in the wrong group.
