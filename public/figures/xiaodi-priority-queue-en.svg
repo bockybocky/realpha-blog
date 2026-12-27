@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Two processor queues are shown, and in the upper one the block labelled speech-to-text sits at the far right end of the line, while in the lower one the same block has been moved to the far left and gets its turn first.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .t { font-size:27px; }
+    .g { font-size:20px; fill:var(--dim); }
+    .b { font-size:16px; }
+    .s { font-size:15px; fill:var(--dim); }
+    .c { font-size:22px; }
+    .box { fill:var(--card); stroke:var(--line); stroke-width:2; }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <text x="40" y="52" class="t" text-anchor="start">It was put at the back of the line</text>
+  <text x="40" y="180" class="g" text-anchor="start">Before</text>
+  <rect x="130" y="130" width="760" height="80" rx="10" class="box"/>
+  <rect x="150" y="145" width="125" height="50" rx="8" fill="var(--grey)" stroke="var(--line)" stroke-width="2"/>
+  <rect x="295" y="145" width="125" height="50" rx="8" fill="var(--grey)" stroke="var(--line)" stroke-width="2"/>
+  <rect x="440" y="145" width="125" height="50" rx="8" fill="var(--grey)" stroke="var(--line)" stroke-width="2"/>
+  <rect x="585" y="145" width="125" height="50" rx="8" fill="var(--grey)" stroke="var(--line)" stroke-width="2"/>
+  <rect x="730" y="145" width="125" height="50" rx="8" fill="var(--accent)" stroke="var(--line)" stroke-width="2"/>
+  <text x="792" y="177" class="b" text-anchor="middle">Speech-to-text</text>
+  <text x="40" y="350" class="g" text-anchor="start">After</text>
+  <rect x="130" y="300" width="760" height="80" rx="10" class="box"/>
+  <rect x="150" y="315" width="125" height="50" rx="8" fill="var(--accent)" stroke="var(--line)" stroke-width="2"/>
+  <text x="212" y="347" class="b" text-anchor="middle">Speech-to-text</text>
+  <rect x="295" y="315" width="125" height="50" rx="8" fill="var(--grey)" stroke="var(--line)" stroke-width="2"/>
+  <rect x="440" y="315" width="125" height="50" rx="8" fill="var(--grey)" stroke="var(--line)" stroke-width="2"/>
+  <rect x="585" y="315" width="125" height="50" rx="8" fill="var(--grey)" stroke="var(--line)" stroke-width="2"/>
+  <rect x="730" y="315" width="125" height="50" rx="8" fill="var(--grey)" stroke="var(--line)" stroke-width="2"/>
+  <text x="150" y="245" class="s" text-anchor="start">Goes first</text>
+  <text x="870" y="245" class="s" text-anchor="end">Last</text>
+  <text x="130" y="460" class="c" text-anchor="start">Same code, only the ordering changed</text>
+</svg>

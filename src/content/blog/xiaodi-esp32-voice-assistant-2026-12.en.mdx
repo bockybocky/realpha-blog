@@ -1,0 +1,180 @@
+---
+title: "I Built a Home Voice Assistant on an ESP32: Choosing a Board, Setup, and Three Scripts"
+description: "In December 2026 I built a voice assistant called Xiaodi from an LCKFB ESP32-S3 board and a Windows PC at home. Why I made it, how it fits together, which ESP32 to buy, measured timings, and three files to download."
+slug: "xiaodi-esp32-voice-assistant-2026-12"
+lang: "en"
+pubDate: 2026-12-27
+category: systems
+tldr: "The board only listens and speaks; the thinking happens on a home PC and in the cloud. Buy by module number, and time every stage before fixing slowness."
+tags: ["ESP32", "ESP32-S3", "XiaoZhi AI", "voice assistant", "open hardware", "tutorial"]
+ogImage: "/covers/xiaodi-esp32-voice-assistant-2026-12.png"
+cover: "/covers/xiaodi-esp32-voice-assistant-2026-12.png"
+---
+
+![A mountain study at dusk. On the wooden desk sits a glowing device the size of a matchbox, and golden sound waves drift through the window into an empty green forest](/covers/xiaodi-esp32-voice-assistant-2026-12.png)
+
+> *空山不見人，但聞人語響。*<br/>
+> *No one to be seen on the empty mountain, only the sound of someone talking.*
+>
+> —— Wang Wei, "Deer Enclosure" (Tang, 8th century); translation mine
+
+In December 2026 I built Xiaodi, a voice assistant that speaks Taiwanese Mandarin, from an LCKFB ESP32-S3 board and a Windows PC I already had at home. The board records, plays sound and shows text. Speech recognition, memory and tools run on the PC and in the cloud. The number I most want to share: for a question like "how much disk space is left," the wait from the text reaching the server to the start of the answer fell from 8.61 to 6.70 seconds. Those are medians of five runs on one test setup, so expect different figures on your network and hardware.
+
+## The board on the desk and the PC behind it
+
+On December 2 I watched a video about an ESP32 desk assistant and decided on the spot to make one. I wanted something specific. I'd talk to it at home in Taiwanese Mandarin, it would remember what I'd told it, and it could go and check what my own computer was doing. A store-bought smart speaker will chat, but it won't look at my hard drive unless I wire that up myself.
+
+The PC is a Windows machine with an i7-13700KF and 32 GB of memory. AI agents wrote most of the code from work orders. I supplied the ideas, tried things out and made the calls, so read this as the diary of someone who knows computers and used AI to get into hardware.
+
+Think of a restaurant. The board is the waiter: it takes the order and brings out the food. The PC is the kitchen, where a sentence becomes text, goes to the language model, and comes back as audio. The board runs the open-source `xiaozhi-esp32` firmware. The PC runs a separate open-source project, `xiaozhi-esp32-server`. DeepSeek does the thinking and Microsoft Edge's Taiwanese voice does the talking.
+
+![The left card shows the board on the desk with only a microphone, a speaker and a screen, the right card shows the PC with its three stages of speech-to-text, thinking and voice synthesis, and two arrows run back and forth between the two cards.](/figures/xiaodi-board-and-kitchen-en.svg)
+
+Here is the order I worked in:
+
+1. Install `xiaozhi-esp32-server` on the PC and connect to it from the XiaoZhi app on a phone or tablet. A tablet was my microphone and speaker until the board was ready.
+2. On the firmware's release page, download the zip whose name matches your board. Mine was `v2.6.0_lckfb-lichuang-dev.zip`, which unpacks to `merged-binary.bin`.
+3. Connect the board with a USB-C data cable, find its port, and run these two lines with your own port number in place of `COM5`.
+
+```powershell
+pip install esptool
+python -m esptool --chip esp32s3 -p COM5 -b 460800 write_flash 0x0 merged-binary.bin
+```
+
+4. The board starts a hotspot whose name begins with `Xiaozhi-`. Join it from your phone, open the advanced options first, enter the OTA address of your own PC, and save:
+
+```text
+http://YOUR-PC-LAN-IP:8003/xiaozhi/ota/
+```
+
+5. Go back to the Wi-Fi tab and enter your 2.4 GHz Wi-Fi details. The order matters, because the setup page closes itself as soon as Wi-Fi connects.
+
+I got the port in step 4 wrong in my own notes. Port 8000 carries the conversation; port 8003 tells the board where to find it. Open the address in a browser. If you see a line containing a `ws://` address, you have it right.
+
+![On the left the board sends a thin dashed arrow to knock on the door marked 8003 on the PC to get an address, and a thick solid pipe runs from the door marked 8000 all the way back to the board.](/figures/xiaodi-two-ports-en.svg)
+
+Back up the factory firmware before flashing, in case you want to return or restore the board. The server's authors also state that the project is unfinished and hasn't passed a security assessment, so I only expose mine to my home network.
+
+## Buying an ESP32: read the module number first
+
+ESP32 is a family of chips with similar names and very different abilities. My advice is to settle the job first, then check the module number, then compare prices. In `N16R8`, N16 means 16 MB of flash for the program and face images, and R8 means 8 MB of PSRAM, the working space for audio and graphics. For a voice assistant I'd buy an ESP32-S3 with N16R8, which leaves room for extra fonts and expressions later.
+
+| Board | Flash + PSRAM | Screen and camera | Price I found | Good for |
+|---|---|---|---|---|
+| LCKFB ESP32-S3 (立創實戰派) | N16R8 | 2" touch, 0.3 MP camera, two mics | CNY 148 at LCSC's China store | Everything on one board, open to firmware changes |
+| M5Stack CoreS3 | 16 MB + 8 MB | 2" touch, 0.3 MP camera, two mics | US$60, press-quoted in May 2023 | A finished case, with a 500 mAh battery in the base |
+| M5Stack StickS3 | 8 MB + 8 MB | 1.14", one mic | US$21.50, press-quoted in January 2026 | A cheap first try |
+| Breadboard build | N16R8 | Small screen of your choice | Depends on parts | Learning to wire it yourself |
+
+I checked prices and specs on December 27, 2026; shipping and duty are extra. The LCKFB board showed zero stock at that store on the day, so you may have to wait or look elsewhere. The first three boards each have their own file on the firmware 2.6.0 release page, ready to flash.
+
+I changed my own mind on day one. I picked the cheap StickS3, then switched the same day to the CoreS3 for its camera and larger screen, and the board that ended up in service on my desk is the LCKFB. I could have skipped the back-and-forth by writing down what it had to do. Mine had to see people, show subtitles and sit on a desk, which makes a camera and a 2-inch screen requirements.
+
+Check these against the listing before you order:
+
+- The full module number printed on the metal shield includes `N16R8`.
+- The firmware release page has a file with your board's name. LCKFB sells S3 and C3 versions that need different files; the S3 one is `lckfb-lichuang-dev`.
+- You have 2.4 GHz Wi-Fi at home. These boards don't use 5 GHz.
+- You own a USB-C cable that carries data. With a charge-only cable, the PC never sees the board.
+- For a breadboard build, get the `MAX98357A` amplifier. The official guide warns that the A and B versions expect different input formats.
+
+LCKFB's listing also says the case is 3D printed and glued, and will yellow and turn brittle with age. I later printed a stand that turns and tilts, so the screen and camera face whoever is talking.
+
+## The slowness was next door to where I looked
+
+Once Xiaodi could talk, most of my time went into making it faster. I fixed two separate delays, both with causes that were easy to overlook, and I learned more here than anywhere else in the project.
+
+The first showed up whenever the PC was busy. After I released the talk button, text took 19 seconds to appear instead of the usual three or less. I blamed the graphics card, which another model was using, and then found that speech recognition had been running on the processor all along. That left two explanations: recognition was too heavy, or it was stuck at the back of the queue. To tell them apart, we loaded the processor fully and changed only the priority. The same three-second recording took between 56 and 172 seconds before the change and 0.42 seconds after it. For reasons I never pinned down, the program was running at "below normal," so on a full processor it just waited.
+
+![A very long grey bar stretches from 56 all the way to 172 seconds, and below it a blue bar is barely more than a thin line standing for 0.42 seconds.](/figures/xiaodi-56s-vs-042s-en.svg)
+
+The fix checks once a minute and raises the priority if it has dropped. The core is short:
+
+![Two processor queues are shown, and in the upper one the block labelled speech-to-text sits at the far right end of the line, while in the lower one the same block has been moved to the far left and gets its turn first.](/figures/xiaodi-priority-queue-en.svg)
+
+```powershell
+$ok = @('AboveNormal', 'High', 'RealTime')
+Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
+  Where-Object { $_.CommandLine -match 'app\.py"?\s*$' } |
+  ForEach-Object {
+    $p = Get-Process -Id $_.ProcessId
+    if ($ok -notcontains $p.PriorityClass) { $p.PriorityClass = 'AboveNormal' }
+  }
+```
+
+The second delay came when I asked how much space was left on drive E and waited about nine seconds. Timing each stage separately showed that part of the wait was in the speaking. To show it's listening, Xiaodi first says "OK, let me think." The words are the same every time, yet the program reconnected and synthesized them again on every turn, at 0.6 to 2 seconds a go, and the answer had to queue behind them. The polite filler for the wait had become part of the wait.
+
+So now each sentence is synthesized once and replayed from memory after that:
+
+![The top two rounds each begin with an orange stretch of synthesized small talk with the answer queued behind it, while in the bottom round that long orange stretch shrinks to a small box that plays the saved clip.](/figures/xiaodi-filler-phrase-cache-en.svg)
+
+```python
+key = (text, voice, rate, volume, pitch)
+audio = cache.get(key)
+if audio is None:
+    audio = await synthesize(text)
+    cache.put(key, audio)
+```
+
+The key includes the voice and speed so that changing either one triggers a fresh recording. The same idea helped the language model. Its instructions used to open with the current time, so everything after that line had to be processed again each minute. Moving the time and the memory to the end let the earlier part be reused, and the cache hit rate went from 51% to 92%.
+
+With both changes in place, the test gave these results. Each figure is the median of five runs, in seconds, from the text reaching the server to the start of the answer. Speech recognition is not included:
+
+![In the upper bar of instruction text the part that keeps changing, the time, sits at the very front and the whole bar is grey, while in the lower bar the time has moved to the far right end and a large section on the left turns blue as reusable.](/figures/xiaodi-prompt-cache-order-en.svg)
+
+| Question | Before | After |
+|---|---|---|
+| Hello | 6.35 | 6.45 |
+| How much space is left on drive E | 8.61 | 6.70 |
+| Check drive E, then tell me the time | 9.01 | 8.69 |
+
+![Three pairs of bars. The first pair is nearly level, the blue bar in the middle pair is clearly shorter than the grey one, and the third pair differs only slightly.](/figures/xiaodi-latency-before-after-en.svg)
+
+The middle question got 22% faster and the other two barely moved. Even that 22% needs a discount: in three of the five later runs, Xiaodi reused an answer from earlier in the conversation and skipped the lookup. I trust the cache hit rate most. The seconds need more runs.
+
+## Three files to take, and two traps
+
+Download them and change what you like:
+
+- [tts_cache.py](https://blog.getrealpha.com/files/xiaodi/tts_cache.py): the audio cache above as a standalone file. Run it directly and it tests itself; `ok` means it passed.
+- [XiaozhiPriorityKeeper.ps1](https://blog.getrealpha.com/files/xiaodi/XiaozhiPriorityKeeper.ps1): the priority watcher. Set the `XIAODI_HOME` environment variable to the folder that holds your server, with no trailing backslash, then have Windows Task Scheduler run it every minute. It recognizes the server by path, so Python itself must live in that folder too. If you use conda or an ordinary virtual environment, edit the filter first.
+- [wifi_roaming.patch](https://blog.getrealpha.com/files/xiaodi/wifi_roaming.patch): lets the board move to a stronger Wi-Fi access point by itself.
+
+The third one needs some background. I have two access points at home with the same name. XiaoZhi 2.6.0 picks the stronger one when it connects and then clings to it, so the signal got worse when I carried the board to the living room. With the patch, a signal below -75 dBm triggers a scan. The board switches only if another access point is at least 9 dB stronger, then waits 30 seconds so it doesn't bounce between the two. I loosened the thresholds to force one switch, and it took 1.6 seconds. I haven't yet logged a walk to the living room with the real thresholds. The patch is for firmware 2.6.0 with version 3.3.3 of `esp-wifi-connect`, is enabled only for the LCKFB S3 board, and needs ESP-IDF 6.0.1 or later. Build once so the component gets downloaded, then run this from the project root, the first line in Git Bash and the second in PowerShell:
+
+![Two signal curves, one falling and one rising, cross at the hallway and pass a dashed threshold line, and a dot after the crossing marks the moment the board actually switches access points.](/figures/xiaodi-wifi-roaming-en.svg)
+
+```bash
+patch -p1 < wifi_roaming.patch
+python scripts/build.py lckfb/szpi-esp32s3 --name lichuang-dev
+```
+
+The first trap was memory. For a while Xiaodi forgot things even though the log kept saying they'd been saved. Two faults overlapped. The memory file had grown past the output limit, so the new version was cut off, couldn't be parsed, and memory stayed at the old one. The prompt in the settings file was also missing its `<memory>` tag, so nothing from memory ever reached the language model. Now when a log says "success," I go and read what was saved.
+
+The second trap is privacy. Speech recognition began entirely on my own PC. To speed it up I moved to a cloud service that transcribes while I talk and returned the text 0.41 seconds after I stopped in a single test, and the price is that my audio goes to Alibaba Cloud. If that bothers you, keep recognition on your PC. It's slower, and your voice stays home.
+
+![On the left a house keeps the voice inside. On the right an orange arrow carries the voice out of the same house to a cloud.](/figures/xiaodi-voice-leaves-home-en.svg)
+
+## References
+
+- [xiaozhi-esp32](https://github.com/78/xiaozhi-esp32), the board firmware (MIT), and its [2.6.0 release page](https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.0)
+- [xiaozhi-esp32-server](https://github.com/xinnan-tech/xiaozhi-esp32-server), the PC side (MIT), with setup documents
+- XiaoZhi's official [hardware guide](https://docs.xiaozhi.me/en/hardware/choosing-hardware.html) and [breadboard wiring tutorial](https://docs.xiaozhi.me/en/hardware/breadboard-esp32-s3.html)
+- [LCKFB ESP32-S3 specifications](https://wiki.lckfb.com/zh-hans/szpi-esp32s3/beginner/introduction.html) and [store listing](https://item.szlcsc.com/43285221.html), both in Chinese
+- [M5Stack CoreS3](https://docs.m5stack.com/en/core/CoreS3) and [StickS3](https://docs.m5stack.com/en/core/StickS3) specifications
+
+## One thing to take with you
+
+Before you fix anything, measure which part is taking the time.
+
+Back to Wang Wei's two lines, one at a time.
+
+**"No one to be seen on the empty mountain"**: the hills are bare and there isn't a person in sight.
+
+**"Only the sound of someone talking"**: and yet you can hear voices. The Chinese word 響 suggests a sound echoing through the valley.
+
+The poem is named after a spot near Wang Wei's country home at Wangchuan. Its last two lines describe evening sunlight entering the deep forest and landing on the moss. The subject is quiet, and he uses a little human noise to make the mountain feel quieter.
+
+What connects it to Xiaodi is the distance between a sound and its source. The only thing talking on my desk is a small board, while the speaker is somewhere in the PC and the cloud. I heard "slow" and first blamed the most visible suspect, the graphics card. The culprits were a priority setting and the phrase "OK, let me think." After you hear the voice, you still have to walk into the trees to find who's speaking.
+
+Putting this article's insight to work: tomorrow morning, before you do anything else, write down a guess. Between getting up and locking the front door, which part takes longest? Then run the stopwatch on your phone and tap "lap" after each thing you finish: brushing your teeth, getting dressed, finding your keys. As you close the door, write the longest lap next to your guess and look at the two side by side.

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="A very long grey bar stretches from 56 all the way to 172 seconds, and below it a blue bar is barely more than a thin line standing for 0.42 seconds.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .t { font-size:27px; }
+    .g { font-size:20px; fill:var(--dim); }
+    .b { font-size:16px; }
+    .s { font-size:15px; fill:var(--dim); }
+    .c { font-size:22px; }
+    .box { fill:var(--card); stroke:var(--line); stroke-width:2; }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <text x="40" y="52" class="t" text-anchor="start">Same 3-second clip: how long you wait</text>
+  <text x="200" y="150" class="g" text-anchor="start">Before</text>
+  <rect x="408" y="165" width="431" height="58" rx="8" fill="var(--grey)" stroke="var(--line)" stroke-width="2"/>
+  <text x="428" y="202" class="b" text-anchor="start">56 to 172 seconds</text>
+  <text x="200" y="290" class="g" text-anchor="start">After raising the priority</text>
+  <rect x="200" y="305" width="6" height="58" rx="2" fill="var(--accent)" stroke="var(--line)" stroke-width="2"/>
+  <text x="222" y="342" class="b" text-anchor="start">0.42 seconds</text>
+  <line x1="200" y1="400" x2="860" y2="400" stroke="var(--line)" stroke-width="2"/>
+  <line x1="200" y1="400" x2="200" y2="410" stroke="var(--line)" stroke-width="2"/>
+  <text x="200" y="432" class="s" text-anchor="middle">0 s</text>
+  <line x1="386" y1="400" x2="386" y2="410" stroke="var(--line)" stroke-width="2"/>
+  <text x="386" y="432" class="s" text-anchor="middle">50 s</text>
+  <line x1="572" y1="400" x2="572" y2="410" stroke="var(--line)" stroke-width="2"/>
+  <text x="572" y="432" class="s" text-anchor="middle">100 s</text>
+  <line x1="758" y1="400" x2="758" y2="410" stroke="var(--line)" stroke-width="2"/>
+  <text x="758" y="432" class="s" text-anchor="middle">150 s</text>
+  <text x="200" y="485" class="c" text-anchor="start">Not a few percent, hundreds of times</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="On the left the board sends a thin dashed arrow to knock on the door marked 8003 on the PC to get an address, and a thick solid pipe runs from the door marked 8000 all the way back to the board.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .t { font-size:27px; }
+    .g { font-size:20px; fill:var(--dim); }
+    .b { font-size:16px; }
+    .s { font-size:15px; fill:var(--dim); }
+    .c { font-size:22px; }
+    .box { fill:var(--card); stroke:var(--line); stroke-width:2; }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <text x="40" y="52" class="t" text-anchor="start">Two doors</text>
+  <rect x="60" y="150" width="200" height="140" rx="10" class="box"/>
+  <text x="90" y="228" class="g" text-anchor="start">Board</text>
+  <rect x="520" y="100" width="380" height="280" rx="10" class="box"/>
+  <text x="545" y="142" class="g" text-anchor="start">PC</text>
+  <rect x="545" y="165" width="200" height="80" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <text x="565" y="198" class="b" text-anchor="start">8003</text>
+  <text x="565" y="228" class="s" text-anchor="start">Hands over the address</text>
+  <rect x="545" y="275" width="200" height="80" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <text x="565" y="308" class="b" text-anchor="start">8000</text>
+  <text x="565" y="338" class="s" text-anchor="start">Talking channel</text>
+  <line x1="270" y1="195" x2="520" y2="195" stroke="var(--dim)" stroke-width="2" stroke-dasharray="7 7"/>
+  <polygon points="534,195 520,187 520,203" fill="var(--dim)"/>
+  <text x="395" y="180" class="s" text-anchor="middle">Asked once at boot</text>
+  <line x1="545" y1="315" x2="260" y2="315" stroke="var(--accent)" stroke-width="9"/>
+  <polygon points="248,315 264,305 264,325" fill="var(--accent)"/>
+  <text x="400" y="358" class="s" text-anchor="middle">Everything after goes this way</text>
+  <text x="60" y="450" class="c" text-anchor="start">Set it to 8000 and the board never gets a route</text>
+</svg>

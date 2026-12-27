@@ -1,0 +1,237 @@
+diff --git a/main/Kconfig.projbuild b/main/Kconfig.projbuild
+index 80161a1..7e5fac6 100644
+--- a/main/Kconfig.projbuild
++++ b/main/Kconfig.projbuild
+@@ -33,6 +33,17 @@ config CUSTOM_ASSETS_FILE
+         The custom assets file to flash.
+         It can be a local file relative to the project directory or a remote url.
+ 
++config XZ_WIFI_ROAMING
++    bool "Enable lightweight WiFi AP-to-AP roaming"
++    default n
++    depends on IDF_TARGET_ESP32S3 || IDF_TARGET_ESP32P4 || IDF_TARGET_ESP32S31
++    help
++      The station is a "sticky client": it picks an AP by signal only when the
++      connection is established, and will not move to a stronger same/known AP
++      afterwards. When enabled, a low-RSSI event (plus a 60 s periodic check)
++      triggers a scan and, only among saved networks, reconnects to an AP that
++      is significantly stronger, with hysteresis and a cooldown to avoid flapping.
++
+ choice
+     prompt "Default Language"
+     default LANGUAGE_EN_US
+diff --git a/main/boards/lckfb/szpi-esp32s3/config.json b/main/boards/lckfb/szpi-esp32s3/config.json
+index 3ad1c11..f9b3812 100644
+--- a/main/boards/lckfb/szpi-esp32s3/config.json
++++ b/main/boards/lckfb/szpi-esp32s3/config.json
+@@ -6,7 +6,8 @@
+         {
+             "name": "lichuang-dev",
+             "sdkconfig_append": [
+-                "CONFIG_USE_DEVICE_AEC=y"
++                "CONFIG_USE_DEVICE_AEC=y",
++                "CONFIG_XZ_WIFI_ROAMING=y"
+             ]
+         }
+     ]
+--- a/managed_components/78__esp-wifi-connect/include/wifi_station.h
++++ b/managed_components/78__esp-wifi-connect/include/wifi_station.h
+@@ -10,6 +10,8 @@
+ #include <esp_netif.h>
+ #include <esp_wifi_types_generic.h>
+ 
++#include "sdkconfig.h"
++
+ // WiFi power save level enumeration
+ enum class WifiPowerSaveLevel {
+     LOW_POWER,    // Maximum power saving (WIFI_PS_MAX_MODEM)
+@@ -23,6 +25,7 @@
+     int channel;
+     wifi_auth_mode_t authmode;
+     uint8_t bssid[6];
++    int rssi = 0;
+ };
+ 
+ /**
+@@ -96,6 +99,18 @@
+     void HandleScanResult();
+     void StartConnect();
+     void UpdateScanInterval();  // Exponential backoff for scan interval
++#if CONFIG_XZ_WIFI_ROAMING
++    // ---- 小滴加入：訊號弱時自動換到更強已儲存基地台（同 SSID 不同 BSSID 或不同 SSID 都可）----
++    bool roam_enabled_ = false;
++    bool roam_pending_ = false;
++    int8_t roam_rssi_threshold_ = -75;      // dBm
++    int8_t roam_margin_db_ = 9;             // 候選必須比目前強這麼多 dB
++    uint32_t roam_cooldown_ms_ = 30000;     // 兩次切換最小間隔
++    int64_t last_roam_ms_ = 0;
++    esp_timer_handle_t roam_timer_ = nullptr;
++    void EnableRoaming();
++    void TriggerRoamCheck();
++#endif
+     static void WifiEventHandler(void* arg, esp_event_base_t event_base, int32_t event_id, void* event_data);
+     static void IpEventHandler(void* arg, esp_event_base_t event_base, int32_t event_id, void* event_data);
+ };
+--- a/managed_components/78__esp-wifi-connect/wifi_station.cc
++++ b/managed_components/78__esp-wifi-connect/wifi_station.cc
+@@ -12,6 +12,7 @@
+ #include <esp_netif.h>
+ #include <esp_system.h>
+ #include "ssid_manager.h"
++#include "sdkconfig.h"
+ 
+ #define TAG "WifiStation"
+ #define WIFI_EVENT_CONNECTED BIT0
+@@ -19,6 +20,11 @@
+ #define WIFI_EVENT_SCAN_DONE_BIT BIT2
+ #define MAX_RECONNECT_COUNT 5
+ 
++#if CONFIG_XZ_WIFI_ROAMING
++// 小滴加入：訊號弱時自動換台（同 SSID 的不同 BSSID 也算候選）
++static constexpr uint64_t kRoamCheckIntervalUs = 60ULL * 1000 * 1000;  // 每 60 秒巡一次
++#endif
++
+ WifiStation::WifiStation() {
+     // Create the event group
+     event_group_ = xEventGroupCreate();
+@@ -166,6 +172,10 @@
+         .skip_unhandled_events = false
+     };
+     ESP_ERROR_CHECK(esp_timer_create(&timer_args, &timer_handle_));
++
++#if CONFIG_XZ_WIFI_ROAMING
++    EnableRoaming();
++#endif
+ }
+ 
+ bool WifiStation::WaitForConnected(int timeout_ms) {
+@@ -252,7 +262,8 @@
+                 .password = it->password,
+                 .channel = ap_record.primary,
+                 .authmode = ap_record.authmode,
+-                .bssid = {0}
++                .bssid = {0},
++                .rssi = ap_record.rssi
+             };
+             memcpy(record.bssid, ap_record.bssid, 6);
+             connect_queue_.push_back(record);
+@@ -260,6 +271,47 @@
+     }
+     free(ap_records);
+ 
++#if CONFIG_XZ_WIFI_ROAMING
++    if (roam_pending_) {
++        roam_pending_ = false;
++        wifi_ap_record_t cur;
++        bool have_cur = (esp_wifi_sta_get_ap_info(&cur) == ESP_OK);
++        const WifiApRecord* best = nullptr;
++        if (have_cur) {
++            for (const auto& r : connect_queue_) {
++                if (memcmp(r.bssid, cur.bssid, 6) == 0) {
++                    continue;  // 同一台基地台，不換
++                }
++                if (r.rssi < (int)cur.rssi + (int)roam_margin_db_) {
++                    continue;  // 沒有比目前明顯強
++                }
++                if (best == nullptr || r.rssi > best->rssi) {
++                    best = &r;
++                }
++            }
++        }
++        if (best != nullptr) {
++            WifiApRecord target = *best;
++            ESP_LOGI(TAG, "Roaming: %s bssid=%02x:%02x:%02x:%02x:%02x:%02x rssi=%d (current rssi=%d) -> switching",
++                     target.ssid.c_str(),
++                     target.bssid[0], target.bssid[1], target.bssid[2],
++                     target.bssid[3], target.bssid[4], target.bssid[5],
++                     target.rssi, cur.rssi);
++            connect_queue_.clear();
++            connect_queue_.push_back(target);
++            StartConnect();
++            // StartConnect 已经把目标写进 station 配置；现在断开，交给下面的
++            // WIFI_EVENT_STA_DISCONNECTED 重连逻辑连到新基地台。
++            esp_wifi_disconnect();
++            return;
++        }
++        ESP_LOGI(TAG, "Roam check: no better saved AP (current rssi=%d), staying",
++                 have_cur ? cur.rssi : 0);
++        connect_queue_.clear();
++        return;
++    }
++#endif
++
+     if (connect_queue_.empty()) {
+         if (last_scan_used_saved_channels_) {
+             ESP_LOGI(TAG, "No AP on saved channels, starting full scan");
+@@ -444,9 +496,71 @@
+         esp_timer_start_once(this_->timer_handle_, this_->scan_current_interval_microseconds_);
+         this_->UpdateScanInterval();
+     } else if (event_id == WIFI_EVENT_STA_CONNECTED) {
++#if CONFIG_XZ_WIFI_ROAMING
++        if (this_->roam_enabled_) {
++            // 重新設定門檻，之後訊號掉到門檻下才會再報事件
++            esp_wifi_set_rssi_threshold(this_->roam_rssi_threshold_);
++        }
++#endif
++    }
++#if CONFIG_XZ_WIFI_ROAMING
++    else if (event_id == WIFI_EVENT_STA_BSS_RSSI_LOW) {
++        this_->TriggerRoamCheck();
++        if (this_->roam_enabled_) {
++            esp_wifi_set_rssi_threshold(this_->roam_rssi_threshold_);
++        }
+     }
++#endif
+ }
+ 
++#if CONFIG_XZ_WIFI_ROAMING
++void WifiStation::EnableRoaming() {
++    if (roam_enabled_) {
++        return;
++    }
++    roam_enabled_ = true;
++    esp_timer_create_args_t args = {};
++    args.callback = [](void* arg) { static_cast<WifiStation*>(arg)->TriggerRoamCheck(); };
++    args.arg = this;
++    args.dispatch_method = ESP_TIMER_TASK;
++    args.name = "WiFiRoamTimer";
++    args.skip_unhandled_events = true;
++    if (esp_timer_create(&args, &roam_timer_) == ESP_OK) {
++        esp_timer_start_periodic(roam_timer_, kRoamCheckIntervalUs);
++    }
++    esp_wifi_set_rssi_threshold(roam_rssi_threshold_);
++    ESP_LOGI(TAG, "Roaming enabled: rssi<%d dBm, margin=%d dB, cooldown=%ums, check every %us",
++             roam_rssi_threshold_, roam_margin_db_, (unsigned)roam_cooldown_ms_,
++             (unsigned)(kRoamCheckIntervalUs / 1000000));
++}
++
++void WifiStation::TriggerRoamCheck() {
++    if (!roam_enabled_ || roam_pending_ || !IsConnected()) {
++        return;
++    }
++    wifi_ap_record_t cur;
++    if (esp_wifi_sta_get_ap_info(&cur) != ESP_OK) {
++        return;
++    }
++    if (cur.rssi >= roam_rssi_threshold_) {
++        return;
++    }
++    int64_t now_ms = esp_timer_get_time() / 1000;
++    if (now_ms - last_roam_ms_ < (int64_t)roam_cooldown_ms_) {
++        return;
++    }
++    last_roam_ms_ = now_ms;
++    roam_pending_ = true;
++    ESP_LOGI(TAG, "RSSI low: %s rssi=%d < %d, scanning for a better saved AP",
++             cur.ssid, cur.rssi, (int)roam_rssi_threshold_);
++    // 全頻道掃描；結果由 WIFI_EVENT_SCAN_DONE -> HandleScanResult 處理
++    if (esp_wifi_scan_start(nullptr, false) != ESP_OK) {
++        roam_pending_ = false;
++        ESP_LOGW(TAG, "Roam scan could not start");
++    }
++}
++#endif
++
+ void WifiStation::IpEventHandler(void* arg, esp_event_base_t event_base, int32_t event_id, void* event_data) {
+     auto* this_ = static_cast<WifiStation*>(arg);
+     auto* event = static_cast<ip_event_got_ip_t*>(event_data);

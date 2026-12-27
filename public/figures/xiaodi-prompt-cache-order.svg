@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="上面一條說明文字的長條把會變的時間放在最前面整段都是灰的，下面同一條把時間移到最右端，左邊一大段變成可重用的藍色">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .t { font-size:27px; }
+    .g { font-size:20px; fill:var(--dim); }
+    .b { font-size:16px; }
+    .s { font-size:15px; fill:var(--dim); }
+    .c { font-size:22px; }
+    .box { fill:var(--card); stroke:var(--line); stroke-width:2; }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <text x="40" y="52" class="t" text-anchor="start">把每分鐘變一次的東西放到最後面</text>
+  <text x="120" y="140" class="g" text-anchor="start">原本</text>
+  <rect x="120" y="155" width="140" height="70" rx="8" fill="var(--warn)" stroke="var(--line)" stroke-width="2"/>
+  <text x="190" y="197" class="b" text-anchor="middle">現在幾點</text>
+  <rect x="260" y="155" width="520" height="70" rx="8" fill="var(--grey)" stroke="var(--line)" stroke-width="2"/>
+  <text x="520" y="197" class="b" text-anchor="middle">後面整段都要重算</text>
+  <text x="800" y="197" class="c" text-anchor="start">51%</text>
+  <text x="120" y="300" class="g" text-anchor="start">改成</text>
+  <rect x="120" y="315" width="520" height="70" rx="8" fill="var(--accent)" stroke="var(--line)" stroke-width="2"/>
+  <text x="380" y="357" class="b" text-anchor="middle">前段可以重複使用</text>
+  <rect x="640" y="315" width="140" height="70" rx="8" fill="var(--warn)" stroke="var(--line)" stroke-width="2"/>
+  <text x="710" y="357" class="b" text-anchor="middle">現在幾點</text>
+  <text x="800" y="357" class="c" text-anchor="start">92%</text>
+  <text x="800" y="262" class="s" text-anchor="start">命中率</text>
+  <text x="120" y="460" class="c" text-anchor="start">會變的那塊，放在最後</text>
+</svg>
