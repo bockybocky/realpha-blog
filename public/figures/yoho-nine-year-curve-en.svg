@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="A line chart shows revenue peaking in 1999, declining until it bottoms out in 2004, and then recovering; a horizontal band along the bottom marks eight consecutive years of losses and ends in the ninth year.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t     { font-family: "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .h1    { font-size: 27px; font-weight: 700; fill: var(--ink); }
+    .cap   { font-size: 19px; font-weight: 700; fill: var(--dim); }
+    .capA  { font-size: 19px; font-weight: 700; fill: var(--accent); }
+    .capW  { font-size: 19px; font-weight: 700; fill: var(--warn); }
+    .big   { font-size: 34px; font-weight: 700; fill: var(--ink); }
+    .unit  { font-size: 17px; fill: var(--dim); }
+    .hint  { font-size: 16px; font-weight: 700; fill: var(--dim); }
+    .ax    { font-size: 16px; fill: var(--dim); }
+    .kick  { font-size: 22px; font-weight: 700; fill: var(--ink); }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <g class="t">
+    <text x="480" y="46" class="h1" text-anchor="middle">Up 2–3 years, down 5</text>
+    <rect x="110" y="392" width="700" height="34" fill="var(--warn)" opacity="0.14"/>
+    <text x="118" y="415" class="capW">8 years in red</text>
+    <line x1="110" y1="440" x2="900" y2="440" stroke="var(--ink)" stroke-width="1.5"/>
+    <path d="M130 352 C 190 300, 230 150, 290 136 C 360 120, 400 250, 470 300 C 560 358, 640 382, 810 372 C 850 370, 870 340, 890 300"
+          fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="290" cy="136" r="7" fill="var(--accent)"/>
+    <circle cx="810" cy="372" r="7" fill="var(--accent)"/>
+    <text x="290" y="112" class="capA" text-anchor="middle">Peak</text>
+    <text x="810" y="352" class="hint" text-anchor="middle">Took over e-shop</text>
+    <line x1="890" y1="300" x2="890" y2="440" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5,5"/>
+    <text x="884" y="286" class="capA" text-anchor="end">Profit</text>
+    <text x="130" y="466" class="ax" text-anchor="middle">1997</text>
+    <text x="290" y="466" class="ax" text-anchor="middle">1999</text>
+    <text x="790" y="466" class="ax" text-anchor="middle">2004</text>
+    <text x="890" y="466" class="ax" text-anchor="end">Year nine</text>
+    <text x="110" y="330" class="ax">Revenue</text>
+    <text x="480" y="520" class="kick" text-anchor="middle">The bottom is an entry, not the end</text>
+  </g>
+</svg>

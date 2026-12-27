@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="三條從酒廠通往顧客的路：酒鋪與超市兩條在中途被剪斷，只有最下面那條網路商店完整連到顧客，而它原本是休業的">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t     { font-family: "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .h1    { font-size: 27px; font-weight: 700; fill: var(--ink); }
+    .cap   { font-size: 19px; font-weight: 700; fill: var(--dim); }
+    .capA  { font-size: 19px; font-weight: 700; fill: var(--accent); }
+    .capW  { font-size: 19px; font-weight: 700; fill: var(--warn); }
+    .big   { font-size: 34px; font-weight: 700; fill: var(--ink); }
+    .unit  { font-size: 17px; fill: var(--dim); }
+    .hint  { font-size: 16px; font-weight: 700; fill: var(--dim); }
+    .ax    { font-size: 16px; fill: var(--dim); }
+    .kick  { font-size: 22px; font-weight: 700; fill: var(--ink); }
+  </style>
+  <rect x="0" y="0" width="960" height="500" fill="var(--page)"/>
+  <g class="t">
+    <text x="480" y="46" class="h1" text-anchor="middle">三條路斷了兩條</text>
+    <rect x="80" y="150" width="130" height="200" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+    <text x="145" y="258" class="cap" text-anchor="middle">酒廠</text>
+    <rect x="750" y="150" width="130" height="200" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+    <text x="815" y="258" class="cap" text-anchor="middle">顧客</text>
+    <line x1="210" y1="182" x2="420" y2="182" stroke="var(--grey)" stroke-width="4"/>
+    <line x1="540" y1="182" x2="750" y2="182" stroke="var(--grey)" stroke-width="4" stroke-dasharray="7,7"/>
+    <path d="M458 164 L502 200 M502 164 L458 200" stroke="var(--warn)" stroke-width="5" stroke-linecap="round"/>
+    <text x="480" y="146" class="capW" text-anchor="middle">酒鋪</text>
+    <line x1="210" y1="262" x2="420" y2="262" stroke="var(--grey)" stroke-width="4"/>
+    <line x1="540" y1="262" x2="750" y2="262" stroke="var(--grey)" stroke-width="4" stroke-dasharray="7,7"/>
+    <path d="M458 244 L502 280 M502 244 L458 280" stroke="var(--warn)" stroke-width="5" stroke-linecap="round"/>
+    <text x="480" y="228" class="capW" text-anchor="middle">超市</text>
+    <line x1="210" y1="340" x2="750" y2="340" stroke="var(--accent)" stroke-width="5"/>
+    <circle cx="480" cy="340" r="9" fill="var(--accent)"/>
+    <text x="480" y="378" class="capA" text-anchor="middle">網路商店</text>
+    <text x="480" y="404" class="hint" text-anchor="middle">休業中・最外行</text>
+    <text x="480" y="462" class="kick" text-anchor="middle">剩下的那條，不是挑的，是只剩它</text>
+  </g>
+</svg>
