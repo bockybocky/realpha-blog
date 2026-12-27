@@ -1,0 +1,129 @@
+---
+title: "I Turned an Old HTC U Ultra Into a Homework Companion for My Son: Method, Code, and Second Thoughts"
+description: "In December 2026 I reflashed an unused HTC U Ultra and wired it to a Windows PC at home. Every three minutes it checks whether my son is reading, and speaks one line when he drifts. The build, the code, the privacy problems, and what I think of it."
+slug: "old-phone-homework-companion-2026-12"
+lang: "en"
+pubDate: 2026-12-27
+category: systems
+tldr: "The old phone supplies eyes and a voice, the PC supplies the brain. Wiring it up took an evening. Deciding when it looks, what it keeps, and who does the talking is the hard part."
+tags: ["HTC U Ultra", "old phone reuse", "LineageOS", "Termux", "homework", "tutorial"]
+ogImage: "/covers/old-phone-homework-companion-2026-12.png"
+cover: "/covers/old-phone-homework-companion-2026-12.png"
+---
+
+![Fauvist painting of a desk at night. An old phone stands upright and throws warm yellow light on an open exercise book and a pencil](/covers/old-phone-homework-companion-2026-12.png)
+
+> *雖有五男兒，總不好紙筆。*<br/>
+> *Five sons I have, and not one of them cares for paper or brush.*
+>
+> —— Tao Yuanming, "Blaming My Sons" (Eastern Jin, early 5th century); translation mine
+
+On the evening of December 26, 2026, I turned an unused HTC U Ultra and a Windows PC into a homework companion for my son. It takes a photo every three minutes, asks a vision model whether he is reading, and when he has drifted off the phone says, in Taiwanese Mandarin, "Come back to your book, focus." It took 45 minutes from the moment I asked for it to the moment it started working, on a phone I had already reflashed the night before. It kept him company for 40 minutes that first evening and left 8 photos with anything in them. That is far too little to say it helped him concentrate.
+
+## The best deal an old phone can offer
+
+Let me argue its side first. The camera, speaker, microphone, Wi-Fi and battery on this phone all work. It went into a drawer because the software got old. A webcam would cost money and still need a speaker, and the phone already has both.
+
+I named it Xiao C, "Little C." The phone is the eyes and the mouth, and the PC is the brain. That PC also runs [Xiaodi, the voice assistant I wrote about earlier](/en/blog/xiaodi-esp32-voice-assistant-2026-12/). AI agents wrote the code. I had the ideas, positioned the phone, tried things out and made the calls.
+
+The order I would follow:
+
+1. Unlock and reflash. My U Ultra now runs LineageOS 18.1, which is Android 11. Unlocking wipes the phone, so save your photos first. The footer on HTC's site says HTCdev, the service that hands out unlock codes, **ceases operations on December 31, 2026**. My U Ultra still unlocked on December 25. If you have an old HTC you want to repurpose, you have days, and you should keep your own copy of the unlock file. If your phone already runs Android 10 or later, skip this step.
+2. Install Termux and Termux:API so the PC can ask the phone to speak. Get both from the same source, such as F-Droid, or their signatures won't match.
+3. Install the camera app and stand the phone next to the desk. The PC can now fetch a photo from a URL.
+4. Schedule the script on the PC. It sends the photo off to be judged and asks the phone to speak when needed.
+
+Speaking takes one line, run on the PC. Replace `phone` with your own SSH alias:
+
+```bash
+ssh phone 'termux-tts-speak -l zh -n TW "回來看書喔，專心"'
+```
+
+I started with an existing app, IP Webcam. The free version made me watch an ad before it would run, it was loud, and Android killed it whenever the screen went to sleep. At 7:56 pm I said I wanted a quiet one. At 8:04 pm the AI agent handed me a home-made camera app that shoots with the screen off, starts itself after a reboot, and returns a photo in about 0.45 seconds.
+
+There was a detour on the way. We tried having Termux take the photo directly. The command reported success and the file was 0 bytes. Since Android 9, apps in the background can't use the camera, so the home-made app keeps a notification on screen to tell the system it is working in the foreground.
+
+An old battery that stays plugged in needs care too. I added a small charging guard that stops at 60%, resumes at 50%, and pauses above 45°C. I tested stopping and resuming with temporary thresholds. I haven't yet seen it drop to 50% on its own and start again.
+
+![A jagged battery-level line cycles between dashed 60% and 50% lines without ever reaching full charge, while a dashed warning line in the middle indicates that charging pauses above 45 degrees.](/figures/charge-guard-between-fifty-and-sixty-en.svg)
+
+## It can see his eyes and can't see his mind
+
+Now the other side. The first thing to break was seeing. Version one used MediaPipe, which locates points on a face, and judged by head angle and eyelids. The phone sat to one side of the desk, so my son's face filled about 13% of the frame. The script tried all four rotations and reported "nobody there" each time, with him sitting right in front of it. Left running, it would have called him back every ten minutes even while he was writing.
+
+![A large frame on the left contains only a tiny profile in the lower-right corner, while the enlarged view on the right shows just seven pixels between the eyes.](/figures/face-too-small-in-the-frame-en.svg)
+
+There were two possible reasons: the light was too dim, or the face was too small and too far in profile. Brightening the photo changed nothing, and neither did enlarging it. A different face detector, YuNet, found him with a score of 0.90. My reading is that angle and size were to blame. YuNet only returns a box and five points, with 7 pixels between the eyes, so reading his gaze needed a model that can look at a picture. In the final split, YuNet turns the photo upright, and the vision model reads the eyes and hands.
+
+The second problem goes deeper. A child staring at the ceiling may be daydreaming, or may be working out a math problem. In a photo the two look the same. You would have to watch whether he writes something in the next few minutes, or ask him. The script looks at one photo at a time with no context, and nobody has checked its calls one by one. I can't tell you how accurate it is.
+
+![Two identical photos of someone looking up on the left branch over time toward the right: one path adds writing to the paper and leads to thinking about the problem, while the other leaves the paper blank and leads to daydreaming.](/figures/same-photo-two-possibilities-en.svg)
+
+The third is privacy. The vision model runs in the cloud. I used DeepSeek, whose privacy policy says personal data is stored in China, lists uploaded photos among what it collects, and offers an opt-out from training. That is how photos of a child left the house. When I moved to the home-made camera app, I also lost the password I had set on the old one, so anyone on the same Wi-Fi could open it. Both only became clear while I was rereading the code for this article.
+
+![Inside the home boundary, a phone and a host exchange a photo and one sentence, while an arrow crosses the boundary to send the photo to a cloud model outside the home.](/figures/where-the-photo-goes-en.svg)
+
+And then a joke at my own expense. The schedule said "every three minutes" and never said when to stop, so it photographed a dark room all night. By the next evening it had 329 records, and 321 were black.
+
+![A long bar representing 329 records has only a tiny segment at the left for the eight records with visible images, while nearly the entire remainder consists of completely black records.](/figures/mostly-black-night-records-en.svg)
+
+## Where I come down: yes, with conditions
+
+Having heard both sides, I'll keep using it, as an alarm clock that gives a nudge and as little like a surveillance camera as I can make it. Three settings make the difference: look only during homework hours, throw the photo away after judging it, and stay quiet when unsure. I rewrote the shared version around them:
+
+```python
+def decide(label, state, now):
+    state = dict(state)
+    if label in ("在看別處", "沒人") and now - state.get("say", 0) >= 600:
+        state["say"] = now
+        return "say", state      # looking away or gone: speak, at most once per 10 min
+    if label == "看不到" and now - state.get("tell", 0) >= 1800:
+        state["tell"] = now
+        return "tell", state     # can't see: tell the parent
+    return None, state           # anything else: stay quiet
+```
+
+The model may only choose from four answers: reading, looking elsewhere, nobody there, can't see. If the format is off, the script treats it as "can't see," the phone keeps quiet, and an adult goes to look. Black photos are caught on the PC and never uploaded.
+
+![On a timeline divided into three-minute intervals, nearly all cells are quiet gray, with only a few scattered speaking cells and a bracket indicating that it speaks only once within ten minutes.](/figures/silence-is-the-default-setting-en.svg)
+
+Three files to take and change:
+
+- [homework_watch.py](https://blog.getrealpha.com/files/old-phone-homework/homework_watch.py): the main script. Settings are listed at the top, and the comments and prompt are in Chinese. Run it with `--selftest` and look for `ok`. I ran the full loop against a fake phone and a fake model, so you will be the first to try this version on a real one.
+- [old-phone-cam.zip](https://blog.getrealpha.com/files/old-phone-homework/old-phone-cam.zip): source for the camera app. Xiao C runs the previous version. This one adds a random access key and **has not been compiled or tested on a phone yet**. Put it in an Android Studio project.
+- [charge_limit.sh](https://blog.getrealpha.com/files/old-phone-homework/charge_limit.sh): the charging guard. It needs root, and the control path is specific to this HTC.
+
+If you want less work, here is how the ready-made options compare, checked on December 27, 2026:
+
+| Option | Cost | Understands what the child is doing? | What to look after |
+|---|---|---|---|
+| Build it yourself (this article) | One old phone plus vision model usage | Yes, but you must check its calls | Flashing, passwords, where photos go |
+| AlfredCamera, free | $0, up to 2 devices | Detects motion only | Ad-free is listed under the paid plans |
+| AlfredCamera, paid | From $2.49 a month, billed yearly (holiday sale price) | See its feature list | Cloud storage starts at 14 days |
+| Sitting next to them | Half an hour | Yes, and you can ask | Your own phone goes down too |
+
+The last row matters most to me. The machine suits the gap when a parent is in the kitchen or on a call. If two reminders don't work, a person should walk over. Tell your child when it looks and what it keeps, and let them know they can ask for it to stop. What my son thinks of it is missing from these records.
+
+## References
+
+- [HTCdev unlock page](https://www.htcdev.com/bootloader/), with the closing date in the footer
+- [Android 9 background camera limits](https://developer.android.com/about/versions/pie/android-9.0-changes-all) and [Android 11 foreground service rules](https://developer.android.com/about/versions/11/privacy/foreground-services)
+- [Termux installation notes](https://github.com/termux/termux-app)
+- [YuNet face detector](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) and [MediaPipe Face Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker)
+- [DeepSeek privacy policy](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html) and [AlfredCamera plans](https://alfred.camera/plans)
+
+## One thing to take with you
+
+Before you remind someone, separate what you saw from what you guessed.
+
+Back to the two lines by Tao Yuanming, one at a time.
+
+**"雖有五男兒"**: I do have five sons.
+
+**"總不好紙筆"**: and none of them likes to read or write. "Paper and brush" stands for studying.
+
+The poem is called "Blaming My Sons." He goes through them by name. The eldest is lazy. The second is nearly fifteen and has no love of books. Two are thirteen and can't tell six from seven. The youngest only looks for pears and chestnuts. If this is what heaven has in mind, he ends, then pour me a drink. It reads like a father sighing with a smile.
+
+What connects it to Xiao C is how well he knows the children he is scolding. He can tell you how old each boy is and what he likes to eat, which you only learn by sitting with them day after day. My script can see a head come up and eyes leave the page, and it can't tell daydreaming from thinking. What's missing from those 329 records is somebody walking over to ask.
+
+Putting this article's insight to work: today, before you tell someone to focus, whether it's a child, a colleague or yourself, write two lines on paper. On the first, what you saw: "pencil down, looking out of the window." On the second, what you guessed: "daydreaming." Then go and ask what they were thinking about, write the answer on a third line, and read it next to the second.
