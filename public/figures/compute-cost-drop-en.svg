@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="The two bars contrast sharply in height: the full-height bar on the left represents $100 million, while the bar on the right is only about one-quarter as tall and represents $28 million, with a 72% reduction marked between them.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:19px; font-weight:700; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .s { font-size:15px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <text class="t" x="60" y="72">Same task, under one-third the cost</text>
+  <line x1="60" y1="440" x2="900" y2="440" stroke="var(--line)" stroke-width="2"/>
+  <rect x="150" y="140" width="150" height="300" fill="var(--grey)" rx="4"/>
+  <rect x="470" y="356" width="150" height="84" fill="var(--accent)" rx="4"/>
+  <text class="g" x="150" y="122">$100 million</text>
+  <text class="g" x="470" y="338">$28 million</text>
+  <text class="s" x="150" y="470">Before</text>
+  <text class="s" x="470" y="470">After software optimization</text>
+  <line x1="320" y1="150" x2="450" y2="150" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="450" y1="150" x2="450" y2="346" stroke="var(--accent)" stroke-width="2"/>
+  <path d="M 450 356 L 444 342 L 456 342 Z" fill="var(--accent)"/>
+  <text class="g" x="330" y="256" fill="var(--accent)">Down 72%</text>
+  <text class="c" x="60" y="500">Pick-and-shovel revenue follows this height gap</text>
+</svg>

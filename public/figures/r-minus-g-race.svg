@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="兩條線的相對位置：成長這條線先往上超過利率那條，2027 年成長轉平、利率必須往下接手，兩線距離收窄">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:19px; font-weight:700; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .s { font-size:15px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text class="t" x="60" y="72">成長跑在前面，所以利率撐得住</text>
+  <line x1="120" y1="460" x2="900" y2="460" stroke="var(--line)" stroke-width="2"/>
+  <line x1="120" y1="130" x2="120" y2="460" stroke="var(--line)" stroke-width="2"/>
+  <path d="M 150 330 C 320 300 420 250 560 240 C 680 232 780 252 870 268" fill="none" stroke="var(--accent)" stroke-width="4"/>
+  <path d="M 150 390 C 320 370 420 330 560 318 C 680 308 780 350 870 392" fill="none" stroke="var(--warn)" stroke-width="4" stroke-dasharray="10 7"/>
+  <text class="g" x="178" y="312" fill="var(--accent)">G 成長</text>
+  <text class="g" x="178" y="420" fill="var(--warn)">R 利率</text>
+  <line x1="560" y1="130" x2="560" y2="460" stroke="var(--grey)" stroke-width="2" stroke-dasharray="6 6"/>
+  <text class="s" x="572" y="152">這裡開始換棒</text>
+  <text class="s" x="150" y="492">今年</text>
+  <text class="s" x="572" y="492">2027 年</text>
+  <text class="b" x="690" y="200">成長轉平，</text>
+  <text class="b" x="690" y="224">利率要往下接手</text>
+  <text class="c" x="60" y="534">兩條線的距離，就是對利率的容忍度</text>
+</svg>
