@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="三張 T 字帳橫向並排，前一張的資產咬進後一張的負債，形成一條鏈">
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+</style>
+<rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+<text class="t" x="60" y="70" font-size="27" font-weight="700" fill="var(--ink)">每一筆資產，都是別人的負債</text>
+
+<g>
+  <rect x="60" y="130" width="240" height="220" rx="10" fill="var(--card)" stroke="var(--line)"/>
+  <line x1="180" y1="170" x2="180" y2="330" stroke="var(--line)"/>
+  <line x1="60" y1="170" x2="300" y2="170" stroke="var(--line)"/>
+  <text class="t" x="80" y="158" font-size="19" font-weight="700" fill="var(--ink)">你</text>
+  <text class="t" x="80" y="200" font-size="16" fill="var(--dim)">資產</text>
+  <text class="t" x="80" y="230" font-size="16" fill="var(--accent)">銀行存款</text>
+  <text class="t" x="200" y="200" font-size="16" fill="var(--dim)">負債</text>
+  <text class="t" x="200" y="230" font-size="16" fill="var(--ink)">房貸</text>
+</g>
+
+<g>
+  <rect x="360" y="130" width="240" height="220" rx="10" fill="var(--card)" stroke="var(--line)"/>
+  <line x1="480" y1="170" x2="480" y2="330" stroke="var(--line)"/>
+  <line x1="360" y1="170" x2="600" y2="170" stroke="var(--line)"/>
+  <text class="t" x="380" y="158" font-size="19" font-weight="700" fill="var(--ink)">銀行</text>
+  <text class="t" x="380" y="200" font-size="16" fill="var(--dim)">資產</text>
+  <text class="t" x="380" y="230" font-size="16" fill="var(--accent)">準備金</text>
+  <text class="t" x="500" y="200" font-size="16" fill="var(--dim)">負債</text>
+  <text class="t" x="500" y="230" font-size="16" fill="var(--ink)">存款</text>
+</g>
+
+<g>
+  <rect x="660" y="130" width="240" height="220" rx="10" fill="var(--card)" stroke="var(--line)"/>
+  <line x1="780" y1="170" x2="780" y2="330" stroke="var(--line)"/>
+  <line x1="660" y1="170" x2="900" y2="170" stroke="var(--line)"/>
+  <text class="t" x="680" y="158" font-size="19" font-weight="700" fill="var(--ink)">聯準會</text>
+  <text class="t" x="680" y="200" font-size="16" fill="var(--dim)">資產</text>
+  <text class="t" x="680" y="230" font-size="16" fill="var(--ink)">公債</text>
+  <text class="t" x="800" y="200" font-size="16" fill="var(--dim)">負債</text>
+  <text class="t" x="800" y="230" font-size="16" fill="var(--accent)">準備金</text>
+</g>
+
+<path d="M160 270 C 230 300, 430 300, 505 270" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<path d="M505 270 l 10 -12 l 2 16 z" fill="var(--accent)"/>
+<path d="M460 270 C 530 300, 730 300, 805 270" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<path d="M805 270 l 10 -12 l 2 16 z" fill="var(--accent)"/>
+<text class="t" x="230" y="320" font-size="15" fill="var(--dim)">你的資產＝它的承諾</text>
+<text class="t" x="540" y="320" font-size="15" fill="var(--dim)">它的資產＝再上一層的承諾</text>
+
+<text class="t" x="60" y="430" font-size="22" font-weight="700" fill="var(--ink)">拆到最後，沒有東西，只有一串承諾</text>
+</svg>
