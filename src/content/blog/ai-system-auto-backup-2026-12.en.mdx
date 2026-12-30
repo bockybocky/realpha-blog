@@ -1,0 +1,126 @@
+---
+title: "How I Back Up My AI System, and the Ten Days It Said \"Complete\" While One Copy Kept Failing"
+description: "After a while, the valuable part of an AI setup is what it remembers, the rules you taught it and the small programs it wrote for you. Here is how I back mine up automatically: what to save, where to put it, how often, how to check you can get it back, what three failures taught me, and a prompt you can paste into your own AI. Personal notes."
+slug: "ai-system-auto-backup-2026-12"
+lang: "en"
+pubDate: 2026-12-30
+category: "tech"
+tags: ["AI", "backup", "restic", "rclone", "Claude Code", "automation"]
+ogImage: "/covers/ai-system-auto-backup-2026-12.png"
+cover: "/covers/ai-system-auto-backup-2026-12.png"
+tldr: "Three layers: a snapshot every night, one copy on an external drive and one in the cloud, and a few files restored by hand every month. Add a check that only looks at the age of the newest backup, and you'll hear about a failure the same day."
+---
+
+![A bucket being lowered into an old stone well just before the rain](/covers/ai-system-auto-backup-2026-12.png)
+
+> *Mend the roof before the rain comes; don't wait until you're thirsty to dig the well.*<br/>
+> —— Zhu Bailu, "Maxims for Managing the Home" (early Qing); translation mine
+
+My home AI system has backed itself up every night since July 2026. It takes a snapshot, sends it to an external drive and to the cloud, and once a month it restores three random files to see if they come back intact. I'll walk through three failures here. The longest lasted ten days: every daily report opened with "complete" while the external drive's job was failing. So my advice is to split the effort in half. Spend one half making backups and the other half checking that you can get them back.
+
+## The expensive part is what the AI remembers
+
+The AI program itself is easy to replace. Get a new computer, sign in, carry on. What took time to build up is everything around it: the notes it keeps, the rules I taught it, and the small programs it wrote for me. Many lines in my rules file have a date next to them and a note about what went wrong that day. Lose the file and I'd be teaching it all over again.
+
+When I took stock, the things worth saving fell into five groups.
+
+| Group | Examples | Cost of losing it |
+|---|---|---|
+| Memory and notes | the AI's memory files, handoff notes, research | teach it again |
+| Rules and skills | instruction files, fixed workflows | repeat old mistakes |
+| My own programs | small tools, scheduled scripts | write them again |
+| System inventory | schedules, installed software, service settings | the new machine boots, but nothing runs by itself |
+| Passwords and keys | logins for each service | apply for each one again |
+
+The inventory is the easiest to forget. If every file comes back but the list of what runs at what time is gone, the system just sits there. Mine gets written out at 1:30 every morning.
+
+Passwords need separate handling. I pack them into one encrypted file, and only that file goes into the backup. Write its master password on paper and keep the paper away from the computer. The restic documentation is blunt about this: lose your password and your data is irrecoverably lost. The paper matters as much as the backup.
+
+## My setup: three copies, two places, one timetable
+
+The three common approaches protect against quite different things.
+
+| Approach | Protects against | Doesn't protect against |
+|---|---|---|
+| Cloud sync folder | a dead drive | accidental deletion, since deletes sync too |
+| Pushing to GitHub | breaking your code | losing passwords, big files, or changes you forgot to commit |
+| Daily snapshots | deletion, bad edits, ransomware rewriting files | a dead drive, if the snapshots live on that same drive |
+
+Daily snapshots do the main work for me, with GitHub as a second line. I use restic, which is free, stores only what changed, and encrypts data before sending it anywhere. Another free tool, rclone, handles the trip to the cloud.
+
+The computer holds the first copy, an external drive the second, and the cloud the third. My C: and D: look like two disks, but open the case and they're one physical drive, so copying from C: to D: still counts as one copy.
+
+![Three boxes from left to right. The computer box holds drives C: and D:, joined by a bar showing they are one physical drive, so it counts as copy one. The external drive is copy two and the cloud is copy three.](/figures/ai-backup-three-copies-two-places-en.svg)
+
+The jobs are staggered:
+
+1. 1:30 a.m.: write out the system inventory.
+2. 3:30 a.m.: pack the passwords, take the snapshots, send them to the external drive and to the cloud.
+3. After that: clear old snapshots, keeping 7 daily, 4 weekly and 6 monthly.
+4. 4:30 a.m. on the 1st of each month: run the restore drill.
+
+![A timeline ending today. Seven daily snapshots sit close together, four weekly ones are further apart, and six monthly ones reach furthest back.](/figures/ai-backup-retention-density-en.svg)
+
+The core is four commands. Replace the parts in angle brackets with your own locations:
+
+```bash
+restic -r <backup-location> init                      # first time only; asks you to set a password
+restic -r <backup-location> backup <folder-to-back-up>
+restic -r <backup-location> forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune
+restic -r <backup-location> check --read-data-subset=5%
+```
+
+The last line deserves a note. By default restic only checks the structure of the backup. With `--read-data-subset=5%` it also picks 5% of the data at random and reads it.
+
+You can hand most of this to your AI. This is the prompt I'd start with:
+
+> Help me plan backups for the AI system on this computer. Step one is inventory only: list the folders that hold the AI's memory, rules, skills, my own programs and the scheduled jobs. Mark which ones are shortcuts and where they really point, then list everything that has no backup today. For password files, give me the location only and don't open them. Show me the inventory first. Once I agree, use restic to set up daily snapshots, one to an external drive and one to the cloud, each independent, so that if one fails the other still runs. Finally, write a restore test that picks three random files, restores them to a temporary folder and compares them with the originals. Ask me before deleting anything.
+
+## Three failures, five suggestions
+
+The first was on July 18. My AI's memory sat behind a folder shortcut. The backup program reached the shortcut, noted "there's a shortcut here," and stopped. Every nightly run succeeded, and the number of memory files inside was zero. The actual folder held more than 390.
+
+The second was on August 17 and 18. An interrupted run had left a lock on the external drive. The backup program hit the lock and quit, which meant the cloud copy queued behind it never ran either. On the diagram I had two routes. In practice they shared one switch.
+
+![Two panels. In the design, each backup route has its own switch, so one can stop while the other runs. In practice both routes sat behind one lock, and the external drive and cloud stopped together.](/figures/ai-backup-two-paths-one-switch-en.svg)
+
+The third came in December. Another lock was left on the external drive, and from December 11 to 20 the snapshots kept being written while the cleanup and checking failed every night. The daily report still opened with "✅ Daily backup complete," with the word "failed" further along the line. During the same stretch, the GitHub line also stopped for eight days starting on the 13th. Alerts went out daily. Nobody had the job of reading them.
+
+![A ten-day grid. The report's opening line is ticked every day, cleanup and checks are crossed every day, and the GitHub backup is fine for two days and then fails for eight.](/figures/ai-backup-ten-green-days-en.svg)
+
+Here's what I'd suggest, most important first:
+
+1. **Back up the actual location.** Put the real folder in your settings and follow every shortcut to its end. Then open the backup and count the files.
+2. **Keep the two routes separate.** Break one on purpose and see if the other still finishes. A drive that's unplugged and a drive that's plugged in but faulty are different cases, so test both.
+3. **Make the report honest from its first character.** If any copy failed, it should open in red.
+4. **Write a separate check that only looks at the result.** Mine asks how old the newest backup is. Past 26 hours it turns red: one day, plus two hours of slack.
+5. **Restore something every month.** My drill picks three random files, restores them to a temporary folder and compares them with the originals. On December 1, all three matched.
+
+![A bar measured in hours. Up to 26 hours is normal and beyond that is red. The threshold is the 24-hour daily interval plus two hours of slack.](/figures/ai-backup-26-hour-threshold-en.svg)
+
+Databases have their own trap. If your AI keeps its memory in a SQLite file, copying it in the middle of a write can give you a mix of old and new content. Export it with the database's own backup feature first, then back up the export.
+
+If you're just starting, I'd do the first and the fifth. Back up the one folder you'd hate to lose, then restore a single file from it. Once that works, add the second copy and the schedule.
+
+## References
+
+- [restic: creating a repository and its password](https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html)
+- [restic: checking a repository](https://restic.readthedocs.io/en/stable/045_working_with_repos.html)
+- [restic: keeping and removing snapshots](https://restic.readthedocs.io/en/stable/060_forget.html)
+- [rclone sync: how it deletes files at the destination](https://rclone.org/commands/rclone_sync/)
+- [SQLite: how a database file gets corrupted](https://www.sqlite.org/howtocorrupt.html)
+- [CISA ransomware guide: offline, encrypted, tested backups](https://www.cisa.gov/stopransomware/ransomware-guide)
+
+## One Thing to Take With You
+
+A backup counts from the moment you bring a file back and open it.
+
+**"Mend the roof before the rain comes"**: tie down the doors and windows while the sky is still clear.
+
+**"Don't wait until you're thirsty to dig the well"**: by the time you need water, it's too late to start digging.
+
+Both lines come from a short set of household maxims that Zhu Bailu wrote for his family in the early Qing dynasty. He was talking about getting ready early in everyday life.
+
+Having backups sounds like following the first line, yet all three of my failures were about the second. The well had been dug. Nobody knew if there was water in it until someone lowered a bucket. In July, none of those 390-odd memory files had made it into the backup. In December, the external drive's job failed ten days in a row. Restoring three files a month is how I lower the bucket.
+
+**Putting this article's insight to work:** Tonight, when you plug in your phone to charge, download one photo from about a year ago from your cloud album. Open it, and write down the date and either "opens" or "doesn't open" in your notes.

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="一條時間軸，右端是今天：最近七天的快照點排得很密，再往左四週的點變疏，最左六個月的點最疏，越舊留得越稀">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <text class="t" x="60" y="56" font-size="27" font-weight="700" fill="var(--ink)">越舊的快照，留得越疏</text>
+
+  <rect x="60" y="110" width="300" height="56" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <text class="t" x="210" y="146" font-size="19" font-weight="700" text-anchor="middle" fill="var(--ink)">6 個月</text>
+  <rect x="380" y="110" width="260" height="56" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <text class="t" x="510" y="146" font-size="19" font-weight="700" text-anchor="middle" fill="var(--ink)">4 週</text>
+  <rect x="660" y="110" width="240" height="56" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <text class="t" x="780" y="146" font-size="19" font-weight="700" text-anchor="middle" fill="var(--ink)">7 天</text>
+
+  <line x1="60" y1="300" x2="900" y2="300" stroke="var(--line)" stroke-width="3"/>
+
+  <circle cx="80" cy="300" r="9" fill="var(--grey)"/>
+  <circle cx="135" cy="300" r="9" fill="var(--grey)"/>
+  <circle cx="190" cy="300" r="9" fill="var(--grey)"/>
+  <circle cx="245" cy="300" r="9" fill="var(--grey)"/>
+  <circle cx="300" cy="300" r="9" fill="var(--grey)"/>
+  <circle cx="355" cy="300" r="9" fill="var(--grey)"/>
+
+  <circle cx="400" cy="300" r="9" fill="var(--dim)"/>
+  <circle cx="460" cy="300" r="9" fill="var(--dim)"/>
+  <circle cx="520" cy="300" r="9" fill="var(--dim)"/>
+  <circle cx="580" cy="300" r="9" fill="var(--dim)"/>
+
+  <circle cx="680" cy="300" r="9" fill="var(--accent)"/>
+  <circle cx="712" cy="300" r="9" fill="var(--accent)"/>
+  <circle cx="744" cy="300" r="9" fill="var(--accent)"/>
+  <circle cx="776" cy="300" r="9" fill="var(--accent)"/>
+  <circle cx="808" cy="300" r="9" fill="var(--accent)"/>
+  <circle cx="840" cy="300" r="9" fill="var(--accent)"/>
+  <circle cx="872" cy="300" r="9" fill="var(--accent)"/>
+
+  <text class="t" x="60" y="356" font-size="16" fill="var(--dim)">越舊</text>
+  <text class="t" x="900" y="356" font-size="16" text-anchor="end" fill="var(--accent)">今天</text>
+
+  <text class="t" x="60" y="440" font-size="22" font-weight="700" fill="var(--ink)">一天一點、一週一點、一個月一點</text>
+  <text class="t" x="60" y="476" font-size="16" fill="var(--dim)">最近的快照留得密，越早的留得越疏</text>
+</svg>

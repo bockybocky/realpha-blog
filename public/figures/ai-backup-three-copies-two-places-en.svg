@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Three boxes from left to right. The computer box holds drives C: and D:, joined by a bar showing they are one physical drive, so it counts as copy one. The external drive is copy two and the cloud is copy three.">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+  <text class="t" x="60" y="56" font-size="27" font-weight="700" fill="var(--ink)">Three copies, two places</text>
+
+  <rect x="60" y="100" width="340" height="270" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <text class="t" x="80" y="136" font-size="20" font-weight="700" fill="var(--ink)">This computer</text>
+  <rect x="90" y="156" width="130" height="72" rx="10" fill="var(--page)" stroke="var(--grey)" stroke-width="2"/>
+  <text class="t" x="155" y="200" font-size="19" text-anchor="middle" fill="var(--ink)">Drive C:</text>
+  <rect x="240" y="156" width="130" height="72" rx="10" fill="var(--page)" stroke="var(--grey)" stroke-width="2"/>
+  <text class="t" x="305" y="200" font-size="19" text-anchor="middle" fill="var(--ink)">Drive D:</text>
+  <rect x="90" y="252" width="280" height="56" rx="10" fill="var(--page)" stroke="var(--warn)" stroke-width="2"/>
+  <text class="t" x="230" y="287" font-size="16" text-anchor="middle" fill="var(--warn)">One physical drive</text>
+  <text class="t" x="230" y="348" font-size="20" font-weight="700" text-anchor="middle" fill="var(--accent)">Copy 1</text>
+
+  <rect x="440" y="100" width="220" height="270" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <text class="t" x="550" y="200" font-size="20" font-weight="700" text-anchor="middle" fill="var(--ink)">External drive</text>
+  <text class="t" x="550" y="240" font-size="16" text-anchor="middle" fill="var(--dim)">Daily snapshot</text>
+  <text class="t" x="550" y="348" font-size="20" font-weight="700" text-anchor="middle" fill="var(--accent)">Copy 2</text>
+
+  <rect x="700" y="100" width="200" height="270" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+  <text class="t" x="800" y="200" font-size="20" font-weight="700" text-anchor="middle" fill="var(--ink)">Cloud</text>
+  <text class="t" x="800" y="240" font-size="16" text-anchor="middle" fill="var(--dim)">Daily snapshot</text>
+  <text class="t" x="800" y="348" font-size="20" font-weight="700" text-anchor="middle" fill="var(--accent)">Copy 3</text>
+
+  <path d="M400 235 L432 235 L432 225 L456 240 L432 255 L432 245 L400 245 Z" fill="var(--grey)"/>
+  <path d="M230 370 L230 396 L800 396 L800 388" fill="none" stroke="var(--grey)" stroke-width="8"/>
+  <path d="M785 390 L800 372 L815 390 Z" fill="var(--grey)"/>
+
+  <text class="t" x="60" y="440" font-size="22" font-weight="700" fill="var(--ink)">Two drive letters on one disk still make one copy</text>
+  <text class="t" x="60" y="476" font-size="16" fill="var(--dim)">The second copy starts when the data leaves this disk</text>
+</svg>
