@@ -192,7 +192,7 @@ def parse_frontmatter(text):
     for k, v in out.items():
         v = v.strip()
         if len(v) >= 2 and v[0] == v[-1] == '"':
-            v = v[1:-1]
+            v = v[1:-1].replace('\\"', '"')  # 標題裡的 \" 要還原，否則反斜線會寄給訂閱者
         out[k] = v
     return out, body.lstrip('\n')
 
