@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="一條時間軸上兩個點：12 月 17 日條文生效，和銀行排到的四五月撥款，中間一段虛線標著排隊的空白。">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:19px; font-weight:700; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .s { font-size:15px; fill:var(--dim); }
+    .n { font-size:22px; font-weight:700; fill:var(--ink); }
+    .c { font-size:22px; font-weight:700; fill:var(--accent); }
+  </style>
+  <rect x="0" y="0" width="960" height="480" fill="var(--page)"/>
+  <text x="60" y="64" class="t">條文生效的那天，和錢到的那個月</text>
+  <rect x="250" y="236" width="430" height="48" fill="var(--card)"/>
+  <line x1="130" y1="260" x2="880" y2="260" stroke="var(--line)" stroke-width="4"/>
+  <circle cx="250" cy="260" r="12" fill="var(--accent)"/>
+  <circle cx="680" cy="260" r="12" fill="var(--warn)"/>
+  <text x="170" y="214" class="g">12／17</text>
+  <text x="170" y="330" class="b">條文當天生效</text>
+  <text x="170" y="358" class="s">第二戶成數上限取消</text>
+  <text x="604" y="214" class="g">四五月</text>
+  <text x="604" y="330" class="b">銀行排到的撥款月份</text>
+  <text x="380" y="214" class="b">排隊</text>
+  <polygon points="250,300 262,290 262,310" fill="var(--grey)"/>
+  <polygon points="680,300 668,290 668,310" fill="var(--grey)"/>
+  <line x1="262" y1="300" x2="668" y2="300" stroke="var(--grey)" stroke-width="2" stroke-dasharray="8 8"/>
+  <text x="60" y="446" class="c">公告看得見，排隊要自己去問</text>
+</svg>

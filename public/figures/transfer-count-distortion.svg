@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="兩根往下長的柱子：左邊移轉棟數只減一兩成的短柱，右邊實際交易量減四五成的長柱，中間兩行字指出多算與漏掉的部分。">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:19px; font-weight:700; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .s { font-size:15px; fill:var(--dim); }
+    .n { font-size:22px; font-weight:700; fill:var(--ink); }
+    .c { font-size:22px; font-weight:700; fill:var(--accent); }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text x="60" y="64" class="t">移轉棟數為什麼看起來跌得溫和</text>
+  <line x1="110" y1="180" x2="900" y2="180" stroke="var(--line)" stroke-width="2"/>
+  <rect x="190" y="180" width="80" height="80" fill="var(--grey)"/>
+  <text x="150" y="150" class="g">移轉棟數</text>
+  <text x="150" y="300" class="n">減一兩成</text>
+  <rect x="650" y="180" width="80" height="240" fill="var(--accent)"/>
+  <text x="610" y="150" class="g">實際交易量</text>
+  <text x="610" y="462" class="c">減四五成</text>
+  <text x="300" y="356" class="b">多算：往年成交、今年才交屋的戶數</text>
+  <text x="300" y="392" class="b">漏掉：預售交易</text>
+  <polygon points="286,344 270,352 286,360" fill="var(--grey)"/>
+  <polygon points="286,380 270,388 286,396" fill="var(--grey)"/>
+  <text x="60" y="536" class="c">同時多算舊帳、漏掉新帳</text>
+</svg>
