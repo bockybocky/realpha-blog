@@ -1,0 +1,79 @@
+---
+title: "I Spent the Last Night of 2026 Cleaning My C Drive"
+description: "On the last night of 2026 my C drive had 2.6 GB left, so I spent New Year's Eve cleaning. A look back at a year of working with AI: 55 times I didn't understand it, five rounds of clearing the disk, a backup every night, and three changes that made things faster. Personal notes."
+slug: "new-year-c-drive-cleanup-2026-12"
+lang: "en"
+pubDate: 2026-12-31
+category: "tech"
+tags: ["AI", "year in review", "disk cleanup", "backup", "Claude Code"]
+ogImage: "/covers/new-year-c-drive-cleanup-2026-12.png"
+cover: "/covers/new-year-c-drive-cleanup-2026-12.png"
+tldr: "It took me five cleanups to learn this: cleaning fixes today. Finding the folder that keeps growing fixes next year."
+---
+
+![New Year's morning at an old wooden door: someone takes down a worn peach-wood charm and hangs a new one, with a broom against the wall](/covers/new-year-c-drive-cleanup-2026-12.png)
+
+> *The rising sun lights ten thousand doors, and every home takes down the old charm to hang the new.*<br/>
+> —— Wang Anshi, "New Year's Day" (Northern Song); translation mine
+
+Happy New Year, friends.
+
+On the last night of 2026, my C drive had 2.6 GB left. All but 1% of its 181 GB was full. So I spent New Year's Eve cleaning, and built a small cleanup tool with AI along the way. I named it Saochen, "sweeping the dust," after the housecleaning Chinese families do before the new year. I cleared this disk five times in 2026, and what I learned is that a cleanup only lasts the day. To keep the space, you have to find the folder that keeps growing.
+
+Sweep a floor and you turn up old things. Computers are the same. I came across the records I'd left behind this year, the hard parts and the progress together, and I'd like to share a few.
+
+## "Can you write XQ code?"
+
+The earliest record I have is from 1:27 a.m. on February 28. Around then I was asking the AI, "Can you write XQ code?" (XQ is a stock-charting program popular in Taiwan.) Over the 134 days up to July 12, I typed 6,139 messages to it by hand. "I don't understand what you wrote" came up 55 times.
+
+Those 55 are the most honest study notes I kept all year. I was confused and kept going anyway, and between July and December this blog published 694 posts in Chinese.
+
+## Five rounds with the C drive
+
+I did my first serious cleanup on July 4. Free space went from 26 GB to 46 GB, and I scheduled a weekly sweep to keep it there. A month later I had 9 GB.
+
+![Bar chart of free C drive space: 26 GB before the July 4 cleanup, 46 GB that day, 9 GB a month later, 0 on November 11 and 2.6 GB tonight](/figures/c-drive-space-falls-back-after-every-cleanup-en.svg)
+
+The next five months were that same story on repeat. The weekly sweep logged 31 runs, and free space went up in only 3 of them. On the worst day logged, I had 0.1 GB. November 11 was the real scare: the drive hit zero, and a program I was saving got written out as an empty file. Luckily, version control still had a full copy.
+
+By the fifth round it finally clicked. The sweep was chasing the growth, always one step behind, and I needed to know what was growing. Tonight I looked, and the folder for this blog alone takes up 30.6 GB. The more I write, the faster my disk fills.
+
+## A backup counts when you can get it back
+
+My C and D drives are two halves of one physical disk. If it dies, a whole year goes with it. So since July, I've sent my data to two places every night: one copy to an external drive, and one encrypted copy to the cloud.
+
+In early August that meant 12 sets of data and 22 minutes. By December 31 it was 28 sets and 76 minutes, and both copies went through. On the first of each month I also restore three files picked at random. In December, all three matched the originals.
+
+![Two pairs of bars: backup sets went from 12 to 28, and run time from 22 to 76 minutes](/figures/backup-load-grew-faster-than-the-data-en.svg)
+
+I've tripped along the way. For a while the backup reported success every day while holding none of my AI's memory files. [The full story is in my last post](/en/blog/ai-system-auto-backup-2026-12/), if you're thinking of setting up your own.
+
+## From 196 seconds to 48
+
+I have before-and-after numbers for three speedups this year. All three ran on the machines I already owned.
+
+| What changed | Before | After |
+|---|---|---|
+| Capped how long my home AI can think (slowest question) | 196 s | 48 s |
+| Changed how my home AI uses memory (prompt tokens read per second) | 44 | 205 |
+| Turned off two plugins that loaded at startup (assistant launch) | 134 s | 11 s |
+
+![Three before-and-after pairs of bars: slowest question 196 to 48 seconds, tokens read per second 44 to 205, assistant launch 134 to 11 seconds](/figures/same-machine-after-taking-things-away-en.svg)
+
+Two of the three came from setting a limit or switching something off. So if my computer feels slow in the new year, I'll look for something to remove before I think about buying something new.
+
+## One Thing to Take With You
+
+Cleaning takes care of today. Finding what keeps growing takes care of next year.
+
+**"The rising sun lights ten thousand doors"**: the sun has just come up and is getting brighter, shining on every house in town.
+
+**"Every home takes down the old charm to hang the new"**: people used to hang peach-wood boards on their doors for protection. Each new year, the old ones came down and new ones went up.
+
+The lines are from Wang Anshi's poem "New Year's Day," about the bustle of the first morning of the year.
+
+The old charm has to come down before there's room for the new one, and that's how this year taught me too. Switching off two plugins took my assistant's launch from 134 seconds to 11. Saochen borrows ideas from a few cleanup tools on GitHub, and it has three rules: check first, then make a list, and delete only after I've read the list and said yes. Tonight's first pass found 3.4 GB of temporary files that can go, and named the folders that grew fastest this month.
+
+**Putting this article's insight to work:** Today, write down how much space is left on each of your drives, along with your five biggest folders. Look again in a month. Whichever grew the most is your first job of the new year. It works for closets and fridges too: find the shelf that always fills up first.
+
+Last, my thanks to A大, FRED, G大 and CK大 ("大" is how we address someone we look up to online). Thank you for letting me move forward alongside you, as I keep working toward becoming an independent researcher.
