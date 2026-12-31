@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="The left panel shows a profile with several peaks marked as the hot spots that leak first, the right panel shows the same area spread flat into one level line, and a label below states the totals are equal.">
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:19px; font-weight:700; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+</style>
+<rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+<text class="t" x="60" y="70">Transferring risk is not reducing it</text>
+
+<rect x="60" y="110" width="400" height="260" fill="var(--card)"/>
+<text class="g" x="86" y="148">Before</text>
+<polyline points="86,330 136,330 166,220 196,330 266,330 296,250 326,330 434,330" fill="none" stroke="var(--warn)" stroke-width="5"/>
+<circle cx="166" cy="220" r="8" fill="var(--warn)"/>
+<circle cx="296" cy="250" r="8" fill="var(--warn)"/>
+<text class="b" x="86" y="360">Hot spots stick out and leak first</text>
+
+<rect x="500" y="110" width="400" height="260" fill="var(--card)"/>
+<text class="g" x="526" y="148">After</text>
+<line x1="526" y1="300" x2="874" y2="300" stroke="var(--accent)" stroke-width="5"/>
+<text class="b" x="526" y="360">Flat surface, no sign of where it breaks</text>
+
+<line x1="86" y1="408" x2="434" y2="408" stroke="var(--grey)" stroke-width="3"/>
+<line x1="526" y1="408" x2="874" y2="408" stroke="var(--grey)" stroke-width="3"/>
+<text class="c" x="60" y="470">Flattening moves the location, the total stays put</text>
+</svg>

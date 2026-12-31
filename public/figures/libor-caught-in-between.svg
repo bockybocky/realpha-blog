@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="三條高度不同的水平線，中間那條是 LIBOR，上方是真實調頭寸的代價，下方是危機前的常態，兩個箭頭一上一下指向中間">
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:19px; font-weight:700; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+</style>
+<rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+<text class="t" x="60" y="70">同一個禮拜，客戶問兩種相反的問題</text>
+
+<rect x="60" y="110" width="700" height="330" fill="var(--card)"/>
+
+<line x1="100" y1="170" x2="720" y2="170" stroke="var(--warn)" stroke-width="5"/>
+<text class="g" x="100" y="152" fill="var(--warn)">真要調到頭寸的代價</text>
+
+<line x1="100" y1="280" x2="720" y2="280" stroke="var(--accent)" stroke-width="6"/>
+<text class="g" x="100" y="262" fill="var(--accent)">LIBOR 報價</text>
+
+<line x1="100" y1="395" x2="720" y2="395" stroke="var(--grey)" stroke-width="5"/>
+<text class="g" x="100" y="425">危機前的常態</text>
+
+<line x1="560" y1="395" x2="560" y2="300" stroke="var(--ink)" stroke-width="3"/>
+<polygon points="560,285 553,301 567,301" fill="var(--ink)"/>
+<text class="b" x="580" y="350">為什麼這麼高</text>
+
+<line x1="640" y1="170" x2="640" y2="262" stroke="var(--ink)" stroke-width="3"/>
+<polygon points="640,277 633,261 647,261" fill="var(--ink)"/>
+<text class="b" x="560" y="205">為什麼這麼低</text>
+
+<text class="c" x="60" y="500">同一個數字，從上面看偏低，從下面看偏高</text>
+</svg>

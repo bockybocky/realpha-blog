@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="The top row shows the hedge fund's two deleveraging trades pointing right, the bottom row shows the Fed's two trades pointing left, and the two sides cancel each other along the same line.">
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; font-weight:700; fill:var(--ink); }
+    .g { font-size:19px; font-weight:700; fill:var(--ink); }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; fill:var(--ink); }
+</style>
+<rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+<text class="t" x="60" y="70">Do both legs, stand on the other side</text>
+
+<rect x="60" y="110" width="620" height="140" fill="var(--card)"/>
+<text class="g" x="86" y="150">Hedge fund deleverages</text>
+<line x1="86" y1="200" x2="430" y2="200" stroke="var(--warn)" stroke-width="4"/>
+<polygon points="446,200 426,190 426,210" fill="var(--warn)"/>
+<text class="b" x="460" y="190">Sells Treasuries</text>
+<line x1="86" y1="228" x2="430" y2="228" stroke="var(--warn)" stroke-width="4"/>
+<polygon points="446,228 426,218 426,238" fill="var(--warn)"/>
+<text class="b" x="460" y="240">Buys back futures</text>
+
+<rect x="60" y="290" width="620" height="140" fill="var(--card)"/>
+<text class="g" x="86" y="330">The Fed</text>
+<line x1="250" y1="378" x2="600" y2="378" stroke="var(--accent)" stroke-width="4"/>
+<polygon points="234,378 254,368 254,388" fill="var(--accent)"/>
+<text class="b" x="612" y="370">Buys Treasuries</text>
+<line x1="250" y1="406" x2="600" y2="406" stroke="var(--accent)" stroke-width="4"/>
+<polygon points="234,406 254,396 254,416" fill="var(--accent)"/>
+<text class="b" x="612" y="418">Shorts futures</text>
+
+<line x1="760" y1="150" x2="760" y2="390" stroke="var(--line)" stroke-width="3"/>
+<text class="g" x="716" y="280">Cancels out</text>
+
+<text class="c" x="60" y="500">Market function covered, no position left on the books</text>
+</svg>
