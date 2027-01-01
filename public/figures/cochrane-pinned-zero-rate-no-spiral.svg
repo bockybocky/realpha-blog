@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="虛線的理論通膨一路往上發散，實線的實際通膨貼著低平線起伏；下方三條長短不一的橫條代表利率被釘在零的年數">
+<rect x="0" y="0" width="960" height="580" fill="var(--page)"/>
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .t { font-size:27px; font-weight:700; }
+    .g { font-size:20px; font-weight:700; }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; }
+</style>
+<text class="t" x="40" y="54">利率釘在零，通膨沒有發散</text>
+<line x1="110" y1="120" x2="110" y2="400" stroke="var(--line)"/>
+<line x1="110" y1="400" x2="910" y2="400" stroke="var(--line)"/>
+<text class="b" x="40" y="128">通膨</text>
+<text class="b" x="846" y="428">時間</text>
+<line x1="110" y1="330" x2="910" y2="330" stroke="var(--line)" stroke-dasharray="5 6"/>
+<text class="b" x="820" y="322">1.75%</text>
+<path d="M140 336 L200 328 L260 340 L320 326 L380 338 L440 330 L500 342 L560 328 L620 338 L680 330 L740 340 L800 328 L860 336" fill="none" stroke="var(--accent)" stroke-width="4"/>
+<path d="M140 336 C 300 320, 420 280, 520 214 C 580 176, 620 150, 660 132" fill="none" stroke="var(--warn)" stroke-width="4" stroke-dasharray="9 8"/>
+<text class="g" x="596" y="118">標準理論：發散螺旋</text>
+<text class="g" x="560" y="376">實際：在低檔晃十年</text>
+<text class="b" x="40" y="470">利率釘在零的年數</text>
+<rect x="240" y="452" width="160" height="20" fill="var(--grey)"/>
+<text class="b" x="412" y="469">美國 8 年</text>
+<rect x="240" y="490" width="280" height="20" fill="var(--grey)"/>
+<text class="b" x="532" y="507">歐洲 14 年</text>
+<rect x="240" y="528" width="600" height="20" fill="var(--grey)"/>
+<text class="b" x="852" y="545">日本 30 年</text>
+</svg>

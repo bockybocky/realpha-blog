@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Two equal blocks show debt roughly equaling a year of output, and a thin slice cut from the debt block below shows that one point of rate adds the same proportion of interest.">
+<rect x="0" y="0" width="960" height="520" fill="var(--page)"/>
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .t { font-size:27px; font-weight:700; }
+    .g { font-size:20px; font-weight:700; }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; font-weight:700; }
+</style>
+<text class="t" x="40" y="54">Debt = a year of output, so 1pt of rate = 1pt of deficit</text>
+<rect x="120" y="120" width="240" height="240" fill="var(--card)" stroke="var(--line)" stroke-width="3"/>
+<text class="g" x="152" y="250">A year of output</text>
+<rect x="460" y="120" width="240" height="240" fill="var(--accent)" opacity="0.85"/>
+<rect x="460" y="120" width="240" height="18" fill="var(--warn)"/>
+<text class="g" x="492" y="250">Government debt</text>
+<text class="b" x="724" y="134">One point (illustrative)</text>
+<text class="b" x="376" y="250">=</text>
+<line x1="700" y1="130" x2="760" y2="130" stroke="var(--line)"/>
+<rect x="120" y="420" width="240" height="18" fill="var(--warn)"/>
+<text class="b" x="376" y="436">The extra interest slice is as wide as output</text>
+<line x1="580" y1="146" x2="580" y2="404" stroke="var(--warn)" stroke-width="3" stroke-dasharray="8 7"/>
+<polygon points="580,418 592,396 568,396" fill="var(--warn)"/>
+<line x1="240" y1="374" x2="240" y2="408" stroke="var(--line)"/>
+</svg>
