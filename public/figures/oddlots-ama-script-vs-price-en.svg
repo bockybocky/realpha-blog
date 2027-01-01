@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="The upper track leads from the triggering event to the script's endpoint, with price halted at less than the halfway mark; the lower arrow, marking the substitution path, runs all the way to the endpoint.">
+<rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); font-weight:700; }
+    .g { font-size:19px; fill:var(--ink); font-weight:700; }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); }
+</style>
+<text class="t" x="60" y="58">Script vs price gap</text>
+<line x1="110" y1="230" x2="870" y2="230" stroke="var(--line)" stroke-width="8"/>
+<line x1="110" y1="230" x2="430" y2="230" stroke="var(--accent)" stroke-width="8"/>
+<circle cx="110" cy="230" r="9" fill="var(--dim)"/>
+<circle cx="430" cy="230" r="13" fill="var(--accent)"/>
+<line x1="870" y1="196" x2="870" y2="264" stroke="var(--grey)" stroke-width="3"/>
+<text class="b" x="110" y="282">Event</text>
+<text class="g" x="430" y="194" text-anchor="middle">Price now</text>
+<text class="g" x="870" y="300" text-anchor="end">End</text>
+<text class="g" x="110" y="372">Detour</text>
+<line x1="240" y1="392" x2="846" y2="392" stroke="var(--accent)" stroke-width="5"/>
+<polygon points="846,380 846,404 872,392" fill="var(--accent)"/>
+<text class="b" x="300" y="430">Pipes</text>
+<text class="b" x="520" y="430">Stocks</text>
+<text class="b" x="730" y="430">Old chip</text>
+<text class="c" x="60" y="492">Detour beats script</text>
+</svg>

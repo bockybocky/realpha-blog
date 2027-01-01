@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="上方軌道從事件發生通到劇本終點，價格停在不到一半處；下方替代途徑的箭頭一路衝到終點">
+<rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); font-weight:700; }
+    .g { font-size:19px; fill:var(--ink); font-weight:700; }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); }
+</style>
+<text class="t" x="60" y="58">劇本寫到終點，價格停在半路</text>
+<line x1="110" y1="230" x2="870" y2="230" stroke="var(--line)" stroke-width="8"/>
+<line x1="110" y1="230" x2="430" y2="230" stroke="var(--accent)" stroke-width="8"/>
+<circle cx="110" cy="230" r="9" fill="var(--dim)"/>
+<circle cx="430" cy="230" r="13" fill="var(--accent)"/>
+<line x1="870" y1="196" x2="870" y2="264" stroke="var(--grey)" stroke-width="3"/>
+<text class="b" x="110" y="282">事件發生</text>
+<text class="g" x="430" y="194" text-anchor="middle">價格停在這裡</text>
+<text class="g" x="870" y="300" text-anchor="end">劇本終點</text>
+<text class="g" x="110" y="372">替代途徑</text>
+<line x1="240" y1="392" x2="846" y2="392" stroke="var(--accent)" stroke-width="5"/>
+<polygon points="846,380 846,404 872,392" fill="var(--accent)"/>
+<text class="b" x="300" y="430">管線換向</text>
+<text class="b" x="520" y="430">儲備釋出</text>
+<text class="b" x="730" y="430">舊晶片回役</text>
+<text class="c" x="60" y="492">跑在劇本前面的，是替代途徑</text>
+</svg>

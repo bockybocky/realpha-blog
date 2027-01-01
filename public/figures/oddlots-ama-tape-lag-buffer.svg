@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="兩組長條對照：紙帶年代報價速度比賣單短一截，空出一段緩衝；今天兩條等長，緩衝歸零">
+<rect x="0" y="0" width="960" height="540" fill="var(--page)"/>
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .t { font-size:27px; fill:var(--ink); font-weight:700; }
+    .g { font-size:19px; fill:var(--ink); font-weight:700; }
+    .b { font-size:16px; fill:var(--dim); }
+    .c { font-size:22px; fill:var(--ink); }
+</style>
+<text class="t" x="60" y="58">紙帶慢，反而成了熔斷器</text>
+<text class="g" x="60" y="136">紙帶年代</text>
+<rect x="230" y="120" width="540" height="34" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<text class="b" x="240" y="144">賣單速度</text>
+<rect x="230" y="176" width="330" height="34" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<text class="b" x="240" y="200">報價速度</text>
+<rect x="560" y="176" width="210" height="34" fill="var(--accent)" opacity="0.22"/>
+<line x1="560" y1="176" x2="560" y2="248" stroke="var(--accent)" stroke-width="2"/>
+<line x1="770" y1="120" x2="770" y2="248" stroke="var(--accent)" stroke-width="2"/>
+<text class="g" x="665" y="242" text-anchor="middle">緩衝</text>
+<text class="g" x="60" y="346">今天</text>
+<rect x="230" y="330" width="540" height="34" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<text class="b" x="240" y="354">賣單速度</text>
+<rect x="230" y="386" width="540" height="34" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<text class="b" x="240" y="410">報價速度</text>
+<line x1="770" y1="330" x2="770" y2="458" stroke="var(--warn)" stroke-width="3"/>
+<text class="g" x="786" y="452">緩衝歸零</text>
+<text class="c" x="60" y="512">慢的那一段，就是喘息的空間</text>
+</svg>
