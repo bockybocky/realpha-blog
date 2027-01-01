@@ -1,0 +1,139 @@
+---
+title: "How I Prepared for Taiwan AI Academy's AI Literacy Exam (AIATCL) and Scored 90.33"
+description: "I sat Taiwan AI Academy's AI literacy exam, AIATCL, on December 18, 2026 and passed with 90.33. Here are the current exam rules, the four topic areas, the free official resources, the laws and security lists worth reading in the original, and how I'd practise for a paper where every question is multiple-response. Includes a free e-book and revision cards in Chinese. Personal study notes."
+slug: "aiatcl-ai-literacy-cert-2026-12"
+lang: "en"
+pubDate: 2027-01-01
+category: "tech"
+tags: ["AI", "certification", "AIATCL", "Taiwan AI Academy", "AI literacy", "exam prep"]
+ogImage: "/covers/aiatcl-ai-literacy-cert-2026-12.png"
+cover: "/covers/aiatcl-ai-literacy-cert-2026-12.png"
+tldr: "The current AIATCL paper has 50 multiple-response questions in 60 minutes, with 80 to pass. Start with the 15 official samples, then read three originals: Taiwan's AI Basic Act, the Executive Yuan's generative AI guidelines, and the 2026 OWASP Top 10 for LLMs."
+---
+
+![A scholar at a desk at night holding an old bamboo scroll to the lamplight beside a newer open book](/covers/aiatcl-ai-literacy-cert-2026-12.png)
+
+> *If you believe everything in the Book, you would be better off without the Book.*<br/>
+> —— Mencius, "Mencius", Jin Xin II (Warring States period); translation mine
+
+On December 18, 2026, I took Taiwan AI Academy's AI literacy exam, known as AIATCL, at Yuan Ze University. Ten days later I got the result: 90.33, with 80 needed to pass. According to the official guide as of late December 2026, the paper has 50 questions in 60 minutes, and any question can have more than one right answer. So I'd do the 15 official sample questions first, to get used to judging each option separately, and save the bulk of the time for the laws and security material. I've also turned my notes into a short e-book and 12 revision cards, in Chinese, which you can download below.
+
+## The rules changed, so check them first
+
+The exam is run by the Taiwan AI Academy Foundation. It tests how well you understand AI as an everyday user at work, and there's no coding. I wrote down one set of rules in June. By the time I started preparing in November, the number of questions, the time limit and the format were all different. If you're working from an older blog post, compare it with this table.
+
+| Item | My notes from June | Official guide, late December 2026 |
+|---|---|---|
+| Questions | 40 | 50 |
+| Time | 50 minutes | 60 minutes |
+| Format | single answer, multiple response, reading sets | all multiple response, four options each |
+| Pass mark | 80 | 80 |
+| Fee | NT$3,000 | NT$3,000 |
+
+The format matters most. Each question is worth 2 points and has one or more correct options. Get them all and you earn full marks; get some and you earn part. The lowest score on a question is 0. The guide doesn't explain how partial marks are worked out and tells candidates to ask the organiser.
+
+![The two columns show longer bars for question count and duration on the right, where one wide box replaces the three small question-format boxes on the left.](/figures/aiatcl-rules-changed-version-en.svg)
+
+There are four topic areas.
+
+![A horizontal bar is divided into four segments, with the first three each taking up 30% of the bar and the last one a third as wide as any of the others.](/figures/aiatcl-four-domains-weight-en.svg)
+
+| Area | Weight | My take |
+|---|---|---|
+| AI basics and how generative AI works | 30% | lots of terms: multimodal, hallucination, retrieval-augmented generation |
+| Workplace use and advanced techniques | 30% | easiest if you already use AI; focus on prompting |
+| Responsible and safe use | 30% | law and security, where reading the originals pays off |
+| Maintenance and growth | 10% | troubleshooting and keeping up; skim it near the end |
+
+Retrieval-augmented generation sounds harder than it is. The AI looks things up in documents you provide, then answers from them.
+
+I registered and paid on October 4, got the exam details on December 15, and sat down at 5:15 pm on December 18. The score and the digital certificate both arrived on December 28. Check-in opens 15 minutes early. Arrive more than 10 minutes late and you can't go in, and you won't get your money back. It's a closed-book exam, so an ID card or passport is all you need.
+
+![The timeline starts with registration at the left, followed by a long gap before the course link arrives, and ends with four events clustered at the right.](/figures/aiatcl-timeline-course-link-late-en.svg)
+
+An in-person session only runs if at least 10 people sign up, so watch your inbox after you register. Dates and seats are on the [official registration page](https://aiatc.tw/certificate/AIATCL).
+
+## What to read, in order
+
+The official [resource page](https://aiatc.tw/p/prepare/aiatcl) lists 24 items and says they're suggestions, not set texts. Reading everything would take a long time. This is the order I'd use.
+
+**First, the official samples.** All [15 questions](https://aiatc.tw/p/prepare/aiatcl/samples) are multiple response and come with answers. They show you how the questions are worded. Do them on day one, and whatever you get wrong becomes your reading list.
+
+**Second, three original documents.**
+
+1. [Taiwan's Artificial Intelligence Basic Act](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093), published on January 14, 2026. It has only 20 articles, so you can finish it in half an hour. Remember that the central authority is the National Science and Technology Council, then learn the seven principles in Article 4: sustainable development and well-being, human autonomy, privacy and data governance, security and safety, transparency and explainability, fairness and non-discrimination, and accountability.
+2. The Executive Yuan's guidelines on generative AI for government agencies, ten points in all. Point 3 says classified documents must be written by the officer in charge, without generative AI. Point 5 says AI output has to be confirmed before it can support an official decision.
+3. The [OWASP Top 10 for LLMs, 2026 edition](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/), a list kept by an international security community. Number one is prompt injection: someone hides instructions in a web page or document and tricks the AI into following them.
+
+Check the year on that third one. My own cheat sheet followed the 2025 edition until I compared it with the new list and saw the order had moved. "Excessive agency", which means giving an AI too much power to act, was sixth in 2025 and is third in 2026. If your notes say 2025, get the new list before you memorise anything.
+
+![Two side-by-side lists each have ten ranks, with the box labeled Excessive Agency moving from sixth on the left to third on the right and the other ranks left blank.](/figures/aiatcl-owasp-overreliance-rank-moved-en.svg)
+
+**Third, courses.** Taiwan AI Academy runs an online programme called [AI for Everyone](https://aiforeveryone.aiacademy.tw/homepage) in Chinese. In English, there's Andrew Ng's [Generative AI for Everyone](https://www.deeplearning.ai/courses/generative-ai-for-everyone/). My link to the Academy's course arrived on December 13, five days before the exam. Sign up for it the same day you register.
+
+## Judge the options one at a time
+
+With a single-answer question you can pick whichever option looks best. Here, all four have to be checked. The first official sample asks how multimodal AI, which handles text, images and sound together, differs from older text-only AI.
+
+One option claims that multimodal AI costs far less to run than single-mode AI when the data is complex. It reads smoothly, but the ending is backwards: more kinds of data usually mean more computing. The answers are the first and third options, and this one goes.
+
+![Only one of the four options on the left is circled, while each of the same four options on the right is individually marked correct or incorrect.](/figures/aiatcl-judge-each-option-en.svg)
+
+Three kinds of wording in the samples deserve a second look.
+
+| Wording | Example | How to check |
+|---|---|---|
+| Too absolute | "as long as... that's enough", "can only" | look for one counterexample |
+| Right start, wrong ending | a true feature followed by a false result | split the sentence and judge each half |
+| Skips the human check | AI output used as is | compare with point 5 of the guidelines |
+
+When you practise, write "true" or "false" beside every option and add a reason of a few words. If you can't give a reason, count it as a mistake, even if you guessed right.
+
+You can ask an AI to write practice questions with this prompt:
+
+```text
+Using only the text I paste, write 5 multiple-response questions with 4 options each and one or more correct answers.
+Show the questions first and wait for my answers.
+When marking, explain why each option is right or wrong and quote the sentence that proves it.
+If the text doesn't support an option either way, label it "not in the text".
+```
+
+Keep the last line. AI often gets article numbers and years wrong, and a quote lets you check for yourself.
+
+In mid-November I drew up a one-month plan: about 30 minutes a day and an hour at weekends. The order was law, AI basics, ethics and security, then workplace use, with the last week for mistakes only. I'd already passed AI-900 and a generative AI exam from Taiwan's Institute for Information Industry, so the basic terms weren't new to me. If this is your first look at AI, I'd double the time for the first area.
+
+## Download the e-book and cards
+
+I rewrote my study notes in my own words and checked them against the sources on December 31, 2026. The files are in Traditional Chinese, the same language as the exam I took.
+
+| File | What's inside | Good for |
+|---|---|---|
+| [E-book, PDF](https://blog.getrealpha.com/files/aiatcl/aiatcl-ebook.pdf) | rules, terms, law, security, plus 10 practice questions I wrote, with explanations | computer, tablet or printing |
+| [E-book, EPUB](https://blog.getrealpha.com/files/aiatcl/aiatcl-ebook.epub) | the same text with adjustable type size | phone or e-reader |
+| [Cards, PDF](https://blog.getrealpha.com/files/aiatcl/aiatcl-cards.pdf) | 12 cards, one idea each | the day before the exam |
+| [Cards, images](https://blog.getrealpha.com/files/aiatcl/aiatcl-cards-images.zip) | the same 12 cards as picture files | your phone's photo album |
+
+The practice questions are my own. Nothing from the exam room or the official samples is in there, so do the official set on the Academy's site as well.
+
+## References
+
+- [AIATCL exam guide](https://aiatc.tw/p/guides/aiatcl-2)
+- [AIATCL official sample questions](https://aiatc.tw/p/prepare/aiatcl/samples)
+- [AIATCL learning resources](https://aiatc.tw/p/prepare/aiatcl)
+- [Registration and exam FAQ](https://aiatc.tw/p/faq)
+- [Artificial Intelligence Basic Act, full text](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093)
+- [OWASP Top 10 for LLMs, 2026 edition](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/)
+
+## One Thing to Take With You
+
+Check the year on whatever you're studying, then check it line by line. Only then is it worth memorising.
+
+**"If you believe everything in the Book"**: "the Book" is the Book of Documents, an old collection of records about rulers and government. The line is about taking every word of it as fact.
+
+**"You would be better off without the Book"**: in that case, having no book would serve you better.
+
+The line comes from "Mencius". He was reading a chapter about King Wu's war, which says enough blood flowed to float wooden pestles. He thought that was far-fetched, and said he accepted only two or three passages from it.
+
+I ran into the same thing with this exam. The rules I wrote down in June had been replaced by November, and the risk list on my cheat sheet had moved from the 2025 edition to the 2026 one. Both notes were right on the day I made them. They just needed checking again.
+
+**Putting this article's insight to work:** Today, open the oldest note or screenshot you still rely on, such as tax steps, an insurance clause or exam notes. Write its date at the top, then check one number in it against the official website. If it doesn't match, fix it on the spot.
