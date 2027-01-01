@@ -6,6 +6,7 @@ import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import rehypeTakeawayNote from './src/lib/rehype-takeaway-note.mjs';
 import rehypeInArticleAds from './src/lib/rehype-in-article-ads.mjs';
+import rehypeSponsoredLinks from './src/lib/rehype-sponsored-links.mjs';
 import { blogSlugOfPath } from './src/lib/indexing.mjs';
 import { noindexSlugsFromDisk } from './scripts/notes_index.mjs';
 import { buildDistName } from './scripts/dist_dir.mjs';
@@ -117,6 +118,6 @@ export default defineConfig({
 			theme: 'github-dark',
 			wrap: false,
 		},
-		processor: unified({ rehypePlugins: [rehypeCopyCode, rehypeTakeawayNote, rehypeInArticleAds] }),
+		processor: unified({ rehypePlugins: [rehypeCopyCode, rehypeTakeawayNote, rehypeInArticleAds, rehypeSponsoredLinks] }),
 	},
 });
