@@ -1,6 +1,6 @@
 """AIATCL 電子書（PDF＋EPUB）與重點卡（PDF＋圖片包）。
 用法：python build.py <預覽圖輸出夾>
-內容改 book.md（電子書）或下面的 CARDS（重點卡），重跑即覆寫 public/files/aiatcl/。
+內容改 book.md（電子書）或下面的 CARDS（背面重點）與 ASK（正面題目、背面回答），重跑即覆寫 public/files/aiatcl/。
 """
 import html
 import re
@@ -34,6 +34,20 @@ CARDS = [
     ("考前", "最後一天", [("看", "重點卡與錯題"), ("做", "官方樣題再做一次"), ("帶", "身分證或護照"), ("排", "路程多抓 30 分鐘"), ("睡", "早點休息")], "祝你順利通過"),
 ]
 
+# 標題 -> (正面題目, 電子書章節, 背面回答)。沒列在這裡的卡是提醒卡，只有一面。
+ASK = {
+    "先問有沒有改到權重": ("公司規定每季都改，要做一個問答助理，你選哪種做法？什麼情況才換別種？", "第二章", "規定常更新，選 RAG，換文件就好。想要固定的語氣或格式，先試提示工程，不夠才微調。"),
+    "四個容易混的壞事": ("AI 答錯了，怎麼分辨是被人攻擊，還是它自己編錯？", "第六章", "先找有沒有壞指令或被下毒的資料，有就是攻擊。沒有人攻擊也會編錯，那是幻覺。"),
+    "好提示詞的五樣東西": ("「幫我寫一份新品介紹」少了哪些東西？動手改寫一次。", "第三章", "少了這五樣。改寫範例在電子書第三章，拿你的版本去對。"),
+    "基本法：七項原則": ("寫出基本法的七項原則。挑兩項，說說用在貸款審核會怎樣。", "第四章", "舉例：公平，要分群看有沒有偏差。問責，審錯時要有人負責。"),
+    "基本法：誰負責什麼": ("產品算不算高風險，由誰認定？跟中央主管機關是同一個嗎？", "第四章", "由各目的事業主管機關會商數位發展部認定。中央主管機關是國科會，角色不同。"),
+    "行政院指引：記這五點": ("模型裝在機關內部、沒有連外，承辦人可以用它寫機密文書嗎？為什麼？", "第五章", "不可以。內部隔離的模型可以依機密等級分級使用，但機密文書仍要承辦人親自撰寫。"),
+    "十大風險 2026（1 到 5）": ("為了省事，給 AI 助理管理員帳號，會碰到哪項風險？寫兩個預防方法。", "第六章", "第 3 項，過度代理。只給需要的權限，刪資料或付款前由人確認，並記錄每個動作。"),
+    "十大風險 2026（6 到 10）": ("AI 的輸出沒檢查，就交給別的程式執行，是哪項風險？跟「錯誤資訊」差在哪？", "第六章", "第 10 項，不當輸出處理，出事的是程式。錯誤資訊是內容錯了，有人相信並照著做。"),
+    "公平性怎麼查": ("整體準確率達標，為什麼還不能上線？接下來做哪幾件事？", "第七章", "整體數字會蓋住特定群體的問題。照上面五步走，改完一定要重測。"),
+    "看到這些字，多看一眼": ("「用了 RAG（先翻文件再回答），幻覺就完全消失」，這句哪裡可疑？舉一個反例。", "第二章", "「完全」說得太滿。反例：文件過期，或抓錯段落，答案照樣會錯。"),
+}
+
 FONT = "'Noto Sans TC','Microsoft JhengHei',sans-serif"
 SERIF = "'Noto Serif TC','Noto Sans TC',serif"
 INK, RED, PAPER, LINE = "#1d2b2a", "#a63d2f", "#faf6ec", "#d8cfba"
@@ -49,7 +63,8 @@ table {{ width:100%; border-collapse:collapse; margin:4mm 0; font-size:9.2pt; li
 th {{ text-align:left; border-bottom:1pt solid {INK}; padding:1.6mm 2mm; white-space:nowrap; }}
 td {{ border-bottom:.5pt solid {LINE}; padding:1.25mm 1.6mm; vertical-align:top; }}
 td:first-child {{ min-width:3.2em; }}
-tr {{ break-inside:avoid; }}
+tr, table {{ break-inside:avoid; }}
+p:has(+ table) {{ break-after:avoid; }}
 blockquote {{ margin:3mm 0; padding:3mm 4mm; background:{PAPER}; }}
 blockquote p {{ margin:0; }}
 a {{ color:{RED}; text-decoration:none; word-break:break-all; }}
@@ -73,6 +88,11 @@ h2 {{ font-family:{SERIF}; font-size:78px; line-height:1.25; margin:34px 0 40px;
 .row {{ display:flex; gap:34px; align-items:baseline; font-size:44px; line-height:1.35; }}
 .row b {{ color:{RED}; flex:0 0 var(--k); }}
 .foot {{ font-size:38px; font-weight:700; margin-top:38px; }}
+.foot.ans {{ font-size:40px; line-height:1.5; }}
+.ref {{ font-size:32px; color:{RED}; margin-top:18px; }}
+h2.q {{ font-size:68px; line-height:1.45; }}
+.write {{ flex:1; display:flex; flex-direction:column; justify-content:space-evenly; }}
+.write i {{ display:block; border-bottom:3px solid {LINE}; }}
 .src {{ font-size:27px; margin-top:16px; opacity:.72; }}
 """
 
@@ -101,14 +121,23 @@ def main(preview):
     # 題目與它的選項綁在一起，避免跨頁拆開
     body = re.sub(r"(<p><strong>第 \d+ 題　.*?</p>\s*<ul>.*?</ul>)", r"<div class='q'>\1</div>", body, flags=re.S)
 
-    cards = []
-    for i, (cat, title, rows, foot) in enumerate(CARDS, 1):
+    assert set(ASK) <= {c[1] for c in CARDS}, "ASK 的標題對不上 CARDS"
+    reminders, quiz = [], []  # 提醒卡先放一張紙的兩面，題目卡再正反相鄰，雙面列印才對得上
+    for cat, title, rows, foot in CARDS:
         k = max(len(a) for a, _ in rows)
         width = 70 if k <= 2 and rows[0][0].isdigit() else k * 46 + 6
         r = "".join(f"<div class='row'><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>" for a, b in rows)
-        cards.append(f"<section class='card' style='--k:{width}px'><div class='top'><span>{cat}</span><span>{i} / {len(CARDS)}</span></div>"
-                     f"<h2>{html.escape(title)}</h2><div class='rows'>{r}</div><div class='foot'>{html.escape(foot)}</div>"
-                     f"<div class='src'>AIATCL 個人備考筆記　2026 年 12 月版　{URL}</div></section>")
+        src = f"<div class='src'>AIATCL 個人備考筆記　2026 年 12 月版　{URL}</div></section>"
+        head = lambda right: f"<section class='card' style='--k:{width}px'><div class='top'><span>{cat}</span><span>{right}</span></div>"
+        if title not in ASK:
+            reminders.append((f"00-reminder-{len(reminders) + 1}", head("提醒") + f"<h2>{html.escape(title)}</h2><div class='rows'>{r}</div><div class='foot'>{html.escape(foot)}</div>" + src))
+            continue
+        q, ch, ans = ASK[title]
+        n = len(quiz) // 2 + 1
+        quiz.append((f"{n:02d}-a-question", head(f"{n} / {len(ASK)}　正面") + f"<h2 class='q'>{html.escape(q)}</h2><div class='write'><i></i><i></i><i></i><i></i></div><div class='foot'>先憑記憶寫，再翻背面</div>" + src))
+        quiz.append((f"{n:02d}-b-answer", head(f"{n} / {len(ASK)}　背面") + f"<h2>{html.escape(title)}</h2><div class='rows'>{r}</div><div class='foot ans'>{html.escape(ans)}</div><div class='ref'>寫不出來，回電子書{ch}</div>" + src))
+    assert len(reminders) == 2 and len(quiz) == 2 * len(ASK)
+    cards = reminders + quiz
 
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -119,14 +148,14 @@ def main(preview):
                display_header_footer=True, header_template="<span></span>",
                footer_template="<div style='width:100%;text-align:center;font-size:8px;color:#777'><span class='pageNumber'></span></div>")
         pg = b.new_page(viewport={"width": 1080, "height": 1350})
-        pg.set_content(page(CARD_CSS, "".join(cards)))
+        pg.set_content(page(CARD_CSS, "".join(c for _, c in cards)))
         pg.evaluate("document.fonts.ready")
-        bad = pg.evaluate("[...document.querySelectorAll('.card')].map((c,i)=>[i+1,c.scrollHeight>c.clientHeight||c.scrollWidth>c.clientWidth||[...c.querySelectorAll('.row')].reduce((s,r)=>s+r.offsetHeight,0)>c.querySelector('.rows').clientHeight-40]).filter(x=>x[1])")
+        bad = pg.evaluate("[...document.querySelectorAll('.card')].map((c,i)=>[i+1,c.scrollHeight>c.clientHeight||c.scrollWidth>c.clientWidth||(c.querySelector('.rows')?[...c.querySelectorAll('.row')].reduce((s,r)=>s+r.offsetHeight,0)>c.querySelector('.rows').clientHeight-40:c.querySelector('.write').clientHeight<320)]).filter(x=>x[1])")
         assert not bad, f"重點卡文字溢出：{bad}"
         pg.pdf(path=str(OUT / "aiatcl-cards.pdf"), prefer_css_page_size=True, print_background=True)
         with zipfile.ZipFile(OUT / "aiatcl-cards-images.zip", "w", zipfile.ZIP_DEFLATED) as z:
-            for i, el in enumerate(pg.query_selector_all(".card"), 1):
-                f = preview / f"aiatcl-card-{i:02d}.png"
+            for (name, _), el in zip(cards, pg.query_selector_all(".card"), strict=True):
+                f = preview / f"aiatcl-card-{name}.png"
                 el.screenshot(path=str(f))
                 z.write(f, f.name)  # 檔名用英數，Windows 解壓縮才不會變空
         b.close()
