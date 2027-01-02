@@ -1,0 +1,95 @@
+---
+title: "The Grey Box on the Corner Has Held for Fifty Years. This Episode Made Me Look Again"
+description: "The 30 December 2026 re-release of Catalyst with Shayle Kann features Heron Power founder Drew Baglino on how solid-state transformers could take over the passive iron boxes sitting on the grid. Figures from the episode include generator step-up transformer demand up over 250% since 2019, distribution transformers over 100%, and a 5-6% NPV uplift for owners. Listening notes and industry-structure reading, educational, with no tickers and no price targets."
+slug: "catalyst-2026-12-30-the-rise-of-grid-power-electronics-with-drew-bagli"
+lang: "en"
+pubDate: 2027-01-02
+category: "investing"
+kind: "podcast-notes"
+tags: ["solid-state transformer", "grid equipment", "power electronics", "silicon carbide", "data centers"]
+ogImage: "/covers/catalyst-2026-12-30-the-rise-of-grid-power-electronics-with-drew-bagli-cover.png"
+cover: "/covers/catalyst-2026-12-30-the-rise-of-grid-power-electronics-with-drew-bagli-cover.png"
+tldr: "The grey iron box on the grid still runs on a 1970 design, while since 2019 demand has doubled for distribution units and risen two and a half times for generator step-ups. Drew Baglino's bet is to replace it with power semiconductors and delete seventy percent of the gear around it."
+---
+
+![A desert solar plant at dusk, a row of inverter cabinets running down a gravel road toward the horizon, the nearest cabinet door swung open with low sunlight striking the copper busbars and heat-sink fins inside](/covers/catalyst-2026-12-30-the-rise-of-grid-power-electronics-with-drew-bagli-cover.png)
+
+> A cooking pot holds water over fire, and the daily life of a household hangs upon it. It is cast from pig iron, or from scrapped cast-iron ware as stock.
+>
+> —— Song Yingxing, *The Exploitation of the Works of Nature*, "Smelting and Casting" (Ming dynasty, 1637; translation mine)
+
+The 30 December 2026 re-release of *Catalyst with Shayle Kann* brings on Drew Baglino, founder of Heron Power, who spent 17 years at Tesla running energy and powertrain before he left. His figures from the episode: US generator step-up transformer demand up over 250% since 2019, distribution transformers over 100%, and more than 70% of the installed distribution fleet older than 30 years — a share he flagged himself as a number he could not recall exactly. He argues that solid-state transformers — power semiconductors and software control in place of an iron core and copper windings — should take over this layer, delivering a 5% to 6% NPV uplift for solar and battery project owners; in the week the episode was recorded, Heron announced a $140 million Series B led by a16z, and Shayle Kann discloses that he is an investor. My read is that the conclusion rests on two conditions: silicon carbide devices holding at 2.3 kV and above, and desert field life still waiting on time to prove it.
+
+![Three bars rise from left to right: the 2019 baseline is one unit, distribution transformers double it, and generator step-up transformers reach more than three and a half times.](/figures/transformer-demand-since-2019-en.svg)
+
+## The Grey Box on the Corner Has Held for Fifty Years
+
+My mental model of the grid has always been lopsided. All my attention sat on generation and batteries: whose levelized cost is falling, how wide the storage arbitrage spread runs. As for the layer in between, I carried one sentence in my head — transformers are 99% efficient, passive, an iron core and windings, unchanged for a century. I filed it under "already solved" and stopped looking.
+
+So when transformer lead times kept showing up in the news these past two years, my reading was the intuitive one: supply chains jammed after the pandemic, transformers jammed a little longer, build more factories. That reading looks shallow now. When Drew opened the thing up on the show, I realised I had missed two layers.
+
+The first is what the equipment actually is. The main way current gets controlled on the grid today remains the mechanical switch — the breaker in your panel, or those large switch arms in a neighbourhood switchyard that spring open to transfer a feeder. Drew's specs: actuation measured in hundreds of milliseconds, once every few minutes at best, a few thousand operations across an entire service life. Voltage conversion runs through a fixed-ratio passive transformer where resistance decides where current goes, and dynamic control over that is simply blank. One line of his stuck with me: what I just described was true in 1970, and it is still true in the 2020s.
+
+![A horizontal scale of orders of magnitude places mechanical switches at the millisecond end and power semiconductors at the nanosecond end, eight decades apart.](/figures/switching-speed-orders-of-magnitude-en.svg)
+
+The second layer is why capacity stalled. I assumed a straightforward production problem; Drew pulls out several threads tangled together. Demand splits two ways — transmission-level interconnects for data centres and large generation, plus distribution-level growth from electric vehicles and home electrification — and on top of that sits a fleet installed in the 1970s reaching replacement age. Supply is stuck on unsettled rules. The Department of Energy floated changing the base materials in transformers to cut no-load losses: core magnetizing losses persist year-round, and most transformers on the grid run lightly loaded, so that idle loss adds up across the whole system. Grain-oriented electrical steel is the largest contributor by mass, and while its regulatory future hangs, the decision to expand that line keeps slipping. Tariffs are the other thread: a factory is a heavy capital commitment, and the wrong country puts you on the far side of a duty.
+
+Shayle's addition is the human one. The legacy transformer makers he has spoken to have all lived through a full boom-bust cycle and been burned, so they expand by 2x, a plant takes a couple of years, and within those two years the data centre forecast doubles again. An undersupplied market gives a maker pricing power and margin; an oversupplied one takes both away, so each firm expands only to the volume it is confident of selling. Every individual choice is rational, and the aggregate gap remains.
+
+## From 60 Hertz to 100 Kilohertz, Half the Single-Line Diagram Disappears
+
+Drew tells the history by putting power semiconductors next to Moore's law. Signal transistors spent fifty years competing on size; power devices competed on four other things: blocking voltage, current density per square millimetre, thermal conductivity, and switching speed. That last one is the hinge of the whole story. Electricity in a contiguous circuit affects itself instantaneously, every motor plugged into a wall influencing everything else plugged into a wall, and the one way to change that is to put a device in the middle that can start and stop current millions of times a second.
+
+His own experience of this came at Tesla. In 2010 the silicon carbide supply chain was small enough to live inside LEDs, and then Wolfspeed, Infineon and a few others began building 600 V class devices for electric vehicles. The Model 3 onboard charger was Tesla's first use of it, for a practical reason: isolation needs a transformer, transformer size scales inversely with frequency, so they pushed switching frequency up and doubled power density. Then came the drive inverter, about 1% more efficient, which sounds trivial until you size a 300-mile battery pack — 1% is 3 miles of battery. His arithmetic: spend $100 more on silicon carbide devices, save $400 to $500 of battery.
+
+What Heron does is carry the same move up to grid voltage. Ten years ago silicon carbide topped out at 600 V to 1.2 kV; today there are 2.3 kV and 4.6 kV devices, and US distribution voltages run from 7 kV to 35 kV, so a handful in series is enough. The 60 Hz iron-core transformer becomes a 100 kHz magnetic element, 50 to 100 times more power dense, with electronic control on both sides. Modularity drops from one megawatt to 100 to 200 kilowatts, and that granularity is worth more than the volume saving: a fault costs you 100 kW, whereas the four-megawatt oil-filled unit on a skid needs a crane to replace and a replacement part that is weeks to months out.
+
+![A large block on the left is labeled 60 Hz, a far smaller block on the right is labeled 100 kHz, and a row of small modules sits beside the smaller block.](/figures/frequency-shrinks-the-core-en.svg)
+
+Put that against the single-line diagram of a 100 MW solar plant and the deletions line up: the medium-voltage transformer, the 690 V breaker and fuses, the power factor correction capacitors, and the protection scheme built to handle a transformer hard-shorting and catching fire — a solid-state front end faults at roughly 1.2 per unit.
+
+What changed my view is the reliability section. Shayle asked which benefit matters most, and Drew ranked reliability first, on facts I had backwards. The largest source of underperformance at utility-scale solar plants is the inverter, with modules behind it — I had assumed modules, since there are so many of them out in the field taking hail. Central inverter availability averages 97.5% to 98% across the industry, meaning 2% to 2.5% of the hours that should be producing revenue sit idle. The transformer ledger reads worse: desert units bake in the sun, run at nameplate for eight or nine hours a day, and fail at roughly 1% to 1.4% a year, so a plant with 100 transformers replaces one or more every year. These boxes also lack monitoring, and owners send people out to measure oil condition and inspect bushings purely to stay ahead of a thermal event in the field.
+
+The solid-state route is about 1 percentage point better in absolute efficiency — the legacy chain is a 99% transformer feeding a 98% inverter, landing around 97%, with 97.5% reached only when the inverter hits 98.5% — and a battery site counts that 1% twice, on the way in and the way out. Add the deleted oil maintenance and Drew's number is the 5% to 6% NPV uplift for owners. The data centre deletions are larger still: halls still distribute the way they did in the 1990s, medium voltage stepped down to 400 V AC, through a grey space full of UPS and distribution panels, then busway overhead. As racks move from 10 kW to 100 kW and on toward a megawatt, his approach takes 34 kV straight down to 800 V DC at the rack, and 70% of the electrical equipment and its footprint goes away with it. He names the real pain: GPUs are where the money is, while the time and the labour shortage sit with licensed electricians doing AC work.
+
+![One hundred small squares form a grid with a single square marked in a warning color, and a horizontal band beside it shows inverters idling 2 to 2.5 percent of the time.](/figures/desert-site-failure-rate-en.svg)
+
+## Three Things Still Unproven Behind Those Five to Six Points
+
+My view has moved. Before this episode I treated the grid as a generation and transmission problem; now I would rather read it through utilization. Drew's argument closes on the utility rate case: regulators take new capex plus maintenance of existing capex and divide by kilowatt-hours served, and the cheapest way to raise that denominator is to run the existing poles and wires fuller. Beyond voltage conversion, a solid-state transformer also supplies overcurrent protection, fault isolation, the voltage correction an automatic tap changer does, three-phase balancing, the inertia support of a synchronous condenser, and the power factor correction of a cap bank, letting every circuit adjust to live conditions. Utilization climbs, and that is his path to affordability.
+
+![A large fraction has capital spending plus maintenance on top and kilowatt-hours sold below, with the fraction bar extended to the right to show poles and wires running fuller.](/figures/rate-case-utilization-fraction-en.svg)
+
+Three things are still open for me. Field life first: the weapon he uses against traditional transformers is their failure rate in desert heat, and power electronics have to prove themselves in that same heat, a record still accumulating. Cost second: he says solid-state units *can* approach oil-filled prices, and that "can" currently rests on a projected volume curve. Procurement cadence third: utilities buy at replacement and new-build moments, set by their own capital plans, and the gap between a mature technology and a purchase decision runs long.
+
+I spell this out because this kind of story makes it tempting to go straight to finding something to buy and then reason backwards. Heron is private, and what this episode gave me instead was a checklist I can carry to other companies: column one asks who is paying for the benefit, and the 5% to 6% NPV breaks into availability, efficiency and maintenance, three items each verifiable on their own; column two asks what the thing it replaces costs today, where lead times and annual failure rates are ready-made yardsticks; column three is the failure condition, where disappointing long-term reliability for medium-voltage silicon carbide zeroes out the first two columns.
+
+The metaphor at the end of the episode stayed with me. Shayle tried a river and a dam; Drew swapped in locks — the old grid splits like a fixed fork, 100 units upstream going 90 and 10 downstream, 200 units going 180 and 20, and power semiconductors move thousands of volts of potential in nanoseconds, like a lock adjusting a boat's height, only orders of magnitude faster. The two of them then got onto the lock in Madison, Wisconsin: one of them grew up across the street from it, and took a three-year-old back last year to watch it, because watching a lock cycle burns an entire afternoon. Drew added water hammer: shut a faucet suddenly and the column oscillates, and a good plumber installs damping to absorb it; circuits do the same thing, which resonant converters harness for soft switching and which, mishandled, destabilised the Spanish grid. A system studied for a century still needs locks and water hammer to explain itself to outsiders, which tells you how few people have walked inside.
+
+![In the top half a stream splits into two fixed shares and doubling the flow leaves the shares unchanged, while in the bottom half the same stream first passes an adjustable gate that changes the width of each branch.](/figures/fixed-fork-versus-lock-en.svg)
+
+## Further reading
+
+- *Catalyst with Shayle Kann*, re-released 30 December 2026, with Heron Power founder Drew Baglino; produced by Latitude Media
+- Drew's 17 years at Tesla, leading energy and powertrain before departing; Shayle Kann discloses that he and EIP are Heron investors
+- For the device layer, the search terms are silicon carbide (SiC) and gallium nitride (GaN) blocking voltage classes, plus Wolfspeed and Infineon medium-voltage product lines
+- The Department of Energy's public docket on distribution transformer efficiency standards and grain-oriented electrical steel is the source for the policy questions left hanging in the first section
+- The Spanish grid instability mentioned in the episode reads best alongside the terms "grid inertia" and "resonance"
+
+## The one thing to take away
+
+One idea: **when you judge a thing to be settled, your evidence is usually frozen at the year you last looked at it.** My impression of transformers stopped at "passive, 99% efficient, unchanged for a century." That impression was accurate. The error was inferring from it that opportunity here was thin. Silicon carbide walked from 1.2 kV to 4.6 kV while my conclusion stayed put.
+
+![A staircase climbs from low to high while a horizontal line beside it stays at the height of the lowest step.](/figures/voltage-rating-versus-my-conclusion-en.svg)
+
+Let me unpack the opening lines first.
+
+**"A cooking pot holds water over fire, and the daily life of a household hangs upon it"**: a pot of water set over flame, and the family's meals and survival hang on that one pot. The original uses *siming*, the deity who governs lifespan, borrowed here to say "everything depends on it."
+
+**"It is cast from pig iron, or from scrapped cast-iron ware as stock"**: the metal for that pot comes from pig iron, and also from recycled scrap cast-iron ware. The word rendered as "stock" means the base material.
+
+Both lines come from the smelting and casting chapter of Song Yingxing's 1637 *Exploitation of the Works of Nature*. He was doing what the literati of his day looked down on: crouching to record how artisans cast pots, smelted iron and fired kilns, down to which recycled stock they used. A pot was the most ordinary object in a Ming household, ordinary enough that nobody thought to write it down.
+
+The resonance with this episode lands on the word ordinary. The grey box on the utility pole is today's pot — ordinary enough that I could not be bothered to look at it, and carrying a reality of 70% of the fleet past 30 years old and lead times long enough to break planning, with the same class of equipment failing at 1% to 1.4% a year out in desert plants. Song Yingxing paid attention to recycled casting scrap; Drew Baglino pays attention to grain-oriented electrical steel supply and idle core losses. Both sets of eyes land on the layer everyone else takes for granted. The hardest line in the episode is his remark that grid control in 1970 looks like grid control in the 2020s — and saying that out loud requires having crouched down to look at the pot.
+
+Putting this article's insight to work: pick a term you say every day at work until it has gone numb (Drew's was "transformer"), and write down the first association that comes to mind between it and the question "what year is my knowledge of this frozen at." Then seal that answer away; it is banned from here on. Now force out four different associations, marking each strong or weak: strong means you can name a specific year, number or person behind it, weak means you only have an impression. For example, the first answer is often "I should go refresh my knowledge here" — an empty sentence, sealed. Answers two through five are where things like "my spec knowledge of that machine is frozen at the day it was commissioned" and "the report I keep citing was compiled by a colleague some years back" start to appear. The first answer blocks every answer behind it, and it is usually the most fluent and the least informative one you have.
