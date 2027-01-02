@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="股價曲線先衝高再回落，使用人數曲線落在後面慢慢爬升，兩者之間留著一段時間差">
+  <style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    .t { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+  </style>
+  <rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+  <text class="t" x="60" y="68" font-size="27" font-weight="700" fill="var(--ink)">股價先跑，使用人數後到</text>
+  <rect x="60" y="110" width="840" height="330" rx="14" fill="var(--card)"/>
+  <line x1="100" y1="400" x2="870" y2="400" stroke="var(--line)" stroke-width="2"/>
+  <polyline points="100,380 200,300 280,190 340,156 420,200 540,248 700,262 860,258" fill="none" stroke="var(--accent)" stroke-width="5"/>
+  <polyline points="100,392 260,386 420,372 580,336 720,286 860,206" fill="none" stroke="var(--grey)" stroke-width="5"/>
+  <circle cx="340" cy="156" r="8" fill="var(--accent)"/>
+  <text class="t" x="356" y="148" font-size="16" fill="var(--accent)">故事交代完畢</text>
+  <text class="t" x="120" y="344" font-size="19" fill="var(--accent)">股價</text>
+  <text class="t" x="640" y="330" font-size="19" fill="var(--dim)">真正在用的人</text>
+  <line x1="340" y1="420" x2="720" y2="420" stroke="var(--warn)" stroke-width="3"/>
+  <polygon points="340,420 362,412 362,428" fill="var(--warn)"/>
+  <polygon points="720,420 698,412 698,428" fill="var(--warn)"/>
+  <text class="t" x="480" y="446" font-size="16" fill="var(--warn)">時間差</text>
+  <text class="t" x="60" y="506" font-size="22" font-weight="700" fill="var(--ink)">等基本面追上來，那一波已經走完</text>
+</svg>
