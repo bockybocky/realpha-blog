@@ -245,6 +245,12 @@ def mdx_to_blocks(body):
             blocks.append(('img', m_img.group(1) if m_img else ''))
             i += 1
             continue
+        # 酷澎商品圖 [![品名](圖)](分潤連結)：圖由酷澎提供給分潤夥伴，直接引用它的網址（2027-01-02）
+        m_ad = re.match(r'\[!\[.*?\]\((https://ads-partners\.tw\.coupang\.com/[^)\s]+)\)\]\(https://coupa\.ng/\w+\)$', ln.strip())
+        if m_ad:
+            blocks.append(('img', m_ad.group(1)))
+            i += 1
+            continue
         # 影片 <video ... src="/videos/x.mp4">：方格子不能嵌，改成一行連到部落格影片檔（2026-10-12 大丈夫小電影）
         if ln.startswith('<video'):
             m_v = re.search(r'src="([^"]+)"', ln)
@@ -604,6 +610,8 @@ def figure_png(name):
 def resolve_image(src, meta):
     """封面圖用線上封面；內文圖上傳一次後記在 vocus_fig_ids.json 重用。
     任何一步失敗都不中止發文，退回封面圖並大聲印警告（比整篇不發好）。"""
+    if src.startswith('https://ads-partners.tw.coupang.com/'):
+        return src, 400, 400
     if not src or '/figures/' not in src:
         return meta['imgUrl'], meta['w'], meta['h']
     name = os.path.splitext(os.path.basename(src))[0]

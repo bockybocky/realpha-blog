@@ -17,6 +17,10 @@ export default function rehypeSponsoredLinks() {
 			if (node?.type === 'element' && node.tagName === 'a' && isSponsored(node.properties?.href)) {
 				node.properties.rel = ['sponsored', 'nofollow', 'noopener'];
 				node.properties.target = '_blank';
+				// 商品圖縮到適中、置中；整張原圖有 1000 像素寬
+				for (const img of node.children ?? []) {
+					if (img.tagName === 'img') img.properties.style = 'display:block;width:min(320px,100%);height:auto;margin:1rem auto';
+				}
 			}
 			if (Array.isArray(node?.children)) node.children.forEach(walk);
 		})(tree);
