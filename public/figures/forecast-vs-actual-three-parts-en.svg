@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Three number lines show the gap between forecasts and actuals: the index nearly overlaps, earnings are far apart, and the estimated P/E arrows point in opposite directions.">
+<style>
+    svg { --page:#ffffff; --card:#f6f8fc; --line:#dde3ee; --ink:#1a212b;
+          --dim:#57616f; --grey:#b9c2d0; --accent:#1f6feb; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) {
+      svg { --page:#0d1117; --card:#161b22; --line:#272e39; --ink:#e6edf3;
+            --dim:#8b949e; --grey:#4a5464; --accent:#58a6ff; --warn:#d29922; }
+    }
+    text { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; fill:var(--ink); }
+    .t { font-size:27px; font-weight:700; }
+    .g { font-size:19px; fill:var(--dim); }
+    .n { font-size:16px; fill:var(--dim); }
+    .k { font-size:16px; fill:var(--ink); }
+    .c { font-size:22px; }
+</style>
+<rect x="0" y="0" width="960" height="560" fill="var(--page)"/>
+<text class="t" x="60" y="58">The total was right; every part was wrong</text>
+<text class="g" x="60" y="92">One annual report, three forecast-versus-actual numbers</text>
+
+<text class="g" x="60" y="196">Index (year-end target)</text>
+<text class="n" x="60" y="222">181 points off</text>
+<line x1="300" y1="200" x2="890" y2="200" stroke="var(--line)" stroke-width="2"/>
+<line x1="620" y1="200" x2="602" y2="200" stroke="var(--accent)" stroke-width="5"/>
+<circle cx="620" cy="200" r="9" fill="var(--grey)"/>
+<polygon points="602,192 602,208 588,200" fill="var(--accent)"/>
+<text class="n" x="638" y="182">Forecast 7,600</text>
+<text class="k" x="560" y="232" text-anchor="end">Actual 7,419</text>
+
+<text class="g" x="60" y="326">EPS growth</text>
+<text class="n" x="60" y="352">20 percentage points off</text>
+<line x1="300" y1="330" x2="890" y2="330" stroke="var(--line)" stroke-width="2"/>
+<line x1="400" y1="330" x2="786" y2="330" stroke="var(--accent)" stroke-width="5"/>
+<circle cx="400" cy="330" r="9" fill="var(--grey)"/>
+<polygon points="786,322 786,338 800,330" fill="var(--accent)"/>
+<text class="n" x="400" y="312" text-anchor="middle">Forecast 12% to 14%</text>
+<text class="k" x="800" y="362" text-anchor="middle">Actual 34%</text>
+
+<text class="g" x="60" y="448">Estimated P/E</text>
+<text class="n" x="60" y="474">Wrong direction</text>
+<line x1="300" y1="452" x2="890" y2="452" stroke="var(--line)" stroke-width="2"/>
+<line x1="700" y1="452" x2="394" y2="452" stroke="var(--warn)" stroke-width="5"/>
+<circle cx="700" cy="452" r="9" fill="var(--grey)"/>
+<polygon points="394,444 394,460 380,452" fill="var(--warn)"/>
+<text class="n" x="700" y="434" text-anchor="middle">Forecast rising</text>
+<text class="k" x="380" y="484" text-anchor="middle">Actual down 26%</text>
+
+<text class="c" x="60" y="532">Two opposite errors cancel out in the total</text>
+</svg>
