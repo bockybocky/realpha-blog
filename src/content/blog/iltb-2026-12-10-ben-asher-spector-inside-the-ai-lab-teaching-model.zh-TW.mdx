@@ -57,6 +57,14 @@ Ben 的比喻是擠濕沙：越用力擠，擠出來的水越多——水就是�
 
 更大的一塊在反過來做：硬體理解到這個程度之後，可以照著 megakernel 的胃口去設計模型。Ben 說這件事做得最好的是 Google 與自家 TPU。以前大家做的是大型密集模型，主要運算是全收集與歸約收集，這兩種操作在環狀拓撲上跑得好，所以 TPU 用一個大環形連法就夠，網路還省錢；換成混合專家模型之後，資料變成要從這顆晶片直接送到那顆，Google 就往光交換投了更多，讓小簇之間彼此可以動態繞路。他自己這座資料中心反而選了偷懶的那條：算過之後知道改用軌道最佳化的拓撲能省掉三分之二的網路錢，但網路相對 GPU 不貴，全胖樹對後續融資與轉售比較好處理，所以沒換。
 
+工商服務一下。Ben 擠 GPU 裡的水，要先將整排柵欄擦掉，再寫一整段 megakernel。你洗完頭要擠掉頭髮裡的水，步驟簡單很多，一條毛巾就夠了。這次挑的是 non-no 儂儂彈力毛巾，10 倍吸水力，擦髮與運動都能用。2027 年 1 月 1 日我在酷澎看到的價錢是 155 元，吸水這件事交給它。擦乾頭髮的時間省下來，你的大腦也能像 GPU 一樣全速運轉。
+
+[![non-no 儂儂 彈力毛巾 10倍吸水力 擦髮巾 運動毛巾](https://ads-partners.tw.coupang.com/image1/8eft6Ioo94e5I9jL8co8xOVXxrQJYW_EGcBFd1G9kAV9a-_tm-eO-2lTd42cEeinA09JuJRf47fjD3exUIog8A-IwXeCy5f_af5SmIJ2x7tDM4TZOlJoTT5CvuXPd1frUWcWD7ta-u3tgrJoloCRhxcJwW3jMae-ZZ0B8i-7Xt3kAws3WF6lQ9wGm-_bqHXQf9cT3_KwLv9RPRWs1O9IIPkvcQD1yTkMM7JWv-XYywfHp3ySfV_8a46Yb049CIWaIgMgJGBk9HOfS4FmFW0n1EtHeKT04XWlC-5OhRSgjBhgWND27X31nag2ztlh22atQUgmgDAOOL_gOUQ0fRjd_CkupQ==)](https://coupa.ng/cspvgM)
+
+工商服務｜[去酷澎看 non-no 儂儂 彈力毛巾 10倍吸水力 擦髮巾 運動毛巾](https://coupa.ng/cspvgM)
+
+你從這個連結買，酷澎會分我一點錢，你不會多付一塊。我可能會從合作夥伴的活動中收取佣金。支持我做更好的文章，也讓你洗完頭很快就乾爽。
+
 ## 我現在怎麼看，還有哪裡還沒底
 
 同一個產業，我現在不會再用榜上名次當進度表。聽完這集我給自己留了三個問題，下次看到「某模型刷新紀錄」的新聞就照著問：出這份題的人跟賣訓練資料的人，在不在同一條生意鏈上？人類在同一份題目上的中位數拿幾分——如果是 0%，模型贏了也接不走你手上的工作；分數之外有沒有別的東西同時變好，沒被量到的那些才是 Ben 說的普遍化。
