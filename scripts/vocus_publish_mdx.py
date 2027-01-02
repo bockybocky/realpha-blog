@@ -514,8 +514,8 @@ def heading(text):
             'type': 'vocus-heading', 'version': 1, 'tag': 'h3'}
 
 
-def image_node(url, w, h):
-    return {'type': 'image', 'version': 1, 'format': '', 'src': url, 'position': 'center',
+def image_node(url, w, h, position='center'):
+    return {'type': 'image', 'version': 1, 'format': '', 'src': url, 'position': position,
             'width': w, 'height': h, 'source': None,
             'captionObj': {'root': {'children': [], 'direction': None, 'format': '',
                                     'indent': 0, 'type': 'root', 'version': 1}}}
@@ -610,7 +610,7 @@ def figure_png(name):
 def resolve_image(src, meta):
     """封面圖用線上封面；內文圖上傳一次後記在 vocus_fig_ids.json 重用。
     任何一步失敗都不中止發文，退回封面圖並大聲印警告（比整篇不發好）。"""
-    if src.startswith('https://ads-partners.tw.coupang.com/'):
+    if src.startswith(AD_IMG_HOST):
         return src, 400, 400
     if not src or '/figures/' not in src:
         return meta['imgUrl'], meta['w'], meta['h']
@@ -642,13 +642,32 @@ def resolve_image(src, meta):
     return url, w, h
 
 
+AD_IMG_HOST = 'https://ads-partners.tw.coupang.com/'
+
+
+def is_ad_img(b):
+    return b[0] == 'img' and len(b) > 1 and b[1].startswith(AD_IMG_HOST)
+
+
+def ad_card(blocks):
+    """商品圖排到「工商服務一下。」那段前面：方格子的 float 圖寬 300、字繞右邊，
+    介紹段夠長，能填滿圖的高度，下一節標題才不會被擠到圖旁邊（2027-01-02）。"""
+    out = []
+    for b in blocks:
+        if is_ad_img(b) and out and out[-1][0] == 'p' and out[-1][1].startswith('工商服務一下。'):
+            out.insert(-1, b)
+        else:
+            out.append(b)
+    return out
+
+
 def build(art, meta):
     lex, html, plain = [], [], []
-    for b in art['blocks']:
+    for b in ad_card(art['blocks']):
         kind = b[0]
         if kind == 'img':
             url, w, h = resolve_image(b[1] if len(b) > 1 else '', meta)
-            lex.append(image_node(url, w, h))
+            lex.append(image_node(url, w, h, 'float' if is_ad_img(b) else 'center'))
             html.append(f'<figure class="image"><img src="{url}" '
                         f'width="{w}" height="{h}"></figure>')
         elif kind == 'poem_lines':
